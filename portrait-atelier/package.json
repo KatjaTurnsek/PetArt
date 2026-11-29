@@ -14,6 +14,7 @@
     "vite": "^8.3.6"
   },
   "dependencies": {
+    "html-to-image": "^1.11.13",
     "konva": "^10.9.1",
     "onnxruntime-web": "^1.31.1"
   }

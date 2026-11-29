@@ -1,42 +1,48 @@
-
 import type { AtelierState } from "./atelierState";
 
 /**
  * Customer information accepted by our submit-enquiry API.
+ *
+ * File objects are excluded from this payload.
+ * Photographs are uploaded separately.
  */
 export interface EnquiryPayload {
-    submissionKey: string;
-    uploadToken: string;
-    customerName: string;
-    customerEmail: string;
-    customerMessage: string;
-    portraitChoices: Record<string, unknown>;
-  }
+  submissionKey: string;
+  uploadToken: string;
+  expectedReferenceCount: number;
+  customerName: string;
+  customerEmail: string;
+  customerMessage: string;
+  website: string;
+  portraitChoices: Record<string, unknown>;
+}
 
 /**
  * Converts Atelier state into data our backend can accept.
  *
- * File objects are deliberately excluded.
- * Photographs will be uploaded separately.
+ * The website field is a honeypot used for spam detection.
  */
 export function createEnquiryPayload(
-    state: AtelierState,
-    submissionKey: string,
-    uploadToken: string,
-  ): EnquiryPayload {
-    return {
-      submissionKey,
-      uploadToken,
-      customerName: state.enquiry.name.trim(),
+  state: AtelierState,
+  submissionKey: string,
+  uploadToken: string,
+  expectedReferenceCount: number,
+  website = "",
+): EnquiryPayload {
+  return {
+    submissionKey,
+    uploadToken,
+    expectedReferenceCount,
+    customerName: state.enquiry.name.trim(),
     customerEmail: state.enquiry.email.trim(),
     customerMessage: state.enquiry.message.trim(),
+    website,
 
     portraitChoices: {
       mode: state.mode,
 
       numberOfPets: state.portrait.numberOfPets,
-      representsRealLifeSizes:
-        state.portrait.representsRealLifeSizes,
+      representsRealLifeSizes: state.portrait.representsRealLifeSizes,
 
       subjects: state.portrait.subjects.map((subject) => ({
         id: subject.id,
@@ -62,8 +68,7 @@ export function createEnquiryPayload(
 
       background: {
         type: state.background.type,
-        hasCustomImage:
-          state.background.customImage !== null,
+        hasCustomImage: state.background.customImage !== null,
       },
 
       framing: {
@@ -75,61 +80,81 @@ export function createEnquiryPayload(
   };
 }
 
-
 /**
  * Response returned after an enquiry is successfully saved.
  */
 export interface EnquiryResponse {
-    enquiryId: string;
-    uploadToken: string;
-    uploadExpiresAt: string;
+  enquiryId: string;
+  uploadToken: string;
+  uploadExpiresAt: string;
+}
+
+/**
+ * Distinguishes server rejections from network failures.
+ */
+export class EnquiryApiError extends Error {
+  readonly status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+
+    this.name = "EnquiryApiError";
+    this.status = status;
   }
-  
-  /**
-   * Sends an enquiry to our local Supabase Edge Function.
-   *
-   * Throws an error if the backend cannot save the enquiry.
-   */
-  export async function submitEnquiry(
-    payload: EnquiryPayload,
-  ): Promise<EnquiryResponse> {
-    const response = await fetch(
-      "http://127.0.0.1:54321/functions/v1/submit-enquiry",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH",
-        },
-        body: JSON.stringify(payload),
+}
+
+/**
+ * Sends an enquiry to our local Supabase Edge Function.
+ *
+ * Throws an error if the backend cannot save the enquiry.
+ */
+export async function submitEnquiry(
+  payload: EnquiryPayload,
+): Promise<EnquiryResponse> {
+  const response = await fetch(
+    "http://127.0.0.1:54321/functions/v1/submit-enquiry",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH",
       },
-    );
-  
-    if (!response.ok) {
-      throw new Error(
-        "Your enquiry could not be sent. Please try again.",
-      );
-    }
-  
-    const result: unknown = await response.json();
-  
-    if (
-      typeof result !== "object" ||
-      result === null ||
-      !("enquiryId" in result) ||
-      typeof result.enquiryId !== "string" ||
-      !("uploadToken" in result) ||
-      typeof result.uploadToken !== "string" ||
-      !("uploadExpiresAt" in result) ||
-      typeof result.uploadExpiresAt !== "string"
-    ) {
-      throw new Error("The enquiry service returned an unexpected response.");
-    }
-  
-    return {
-      enquiryId: result.enquiryId,
-      uploadToken: result.uploadToken,
-      uploadExpiresAt: result.uploadExpiresAt,
-    };
+      body: JSON.stringify(payload),
+    },
+  );
+
+  if (!response.ok) {
+    const message = response.status === 422
+      ? "Please check your enquiry details before submitting again."
+      : response.status === 409
+      ? "This enquiry conflicts with an earlier submission."
+      : response.status === 429
+      ? "You've sent several enquiries recently. Please try again later. Your portrait choices and photographs are still saved."
+      : "Your enquiry could not be sent. Please try again.";
+
+    throw new EnquiryApiError(message, response.status);
   }
-  
+
+  const result: unknown = await response.json();
+
+  if (
+    typeof result !== "object" ||
+    result === null ||
+    !("enquiryId" in result) ||
+    typeof result.enquiryId !== "string" ||
+    !("uploadToken" in result) ||
+    typeof result.uploadToken !== "string" ||
+    !("uploadExpiresAt" in result) ||
+    typeof result.uploadExpiresAt !== "string"
+  ) {
+    throw new Error(
+      "The enquiry service returned an unexpected response.",
+    );
+  }
+
+  return {
+    enquiryId: result.enquiryId,
+    uploadToken: result.uploadToken,
+    uploadExpiresAt: result.uploadExpiresAt,
+  };
+}

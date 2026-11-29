@@ -4,7 +4,12 @@ import { getFramePreviewThickness } from "../app/frameDefinitions";
 import { createGuidedAdvice } from "../components/guidedAdvice";
 
 const FRAME_STORAGE_KEY = "portrait-atelier-frame-v1";
-const FRAME_STYLES: FrameStyle[] = ["none", "rustic", "antique-gold", "natural-wood"];
+const FRAME_STYLES: FrameStyle[] = [
+  "none",
+  "rustic",
+  "antique-gold",
+  "natural-wood",
+];
 
 /** Step 5: frame-only visualisation. Frame assets are never included in portrait uploads. */
 export function initFrameSelection(): void {
@@ -13,8 +18,13 @@ export function initFrameSelection(): void {
   const stage = document.querySelector<HTMLElement>("#frame-stage");
   const canvas = document.querySelector<HTMLCanvasElement>("#frame-overlay");
   const status = document.querySelector<HTMLElement>("#frame-feedback");
-  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-frame-style]"));
-  if (!previewHost || !artworkHost || !stage || !canvas || !status || buttons.length !== 4) {
+  const buttons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-frame-style]"),
+  );
+  if (
+    !previewHost || !artworkHost || !stage || !canvas || !status ||
+    buttons.length !== 4
+  ) {
     throw new Error("Frame selection elements not found.");
   }
 
@@ -31,7 +41,8 @@ export function initFrameSelection(): void {
   frameChoices.insertAdjacentElement("afterend", guidance.element);
 
   const frameAdvice: Record<FrameStyle, string> = {
-    none: "A gallery-wrapped canvas has a clean, timeless look and can be displayed without a decorative frame.",
+    none:
+      "A gallery-wrapped canvas has a clean, timeless look and can be displayed without a decorative frame.",
     rustic:
       "Rustic wood brings warmth and character, especially alongside earthy colours and natural scenery.",
     "antique-gold":
@@ -43,7 +54,9 @@ export function initFrameSelection(): void {
   /** Update the advice without changing the selected frame or artwork. */
   function updateGuidedAdvice(): void {
     guidance.update(
-      `${frameAdvice[selected]} These frames are for inspiration only; physical framing is not currently offered.`
+      `${
+        frameAdvice[selected]
+      } These frames are for inspiration only; physical framing is not currently offered.`,
     );
   }
   let selected: FrameStyle = "none";
@@ -53,7 +66,9 @@ export function initFrameSelection(): void {
   // separately because existing Atelier choice storage may not yet cover Step 5.
   try {
     const saved = window.localStorage.getItem(FRAME_STORAGE_KEY);
-    if (saved && FRAME_STYLES.includes(saved as FrameStyle)) selected = saved as FrameStyle;
+    if (saved && FRAME_STYLES.includes(saved as FrameStyle)) {
+      selected = saved as FrameStyle;
+    }
   } catch {
     /* Browsers may block storage in privacy mode. */
   }
@@ -64,7 +79,9 @@ export function initFrameSelection(): void {
   atelierState.framing.selectedFrame = selected === "none" ? null : selected;
 
   function cloneBackgroundPreview(): void {
-    const source = document.querySelector<HTMLElement>("#background-live-preview");
+    const source = document.querySelector<HTMLElement>(
+      "#background-live-preview",
+    );
     if (!source) {
       elements.status.textContent = "Choose your background in Step 4 first.";
       return;
@@ -73,7 +90,9 @@ export function initFrameSelection(): void {
     // scenery transformations, backgrounds, transparent pets and ground shadows.
     // Do not copy IDs: the live Step 4 view must remain the only target of its controls.
     const clone = source.cloneNode(true) as HTMLElement;
-    clone.querySelectorAll<HTMLElement>("[id]").forEach((node) => node.removeAttribute("id"));
+    clone.querySelectorAll<HTMLElement>("[id]").forEach((node) =>
+      node.removeAttribute("id")
+    );
     clone.removeAttribute("id");
     clone.classList.remove("is-background-draggable");
     clone.style.width = "100%";
@@ -83,18 +102,17 @@ export function initFrameSelection(): void {
     clone.style.aspectRatio = source.style.aspectRatio || "4 / 5";
     // Fit the complete painting (including its frame) within the visible viewport.
     // The width is recalculated by CSS when the canvas shape or screen size changes.
-    const canvasRatio =
-      Number(source.style.aspectRatio) ||
+    const canvasRatio = Number(source.style.aspectRatio) ||
       (atelierState.canvas.width && atelierState.canvas.height
         ? atelierState.canvas.width / atelierState.canvas.height
         : atelierState.canvas.shape === "landscape"
-          ? 1.25
-          : atelierState.canvas.shape === "square"
-            ? 1
-            : 0.8);
+        ? 1.25
+        : atelierState.canvas.shape === "square"
+        ? 1
+        : 0.8);
     elements.stage.style.setProperty(
       "--frame-artwork-ratio",
-      String(Math.min(4, Math.max(0.25, canvasRatio)))
+      String(Math.min(4, Math.max(0.25, canvasRatio))),
     );
     clone.setAttribute("aria-label", "Your portrait composition");
     elements.artworkHost.replaceChildren(clone);
@@ -117,14 +135,28 @@ export function initFrameSelection(): void {
     const height = elements.stage.clientHeight + thickness * 2;
     if (width < 1 || height < 1) return;
     try {
-      await drawPictureFrame(elements.canvas, selected, width, height, thickness);
+      await drawPictureFrame(
+        elements.canvas,
+        selected,
+        width,
+        height,
+        thickness,
+      );
+
       if (current !== drawId) return;
-      elements.status.textContent =
-        selected === "none"
-          ? "Gallery-wrapped canvas without a decorative frame."
-          : "Frame preview only — framing is not currently available to order.";
+
+      document.dispatchEvent(
+        new CustomEvent("atelier:frame-rendered", {
+          detail: { frameStyle: selected },
+        }),
+      );
+
+      elements.status.textContent = selected === "none"
+        ? "Gallery-wrapped canvas without a decorative frame."
+        : "Frame preview only — framing is not currently available to order.";
     } catch {
       if (current !== drawId) return;
+
       elements.status.textContent =
         "The frame preview could not load. Your portrait is unaffected.";
     }
@@ -145,7 +177,9 @@ export function initFrameSelection(): void {
       const next = button.dataset.frameStyle;
       if (!next || !FRAME_STYLES.includes(next as FrameStyle)) return;
       selected = next as FrameStyle;
-      atelierState.framing.selectedFrame = selected === "none" ? null : selected;
+      atelierState.framing.selectedFrame = selected === "none"
+        ? null
+        : selected;
       try {
         window.localStorage.setItem(FRAME_STORAGE_KEY, selected);
       } catch {

@@ -1,16 +1,35 @@
-
 import { atelierState } from "../app/atelierState";
 import {
   createEnquiryPayload,
-  submitEnquiry,
+  EnquiryApiError,
   type EnquiryResponse,
+  submitEnquiry,
 } from "../app/enquiryApi";
 import { uploadReference } from "../app/referenceUploadApi";
 import {
   collectEnquiryReferences,
   type EnquiryReference,
 } from "../app/collectEnquiryReferences";
+import {
+  clearEnquiryProgress,
+  loadEnquiryProgress,
+  type SavedEnquiryProgress,
+  saveEnquiryProgress,
+} from "../app/enquiryRecoveryStorage";
+import { createReferenceFingerprint } from "../app/referenceFingerprint";
+import {
+  loadEnquiryBackground,
+  saveEnquiryBackground,
+} from "../app/photoStorage";
 import { isUsingExamplePhotos } from "./photoUpload";
+import { completeEnquiry } from "../app/enquiryCompletionApi";
+
+import {
+  loadCompositionPreview,
+  loadCompositionPreviewSignature,
+} from "../app/compositionPreviewStorage";
+import { getCompositionPreviewSignature } from "../app/compositionPreviewSignature";
+import { uploadCompositionPreview } from "../app/compositionPreviewUploadApi";
 
 const MAX_BACKGROUND_SIZE = 15 * 1024 * 1024;
 const MAX_REFERENCES = 20;
@@ -21,16 +40,17 @@ const ALLOWED_BACKGROUND_TYPES = new Set([
   "image/webp",
 ]);
 
-/**
- * Generates a cryptographically secure upload token.
- * The same token is reused for retries during this page visit.
- */
+interface PendingReference extends EnquiryReference {
+  uploadId: string;
+  fingerprint: string;
+}
+
 function createUploadToken(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(32));
 
-  const binary = Array.from(bytes, (byte) =>
-    String.fromCharCode(byte)
-  ).join("");
+  const binary = Array.from(bytes, (byte) => String.fromCharCode(byte)).join(
+    "",
+  );
 
   return btoa(binary)
     .replace(/\+/g, "-")
@@ -41,15 +61,22 @@ function createUploadToken(): string {
 /**
  * Step 7 — Submit an enquiry and its reference photographs.
  *
- * Keeps the enquiry credentials in memory for upload retries.
- * Never reports full success until all files are uploaded.
+ * Preserves unfinished submissions in sessionStorage.
+ * Photograph files remain in IndexedDB.
  */
 export function initEnquiryForm(): void {
   const form = document.querySelector<HTMLFormElement>(
     "#atelier-enquiry-form",
   );
-  const name = document.querySelector<HTMLInputElement>("#enquiry-name");
-  const email = document.querySelector<HTMLInputElement>("#enquiry-email");
+  const honeypot = document.querySelector<HTMLInputElement>(
+    "#enquiry-website",
+  );
+  const name = document.querySelector<HTMLInputElement>(
+    "#enquiry-name",
+  );
+  const email = document.querySelector<HTMLInputElement>(
+    "#enquiry-email",
+  );
   const message = document.querySelector<HTMLTextAreaElement>(
     "#enquiry-message",
   );
@@ -62,7 +89,9 @@ export function initEnquiryForm(): void {
   const backgroundFeedback = document.querySelector<HTMLElement>(
     "#enquiry-background-feedback",
   );
-  const fileRow = document.querySelector<HTMLElement>("#enquiry-file-row");
+  const fileRow = document.querySelector<HTMLElement>(
+    "#enquiry-file-row",
+  );
   const filename = document.querySelector<HTMLElement>(
     "#enquiry-file-name",
   );
@@ -81,6 +110,7 @@ export function initEnquiryForm(): void {
 
   if (
     !form ||
+    !honeypot ||
     !name ||
     !email ||
     !message ||
@@ -97,38 +127,82 @@ export function initEnquiryForm(): void {
     throw new Error("Enquiry form elements not found.");
   }
 
+  // Keep validated elements together so nested handlers retain non-null types.
   const view = {
+    form,
+    honeypot,
+    name,
+    email,
+    message,
+    backgroundInput,
+    backgroundSection,
+    backgroundFeedback,
     fileRow,
     filename,
-    backgroundSection,
+    removeBackground,
     exampleNote,
+    submit,
+    status,
   };
 
-  // Generate credentials once per page visit.
-  // Retries reuse these values rather than creating a new enquiry.
-  const submissionKey = crypto.randomUUID();
-  const uploadToken = createUploadToken();
+  let progress: SavedEnquiryProgress | null = loadEnquiryProgress();
 
-  let savedEnquiry: EnquiryResponse | null = null;
-  let pendingReferences: (EnquiryReference & { uploadId: string })[] = [];
-  let nextReferenceIndex = 0;
   let isSubmitting = false;
   let isComplete = false;
+  let backgroundChanged = false;
+  let backgroundSave: Promise<void> = Promise.resolve();
 
-  name.value = atelierState.enquiry.name;
-  email.value = atelierState.enquiry.email;
-  message.value = atelierState.enquiry.message;
+  /**
+   * Keep the original enquiry details visible when
+   * recovering an unfinished submission.
+   */
+  if (progress) {
+    view.name.value = progress.payload.customerName;
+    view.email.value = progress.payload.customerEmail;
+    view.message.value = progress.payload.customerMessage;
 
-  name.addEventListener("input", () => {
-    atelierState.enquiry.name = name.value;
+    atelierState.enquiry.name = view.name.value;
+    atelierState.enquiry.email = view.email.value;
+    atelierState.enquiry.message = view.message.value;
+
+    view.status.textContent = "An unfinished enquiry was found. " +
+      "Submit again to resume where you left off.";
+  } else {
+    view.name.value = atelierState.enquiry.name;
+    view.email.value = atelierState.enquiry.email;
+    view.message.value = atelierState.enquiry.message;
+  }
+
+  /**
+   * Once submission begins, its original details
+   * must remain unchanged during retries.
+   */
+  function updateFormLock(): void {
+    const locked = progress !== null || isSubmitting;
+
+    view.name.readOnly = locked;
+    view.email.readOnly = locked;
+    view.message.readOnly = locked;
+    view.backgroundInput.disabled = locked;
+    view.removeBackground.disabled = locked;
+  }
+
+  view.name.addEventListener("input", () => {
+    if (!progress) {
+      atelierState.enquiry.name = view.name.value;
+    }
   });
 
-  email.addEventListener("input", () => {
-    atelierState.enquiry.email = email.value;
+  view.email.addEventListener("input", () => {
+    if (!progress) {
+      atelierState.enquiry.email = view.email.value;
+    }
   });
 
-  message.addEventListener("input", () => {
-    atelierState.enquiry.message = message.value;
+  view.message.addEventListener("input", () => {
+    if (!progress) {
+      atelierState.enquiry.message = view.message.value;
+    }
   });
 
   function updateFileView(): void {
@@ -147,133 +221,411 @@ export function initEnquiryForm(): void {
     updateFileView();
   }
 
-  backgroundInput.addEventListener("change", () => {
-    backgroundFeedback.textContent = "";
+  /**
+   * Serialize background writes to prevent an older
+   * save from overwriting a newer selection.
+   */
+  function persistBackground(file: File | null): void {
+    backgroundSave = backgroundSave.then(() => saveEnquiryBackground(file));
 
-    const file = backgroundInput.files?.[0];
+    void backgroundSave.catch(() => {
+      view.backgroundFeedback.textContent =
+        "This photograph could not be saved for recovery. " +
+        "Please try selecting it again.";
+    });
+  }
+
+  const backgroundRestore = (async (): Promise<void> => {
+    try {
+      const saved = await loadEnquiryBackground();
+
+      if (!backgroundChanged) {
+        atelierState.enquiry.additionalBackground = saved;
+        updateFileView();
+      }
+    } catch {
+      view.backgroundFeedback.textContent =
+        "A previously selected background photograph " +
+        "could not be restored.";
+    }
+  })();
+
+  view.backgroundInput.addEventListener("change", () => {
+    if (progress || isSubmitting) return;
+
+    view.backgroundFeedback.textContent = "";
+
+    const file = view.backgroundInput.files?.[0];
     if (!file) return;
 
     if (!ALLOWED_BACKGROUND_TYPES.has(file.type)) {
-      backgroundFeedback.textContent =
+      view.backgroundFeedback.textContent =
         "Please choose a JPG, PNG or WebP photograph.";
-      backgroundInput.value = "";
+      view.backgroundInput.value = "";
       return;
     }
 
     if (file.size === 0 || file.size > MAX_BACKGROUND_SIZE) {
-      backgroundFeedback.textContent =
+      view.backgroundFeedback.textContent =
         "Please choose a photograph smaller than 15 MB.";
-      backgroundInput.value = "";
+      view.backgroundInput.value = "";
       return;
     }
 
+    backgroundChanged = true;
     atelierState.enquiry.additionalBackground = file;
+
+    persistBackground(file);
     updateFileView();
   });
 
-  removeBackground.addEventListener("click", () => {
+  view.removeBackground.addEventListener("click", () => {
+    if (progress || isSubmitting) return;
+
+    backgroundChanged = true;
     atelierState.enquiry.additionalBackground = null;
-    backgroundInput.value = "";
-    backgroundFeedback.textContent = "";
+
+    view.backgroundInput.value = "";
+    view.backgroundFeedback.textContent = "";
+
+    persistBackground(null);
     updateFileView();
   });
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
+  /**
+   * Match every restored photograph to its original
+   * key and SHA-256 fingerprint before uploading.
+   */
+  async function prepareReferences(
+    saved: SavedEnquiryProgress,
+  ): Promise<PendingReference[]> {
+    const references = collectEnquiryReferences(atelierState);
 
-    if (isSubmitting || isComplete) return;
-
-    if (!form.reportValidity()) return;
-
-    if (isUsingExamplePhotos()) {
-      status.textContent =
-        "Please choose your own pet photographs before sending an enquiry.";
-      return;
+    if (references.length !== saved.references.length) {
+      throw new Error(
+        "Your selected photographs no longer match the " +
+          "unfinished enquiry. Please restore the original " +
+          "photographs before retrying.",
+      );
     }
 
-    if (atelierState.portrait.subjects.length === 0) {
-      status.textContent =
-        "Please add at least one pet photograph before submitting.";
-      return;
+    const pending: PendingReference[] = [];
+    const savedByKey = new Map(
+      saved.references.map((reference) => [
+        reference.key,
+        reference,
+      ]),
+    );
+
+    if (savedByKey.size !== saved.references.length) {
+      throw new Error(
+        "Saved photograph references are invalid.",
+      );
     }
 
-    if (!savedEnquiry) {
-      const references = collectEnquiryReferences(atelierState);
+    for (const reference of references) {
+      const original = savedByKey.get(reference.key);
 
-      if (references.length > MAX_REFERENCES) {
-        status.textContent =
-          "Please select no more than 20 reference photographs.";
-        return;
+      if (!original) {
+        throw new Error(
+          "The selected photographs have changed. " +
+            "Please restore the original photographs.",
+        );
       }
 
-      pendingReferences = references.map((reference) => ({
+      const fingerprint = await createReferenceFingerprint(
+        reference.file,
+      );
+
+      if (fingerprint !== original.fingerprint) {
+        throw new Error(
+          `The photograph "${reference.file.name}" ` +
+            "has changed since submission. Please restore " +
+            "the original photograph before retrying.",
+        );
+      }
+
+      pending.push({
         ...reference,
-        uploadId: crypto.randomUUID(),
-      }));
-      nextReferenceIndex = 0;
+        fingerprint,
+        uploadId: original.uploadId,
+      });
     }
 
-    void sendEnquiry();
-  });
+    return pending;
+  }
+
+  /**
+   * Create and persist the complete upload manifest
+   * before making the first network request.
+   */
+  async function createProgress(): Promise<{
+    saved: SavedEnquiryProgress;
+    references: PendingReference[];
+  }> {
+    const references = collectEnquiryReferences(atelierState);
+
+    if (references.length === 0) {
+      throw new Error(
+        "Please add at least one pet photograph.",
+      );
+    }
+
+    if (references.length > MAX_REFERENCES) {
+      throw new Error(
+        "Please select no more than 20 reference photographs.",
+      );
+    }
+
+    const prepared: PendingReference[] = [];
+
+    for (const reference of references) {
+      prepared.push({
+        ...reference,
+        uploadId: crypto.randomUUID(),
+        fingerprint: await createReferenceFingerprint(
+          reference.file,
+        ),
+      });
+    }
+
+    const submissionKey = crypto.randomUUID();
+    const uploadToken = createUploadToken();
+
+    const saved: SavedEnquiryProgress = {
+      submissionKey,
+      uploadToken,
+
+      payload: createEnquiryPayload(
+        atelierState,
+        submissionKey,
+        uploadToken,
+        references.length,
+        view.honeypot.value,
+      ),
+
+      enquiry: null,
+      references: prepared.map((reference) => ({
+        key: reference.key,
+        uploadId: reference.uploadId,
+        fingerprint: reference.fingerprint,
+      })),
+      completedUploadIds: [],
+    };
+
+    saveEnquiryProgress(saved);
+
+    return {
+      saved,
+      references: prepared,
+    };
+  }
 
   async function sendEnquiry(): Promise<void> {
     if (isSubmitting || isComplete) return;
 
     isSubmitting = true;
-    submit.disabled = true;
+    view.submit.disabled = true;
+    updateFormLock();
 
     try {
-      if (!savedEnquiry) {
-        status.textContent = "Saving your enquiry…";
+      await backgroundRestore;
+      await backgroundSave;
 
-        savedEnquiry = await submitEnquiry(
-          createEnquiryPayload(
-            atelierState,
-            submissionKey,
-            uploadToken,
-          ),
+      if (isUsingExamplePhotos()) {
+        throw new Error(
+          "Please choose your own pet photographs " +
+            "before sending an enquiry.",
         );
       }
 
-      while (nextReferenceIndex < pendingReferences.length) {
-        const reference = pendingReferences[nextReferenceIndex];
-
-        status.textContent =
-          `Uploading photograph ${nextReferenceIndex + 1} ` +
-          `of ${pendingReferences.length}…`;
-
-          await uploadReference(
-            reference.file,
-            reference.type,
-            savedEnquiry,
-            reference.uploadId,
-          );
-
-        nextReferenceIndex += 1;
+      if (atelierState.portrait.subjects.length === 0) {
+        throw new Error(
+          "Please add at least one pet photograph " +
+            "before submitting.",
+        );
       }
 
+      if (!view.form.reportValidity()) return;
+
+      // Verify the portrait preview before creating an enquiry
+      // or uploading any original photographs.
+      const savedPreview = await loadCompositionPreview();
+      const savedPreviewSignature = await loadCompositionPreviewSignature();
+
+      if (
+        !savedPreview ||
+        !savedPreviewSignature ||
+        savedPreviewSignature !== getCompositionPreviewSignature()
+      ) {
+        throw new Error(
+          "Your portrait preview needs updating. " +
+            "Please return to the framing step and click Continue " +
+            "before submitting your enquiry.",
+        );
+      }
+
+      let pendingReferences: PendingReference[];
+
+      if (progress) {
+        view.status.textContent = "Checking your saved photographs…";
+
+        pendingReferences = await prepareReferences(
+          progress,
+        );
+      } else {
+        view.status.textContent = "Preparing your photographs…";
+
+        const prepared = await createProgress();
+
+        progress = prepared.saved;
+        pendingReferences = prepared.references;
+        updateFormLock();
+      }
+
+      const saved = progress;
+
+      if (!saved) {
+        throw new Error(
+          "The enquiry could not be prepared.",
+        );
+      }
+
+      if (
+        saved.enquiry &&
+        Date.parse(saved.enquiry.uploadExpiresAt) <= Date.now()
+      ) {
+        throw new Error(
+          "The upload period for this enquiry has expired. " +
+            "Please contact Pet Art with Heart for assistance.",
+        );
+      }
+
+      if (!saved.enquiry) {
+        view.status.textContent = "Saving your enquiry…";
+
+        saved.enquiry = await submitEnquiry(saved.payload);
+
+        // Persist the server response before uploading files.
+        saveEnquiryProgress(saved);
+      }
+
+      const enquiry: EnquiryResponse = saved.enquiry;
+
+      const completed = new Set(
+        saved.completedUploadIds,
+      );
+
+      for (
+        let index = 0;
+        index < pendingReferences.length;
+        index += 1
+      ) {
+        const reference = pendingReferences[index];
+
+        if (completed.has(reference.uploadId)) {
+          continue;
+        }
+
+        view.status.textContent = `Uploading photograph ${index + 1} ` +
+          `of ${pendingReferences.length}…`;
+
+        await uploadReference(
+          reference.file,
+          reference.type,
+          enquiry,
+          reference.uploadId,
+        );
+
+        completed.add(reference.uploadId);
+
+        saved.completedUploadIds = Array.from(completed);
+
+        // A retry can reuse the same uploadId safely.
+        saveEnquiryProgress(saved);
+      }
+
+      view.status.textContent = "Preparing your composition preview…";
+
+      const compositionPreview = await loadCompositionPreview();
+
+      if (!compositionPreview) {
+        throw new Error(
+          "Your composition preview is missing. " +
+            "Please return to the framing step and click Continue " +
+            "to save your latest portrait before submitting.",
+        );
+      }
+
+      const savedSignature = await loadCompositionPreviewSignature();
+      const currentSignature = getCompositionPreviewSignature();
+
+      if (!savedSignature || savedSignature !== currentSignature) {
+        throw new Error(
+          "Your portrait has changed since the preview was saved. " +
+            "Please return to the framing step and click Continue " +
+            "to save your latest composition before submitting.",
+        );
+      }
+
+      view.status.textContent = "Uploading your composition preview…";
+
+      // This upload is independent of the original reference photographs.
+      await uploadCompositionPreview(compositionPreview, enquiry);
+
+      view.status.textContent = "Verifying your photographs and composition…";
+
+      // Supabase must confirm completion before we show success.
+      await completeEnquiry(enquiry);
+
       isComplete = true;
-      status.textContent =
-        "Your enquiry and photographs have been saved successfully.";
-      submit.textContent = "Enquiry submitted";
+
+      // Remove temporary credentials only after confirmation.
+      clearEnquiryProgress();
+      progress = null;
+
+      view.status.textContent = "Your enquiry and photographs have been " +
+        "saved successfully.";
+
+      view.submit.textContent = "Enquiry submitted";
     } catch (error: unknown) {
       const detail = error instanceof Error
         ? error.message
         : "Something went wrong. Please try again.";
 
-      status.textContent = savedEnquiry
-        ? `${detail} Your enquiry was saved. ` +
-          "You can retry uploading the remaining photographs."
-        : detail;
+      const isPermanentRejection = error instanceof EnquiryApiError &&
+        (error.status === 422 || error.status === 409);
+
+      // Rejected unsaved enquiries must not get trapped in recovery.
+      if (isPermanentRejection && progress?.enquiry === null) {
+        clearEnquiryProgress();
+        progress = null;
+      }
+
+      view.status.textContent =
+        error instanceof EnquiryApiError && error.status === 429
+          ? detail
+          : progress
+          ? `${detail} Your submission progress has been ` +
+            "preserved. You can retry."
+          : detail;
     } finally {
       isSubmitting = false;
-      submit.disabled = isComplete;
+      view.submit.disabled = isComplete;
+      updateFormLock();
     }
   }
 
-  // Enabled for local development only.
-  // Production launch requires privacy and security review.
-  submit.disabled = false;
+  view.form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (isSubmitting || isComplete) return;
+
+    void sendEnquiry();
+  });
+
+  // Production launch still requires security and privacy review.
+  view.submit.disabled = false;
 
   document.addEventListener(
     "atelier:summary-screen-opened",
@@ -281,4 +633,5 @@ export function initEnquiryForm(): void {
   );
 
   syncExampleMode();
+  updateFormLock();
 }

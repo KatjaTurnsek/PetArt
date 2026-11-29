@@ -1202,49 +1202,103 @@
             </div>
 
             <form id="atelier-enquiry-form" class="enquiry-form" novalidate>
+              <div class="enquiry-honeypot" aria-hidden="true">
+                <label for="enquiry-website">Leave this field empty</label>
+                <input
+                  id="enquiry-website"
+                  name="website"
+                  type="text"
+                  autocomplete="off"
+                  tabindex="-1"
+                />
+              </div>
+
               <div class="enquiry-fields">
                 <div class="enquiry-field">
                   <label for="enquiry-name">Your name <span aria-hidden="true">*</span></label>
-                  <input id="enquiry-name" name="name" type="text" autocomplete="name"
-                    maxlength="120" required placeholder="Your name" />
+                  <input
+                    id="enquiry-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    maxlength="120"
+                    required
+                    placeholder="Your name"
+                  />
                 </div>
                 <div class="enquiry-field">
                   <label for="enquiry-email">Email address <span aria-hidden="true">*</span></label>
-                  <input id="enquiry-email" name="email" type="email" autocomplete="email"
-                    maxlength="254" required placeholder="you@example.com" />
+                  <input
+                    id="enquiry-email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    maxlength="254"
+                    required
+                    placeholder="you@example.com"
+                  />
                 </div>
               </div>
 
               <div class="enquiry-field">
                 <label for="enquiry-message">Anything else you'd like me to know?</label>
-                <textarea id="enquiry-message" name="message" rows="4" maxlength="3000"
-                  placeholder="Your pet's personality, special requests, or an important date…"></textarea>
-                <p class="enquiry-help">Your portrait choices and notes from earlier steps are already included.</p>
+                <textarea
+                  id="enquiry-message"
+                  name="message"
+                  rows="4"
+                  maxlength="3000"
+                  placeholder="Your pet's personality, special requests, or an important date…"
+                ></textarea>
+                <p class="enquiry-help">Your portrait choices are already included.</p>
               </div>
 
               <div id="enquiry-extra-background" class="enquiry-field">
-                <label for="enquiry-background-file">Additional background reference <span class="enquiry-optional">(optional)</span></label>
-                <p class="enquiry-help">Have another place in mind? Attach a photograph here, even if you chose a different background in Step 4.</p>
-                <input id="enquiry-background-file" name="additional-background" type="file"
-                  accept="image/jpeg,image/png,image/webp" aria-describedby="enquiry-background-feedback" />
+                <label for="enquiry-background-file"
+                  >Another background photo? <span class="enquiry-optional">(optional)</span></label
+                >
+                <p class="enquiry-help">Add a photo if you have something specific in mind.</p>
+                <input
+                  id="enquiry-background-file"
+                  name="additional-background"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  aria-describedby="enquiry-background-feedback"
+                />
                 <div class="enquiry-file-row" id="enquiry-file-row" hidden>
                   <span id="enquiry-file-name"></span>
-                  <button type="button" class="btn btn-text" id="enquiry-remove-background">Remove</button>
+                  <button type="button" class="btn btn-text" id="enquiry-remove-background">
+                    Remove
+                  </button>
                 </div>
-                <p id="enquiry-background-feedback" class="enquiry-feedback" role="status" aria-live="polite"></p>
+                <p
+                  id="enquiry-background-feedback"
+                  class="enquiry-feedback"
+                  role="status"
+                  aria-live="polite"
+                ></p>
               </div>
               <p id="enquiry-example-note" class="enquiry-example-note" hidden>
-                You're exploring with example pets. These images won't be submitted as your own references. You can return to Step 2 to add your own photographs before sending a commission enquiry.
+                You're exploring with example pets. These images won't be submitted as your own
+                references. You can return to Step 2 to add your own photographs before sending a
+                commission enquiry.
               </p>
 
-              <p class="enquiry-privacy-note">Your contact details and photographs will be used to review and respond to your enquiry. No payment or order is placed at this stage.</p>
-              <p id="enquiry-form-status" class="enquiry-feedback" role="status" aria-live="polite"></p>
+              <p class="enquiry-privacy-note">
+                Your details and photos will be used to review and respond to your enquiry. No
+                payment is required.
+              </p>
+              <p
+                id="enquiry-form-status"
+                class="enquiry-feedback"
+                role="status"
+                aria-live="polite"
+              ></p>
               <div class="enquiry-actions">
                 <button class="btn btn-secondary" type="button" id="summary-back">Back</button>
-                <button class="btn btn-primary" type="submit" id="summary-enquiry" disabled
-                  title="Sending will be enabled after the secure API is connected">Send my enquiry →</button>
+                <button class="btn btn-primary" type="submit" id="summary-enquiry" disabled>
+                  Send my enquiry →
+                </button>
               </div>
-              <p class="enquiry-help">Enquiry sending will be enabled when the secure API is connected.</p>
             </form>
           </section>
         </section>

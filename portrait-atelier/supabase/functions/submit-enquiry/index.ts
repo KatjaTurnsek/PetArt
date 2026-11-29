@@ -1,6 +1,9 @@
-
 import "@supabase/functions-js/edge-runtime.d.ts";
 import { withSupabase } from "@supabase/server";
+import {
+  getRateLimitIdentity,
+  hashRateLimitIdentity,
+} from "./rateLimitIdentity.ts";
 
 /**
  * Portrait Atelier — Enquiry submission.
@@ -23,6 +26,7 @@ const UPLOAD_TOKEN_LIFETIME_MS = 24 * 60 * 60 * 1000;
 interface EnquiryPayload {
   submissionKey: string;
   uploadToken: string;
+  expectedReferenceCount: number;
   customerName: string;
   customerEmail: string;
   customerMessage?: string;
@@ -35,6 +39,7 @@ interface StoredEnquiry {
   customer_email: string;
   customer_message: string | null;
   portrait_choices: Record<string, unknown>;
+  expected_reference_count: number | null;
   upload_token_hash: string | null;
   upload_expires_at: string | null;
 }
@@ -87,30 +92,49 @@ function validateEnquiry(value: unknown): {
 
   const errors: FieldErrors = {};
 
-  const submissionKey =
-    typeof value.submissionKey === "string"
-      ? value.submissionKey
-      : "";
+  /**
+   * Honeypot spam protection.
+   *
+   * Genuine customers leave this hidden field empty.
+   * A non-empty value indicates a suspicious submission.
+   *
+   * Missing values remain valid for compatibility
+   * with submissions created before the honeypot.
+   */
+  if (
+    value.website !== undefined &&
+    (
+      typeof value.website !== "string" ||
+      value.website.length > 0
+    )
+  ) {
+    return {
+      payload: null,
+      errors: {
+        form: "Your enquiry could not be processed.",
+      },
+    };
+  }
 
-  const uploadToken =
-    typeof value.uploadToken === "string"
-      ? value.uploadToken
-      : "";
+  const submissionKey = typeof value.submissionKey === "string"
+    ? value.submissionKey
+    : "";
 
-  const name =
-    typeof value.customerName === "string"
-      ? value.customerName.trim()
-      : "";
+  const uploadToken = typeof value.uploadToken === "string"
+    ? value.uploadToken
+    : "";
 
-  const email =
-    typeof value.customerEmail === "string"
-      ? value.customerEmail.trim()
-      : "";
+  const name = typeof value.customerName === "string"
+    ? value.customerName.trim()
+    : "";
 
-  const message =
-    typeof value.customerMessage === "string"
-      ? value.customerMessage.trim()
-      : "";
+  const email = typeof value.customerEmail === "string"
+    ? value.customerEmail.trim()
+    : "";
+
+  const message = typeof value.customerMessage === "string"
+    ? value.customerMessage.trim()
+    : "";
 
   // Validate the unique submission identifier.
   if (
@@ -118,8 +142,7 @@ function validateEnquiry(value: unknown): {
       submissionKey,
     )
   ) {
-    errors.submissionKey =
-      "Invalid submission identifier.";
+    errors.submissionKey = "Invalid submission identifier.";
   }
 
   // The upload token is a 32-byte random value
@@ -132,39 +155,46 @@ function validateEnquiry(value: unknown): {
     name.length < 2 ||
     name.length > MAX_NAME_LENGTH
   ) {
-    errors.customerName =
-      "Enter your name (2–120 characters).";
+    errors.customerName = "Enter your name (2–120 characters).";
   }
 
   if (
     email.length > MAX_EMAIL_LENGTH ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
   ) {
-    errors.customerEmail =
-      "Enter a valid email address.";
+    errors.customerEmail = "Enter a valid email address.";
   }
 
   if (
     value.customerMessage !== undefined &&
     typeof value.customerMessage !== "string"
   ) {
-    errors.customerMessage =
-      "Your message must be text.";
+    errors.customerMessage = "Your message must be text.";
   } else if (message.length > MAX_MESSAGE_LENGTH) {
     errors.customerMessage =
       "Your message is too long (maximum 3,000 characters).";
   }
 
   if (!isRecord(value.portraitChoices)) {
-    errors.portraitChoices =
-      "Portrait choices are required.";
+    errors.portraitChoices = "Portrait choices are required.";
   } else if (
     new TextEncoder().encode(
       JSON.stringify(value.portraitChoices),
     ).length > MAX_CHOICES_BYTES
   ) {
-    errors.portraitChoices =
-      "Portrait choices are too large.";
+    errors.portraitChoices = "Portrait choices are too large.";
+  }
+
+  const expectedReferenceCount = value.expectedReferenceCount;
+
+  if (
+    typeof expectedReferenceCount !== "number" ||
+    !Number.isInteger(expectedReferenceCount) ||
+    expectedReferenceCount < 1 ||
+    expectedReferenceCount > 20
+  ) {
+    errors.expectedReferenceCount =
+      "Please provide a valid photograph count (1–20).";
   }
 
   if (Object.keys(errors).length > 0) {
@@ -178,11 +208,11 @@ function validateEnquiry(value: unknown): {
     payload: {
       submissionKey,
       uploadToken,
+      expectedReferenceCount: expectedReferenceCount as number,
       customerName: name,
       customerEmail: email,
       customerMessage: message,
-      portraitChoices:
-        value.portraitChoices as Record<string, unknown>,
+      portraitChoices: value.portraitChoices as Record<string, unknown>,
     },
     errors: {},
   };
@@ -209,6 +239,32 @@ async function hashUploadToken(
 }
 
 /**
+ * Produces a consistent JSON representation regardless of object key order.
+ * Arrays retain their original order because array order is meaningful.
+ */
+function canonicalJson(value: unknown): string {
+  function normalize(input: unknown): unknown {
+    if (Array.isArray(input)) {
+      return input.map(normalize);
+    }
+
+    if (isRecord(input)) {
+      const ordered: Record<string, unknown> = {};
+
+      for (const key of Object.keys(input).sort()) {
+        ordered[key] = normalize(input[key]);
+      }
+
+      return ordered;
+    }
+
+    return input;
+  }
+
+  return JSON.stringify(normalize(value));
+}
+
+/**
  * Checks whether an existing enquiry belongs to
  * this exact submission.
  *
@@ -222,12 +278,13 @@ function matchesExistingEnquiry(
 ): boolean {
   return (
     existing.upload_token_hash === tokenHash &&
+    existing.expected_reference_count === payload.expectedReferenceCount &&
     existing.customer_name === payload.customerName &&
     existing.customer_email === payload.customerEmail &&
     (existing.customer_message ?? "") ===
       (payload.customerMessage ?? "") &&
-    JSON.stringify(existing.portrait_choices) ===
-      JSON.stringify(payload.portraitChoices)
+    canonicalJson(existing.portrait_choices) ===
+      canonicalJson(payload.portraitChoices)
   );
 }
 
@@ -309,7 +366,7 @@ export default {
 
         if (
           new TextEncoder().encode(raw).length >
-          MAX_BODY_BYTES
+            MAX_BODY_BYTES
         ) {
           return jsonResponse(
             {
@@ -333,8 +390,7 @@ export default {
         );
       }
 
-      const { payload, errors } =
-        validateEnquiry(input);
+      const { payload, errors } = validateEnquiry(input);
 
       if (!payload) {
         return jsonResponse(
@@ -349,8 +405,45 @@ export default {
       }
 
       try {
-        const uploadTokenHash =
-          await hashUploadToken(payload.uploadToken);
+        // Identify the visitor without storing their raw IP.
+        const identity = getRateLimitIdentity(request);
+        const identityHash = await hashRateLimitIdentity(identity);
+
+        // Atomically reserve a submission allowance.
+        // Repeated submission keys do not consume another slot.
+        const { data: allowed, error: rateLimitError } = await ctx.supabaseAdmin
+          .rpc(
+            "reserve_enquiry_rate_limit",
+            {
+              p_identity_hash: identityHash,
+              p_submission_key: payload.submissionKey,
+            },
+          );
+
+        if (rateLimitError) {
+          return jsonResponse(
+            {
+              success: false,
+              code: "RATE_LIMIT_ERROR",
+              message: "The enquiry service is temporarily unavailable.",
+            },
+            503,
+          );
+        }
+
+        if (allowed !== true) {
+          return jsonResponse(
+            {
+              success: false,
+              code: "RATE_LIMIT_EXCEEDED",
+              message: "Too many enquiries have been submitted. " +
+                "Please try again later.",
+            },
+            429,
+          );
+        }
+
+        const uploadTokenHash = await hashUploadToken(payload.uploadToken);
 
         const uploadExpiresAt = new Date(
           Date.now() + UPLOAD_TOKEN_LIFETIME_MS,
@@ -366,10 +459,11 @@ export default {
             submission_key: payload.submissionKey,
             customer_name: payload.customerName,
             customer_email: payload.customerEmail,
-            customer_message:
-              payload.customerMessage ?? "",
+            customer_message: payload.customerMessage ?? "",
             portrait_choices: payload.portraitChoices,
+            expected_reference_count: payload.expectedReferenceCount,
             upload_token_hash: uploadTokenHash,
+            composition_preview_required: true,
             upload_expires_at: uploadExpiresAt,
           })
           .select("id")
@@ -400,14 +494,13 @@ export default {
         }
 
         // Retrieve the existing enquiry using its submission key.
-        const { data: existing, error: lookupError } =
-          await ctx.supabaseAdmin
-            .from("portrait_enquiries")
-            .select(
-              "id, customer_name, customer_email, customer_message, portrait_choices, upload_token_hash, upload_expires_at",
-            )
-            .eq("submission_key", payload.submissionKey)
-            .maybeSingle();
+        const { data: existing, error: lookupError } = await ctx.supabaseAdmin
+          .from("portrait_enquiries")
+          .select(
+            "id, customer_name, customer_email, customer_message, portrait_choices, expected_reference_count, composition_preview_required, upload_token_hash, upload_expires_at",
+          )
+          .eq("submission_key", payload.submissionKey)
+          .maybeSingle();
 
         if (lookupError || !existing) {
           return jsonResponse(
@@ -415,8 +508,7 @@ export default {
               success: false,
               saved: false,
               code: "SAVE_FAILED",
-              message:
-                "The enquiry could not be recovered. Please try again.",
+              message: "The enquiry could not be recovered. Please try again.",
             },
             500,
           );
@@ -453,8 +545,7 @@ export default {
             {
               success: false,
               code: "UPLOAD_PERMISSION_EXPIRED",
-              message:
-                "The upload permission has expired. Please contact us.",
+              message: "The upload permission has expired. Please contact us.",
             },
             403,
           );
@@ -474,8 +565,7 @@ export default {
             success: false,
             saved: false,
             code: "SAVE_FAILED",
-            message:
-              "The enquiry could not be saved. Please try again later.",
+            message: "The enquiry could not be saved. Please try again later.",
           },
           500,
         );

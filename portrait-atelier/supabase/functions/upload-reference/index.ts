@@ -1,4 +1,3 @@
-
 import "@supabase/functions-js/edge-runtime.d.ts";
 import { withSupabase } from "@supabase/server";
 
@@ -61,7 +60,14 @@ function matchesImageSignature(
 
   if (contentType === "image/png") {
     const signature = [
-      137, 80, 78, 71, 13, 10, 26, 10,
+      137,
+      80,
+      78,
+      71,
+      13,
+      10,
+      26,
+      10,
     ];
 
     return signature.every(
@@ -202,8 +208,7 @@ export default {
         );
       }
 
-      const contentType =
-        request.headers.get("content-type") ?? "";
+      const contentType = request.headers.get("content-type") ?? "";
 
       if (
         !contentType.toLowerCase().startsWith(
@@ -213,8 +218,7 @@ export default {
         return jsonResponse(
           {
             success: false,
-            message:
-              "Please submit an image using multipart/form-data.",
+            message: "Please submit an image using multipart/form-data.",
           },
           415,
         );
@@ -259,8 +263,7 @@ export default {
           {
             success: false,
             code: "INVALID_UPLOAD_CREDENTIALS",
-            message:
-              "Upload permission is invalid or has expired.",
+            message: "Upload permission is invalid or has expired.",
           },
           403,
         );
@@ -281,8 +284,7 @@ export default {
         return jsonResponse(
           {
             success: false,
-            message:
-              "Choose a pet or background photograph.",
+            message: "Choose a pet or background photograph.",
           },
           422,
         );
@@ -305,8 +307,7 @@ export default {
         return jsonResponse(
           {
             success: false,
-            message:
-              "Photographs must be smaller than 15 MB.",
+            message: "Photographs must be smaller than 15 MB.",
           },
           422,
         );
@@ -320,8 +321,7 @@ export default {
         return jsonResponse(
           {
             success: false,
-            message:
-              "Please use a JPG, PNG or WebP photograph.",
+            message: "Please use a JPG, PNG or WebP photograph.",
           },
           422,
         );
@@ -340,29 +340,37 @@ export default {
         return jsonResponse(
           {
             success: false,
-            message:
-              "The file is not a valid supported image format.",
+            message: "The file is not a valid supported image format.",
           },
           422,
         );
       }
 
-      const tokenHash = await hashUploadToken(
-        uploadToken,
-      );
+      if (typeof uploadToken !== "string") {
+        return jsonResponse(
+          {
+            success: false,
+            code: "INVALID_UPLOAD_CREDENTIALS",
+            message: "Upload permission is invalid.",
+          },
+          403,
+        );
+      }
+
+      const tokenHash = await hashUploadToken(uploadToken);
 
       // Verify permission before looking up private files.
-      const { data: enquiry, error: verificationError } =
-        await ctx.supabaseAdmin
-          .from("portrait_enquiries")
-          .select("id, reference_upload_count")
-          .eq("id", enquiryId)
-          .eq("upload_token_hash", tokenHash)
-          .gt(
-            "upload_expires_at",
-            new Date().toISOString(),
-          )
-          .maybeSingle();
+      const { data: enquiry, error: verificationError } = await ctx
+        .supabaseAdmin
+        .from("portrait_enquiries")
+        .select("id, reference_upload_count")
+        .eq("id", enquiryId)
+        .eq("upload_token_hash", tokenHash)
+        .gt(
+          "upload_expires_at",
+          new Date().toISOString(),
+        )
+        .maybeSingle();
 
       if (verificationError) {
         return jsonResponse(
@@ -380,8 +388,7 @@ export default {
           {
             success: false,
             code: "INVALID_UPLOAD_CREDENTIALS",
-            message:
-              "Upload permission is invalid or has expired.",
+            message: "Upload permission is invalid or has expired.",
           },
           403,
         );
@@ -393,26 +400,23 @@ export default {
 
       // A retry uses the same path instead of
       // generating a different filename.
-      const filePath =
-        `${enquiryId}/${uploadId}.${extension}`;
+      const filePath = `${enquiryId}/${uploadId}.${extension}`;
 
       // Check whether this upload has already completed.
-      const { data: existing, error: lookupError } =
-        await ctx.supabaseAdmin
-          .from("portrait_reference_files")
-          .select(
-            "id, enquiry_id, storage_path, reference_type, file_size",
-          )
-          .eq("upload_id", uploadId)
-          .maybeSingle();
+      const { data: existing, error: lookupError } = await ctx.supabaseAdmin
+        .from("portrait_reference_files")
+        .select(
+          "id, enquiry_id, storage_path, reference_type, file_size",
+        )
+        .eq("upload_id", uploadId)
+        .maybeSingle();
 
       if (lookupError) {
         return jsonResponse(
           {
             success: false,
             code: "UPLOAD_LOOKUP_FAILED",
-            message:
-              "We couldn't check the photograph's upload status.",
+            message: "We couldn't check the photograph's upload status.",
           },
           500,
         );
@@ -464,8 +468,7 @@ export default {
           {
             success: false,
             code: "UPLOAD_RESERVATION_FAILED",
-            message:
-              "We couldn't prepare the photograph upload.",
+            message: "We couldn't prepare the photograph upload.",
           },
           500,
         );
@@ -476,8 +479,7 @@ export default {
           {
             success: false,
             code: "UPLOAD_LIMIT_REACHED",
-            message:
-              "No upload slots are available for this enquiry.",
+            message: "No upload slots are available for this enquiry.",
           },
           409,
         );
@@ -485,28 +487,25 @@ export default {
 
       // The path is deterministic for this upload ID.
       // Never overwrite an existing file.
-      const { error: storageError } =
-        await ctx.supabaseAdmin.storage
-          .from(BUCKET_NAME)
-          .upload(filePath, file, {
-            contentType: file.type,
-            upsert: false,
-          });
+      const { error: storageError } = await ctx.supabaseAdmin.storage
+        .from(BUCKET_NAME)
+        .upload(filePath, file, {
+          contentType: file.type,
+          upsert: false,
+        });
 
       if (storageError) {
-        const { error: releaseError } =
-          await ctx.supabaseAdmin.rpc(
-            "release_reference_upload_slot",
-            { p_enquiry_id: enquiryId },
-          );
+        const { error: releaseError } = await ctx.supabaseAdmin.rpc(
+          "release_reference_upload_slot",
+          { p_enquiry_id: enquiryId },
+        );
 
         if (releaseError) {
           return jsonResponse(
             {
               success: false,
               code: "UPLOAD_RECOVERY_NEEDED",
-              message:
-                "We couldn't complete the upload. Please contact us.",
+              message: "We couldn't complete the upload. Please contact us.",
             },
             500,
           );
@@ -518,8 +517,7 @@ export default {
           {
             success: false,
             code: "UPLOAD_RETRY_REQUIRED",
-            message:
-              "The photograph could not be confirmed. Please retry.",
+            message: "The photograph could not be confirmed. Please retry.",
           },
           409,
         );
@@ -545,37 +543,31 @@ export default {
 
       if (recordError || !reference) {
         // Delete only the file created by this request.
-        const { error: removeError } =
-          await ctx.supabaseAdmin.storage
-            .from(BUCKET_NAME)
-            .remove([filePath]);
+        const { error: removeError } = await ctx.supabaseAdmin.storage
+          .from(BUCKET_NAME)
+          .remove([filePath]);
 
         if (removeError) {
           return jsonResponse(
             {
               success: false,
               code: "UPLOAD_RECOVERY_NEEDED",
-              message:
-                "We couldn't complete the upload. Please contact us.",
+              message: "We couldn't complete the upload. Please contact us.",
             },
             500,
           );
         }
 
-        const { error: releaseError } =
-          await ctx.supabaseAdmin.rpc(
-            "release_reference_upload_slot",
-            { p_enquiry_id: enquiryId },
-          );
+        const { error: releaseError } = await ctx.supabaseAdmin.rpc(
+          "release_reference_upload_slot",
+          { p_enquiry_id: enquiryId },
+        );
 
         return jsonResponse(
           {
             success: false,
-            code: releaseError
-              ? "UPLOAD_RECOVERY_NEEDED"
-              : "UPLOAD_FAILED",
-            message:
-              "The photograph could not be recorded. Please try again.",
+            code: releaseError ? "UPLOAD_RECOVERY_NEEDED" : "UPLOAD_FAILED",
+            message: "The photograph could not be recorded. Please try again.",
           },
           500,
         );

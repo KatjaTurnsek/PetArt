@@ -1,4 +1,3 @@
-
 import type { EnquiryResponse } from "./enquiryApi";
 
 export type ReferenceType = "pet" | "background";
@@ -15,11 +14,11 @@ export interface UploadReferenceResponse {
  * through our authenticated enquiry upload endpoint.
  */
 export async function uploadReference(
-    file: File,
-    referenceType: ReferenceType,
-    enquiry: EnquiryResponse,
-    uploadId: string,
-  ): Promise<UploadReferenceResponse> {
+  file: File,
+  referenceType: ReferenceType,
+  enquiry: EnquiryResponse,
+  uploadId: string,
+): Promise<UploadReferenceResponse> {
   const formData = new FormData();
 
   formData.append("enquiryId", enquiry.enquiryId);

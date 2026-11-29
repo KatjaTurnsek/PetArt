@@ -3,7 +3,13 @@ import { atelierState } from "../app/atelierState";
 import type { PortraitSubject } from "../app/atelierState";
 import { savePortraitSubjects } from "../app/photoStorage";
 import { preparePetCutout } from "../app/multiPetPreview";
-import { drawGroundShadow, getGroundShadowSprite, groundShadowBounds, hasGroundShadow, setGroundShadow } from "../app/groundShadow";
+import {
+  drawGroundShadow,
+  getGroundShadowSprite,
+  groundShadowBounds,
+  hasGroundShadow,
+  setGroundShadow,
+} from "../app/groundShadow";
 
 const MIN_SCALE = 0.3;
 const MAX_SCALE = 2.5;
@@ -18,8 +24,12 @@ function clamp(value: number, minimum: number, maximum: number): number {
 /** Adds the multi-pet editor only when several photographs are present. */
 export function initMultiPetComposition(): void {
   const preview = document.querySelector<HTMLElement>("#size-preview-second");
-  const existingControls = document.querySelector<HTMLElement>("#canvas-composition-controls");
-  const comparisonPreview = document.querySelector<HTMLElement>("#size-preview-first");
+  const existingControls = document.querySelector<HTMLElement>(
+    "#canvas-composition-controls",
+  );
+  const comparisonPreview = document.querySelector<HTMLElement>(
+    "#size-preview-first",
+  );
   if (!preview || !existingControls || !comparisonPreview) {
     throw new Error("Multi-pet canvas elements not found.");
   }
@@ -31,7 +41,8 @@ export function initMultiPetComposition(): void {
 
   const heading = document.createElement("p");
   heading.className = "composition-instruction";
-  heading.textContent = "Select a pet, drag it to move, or adjust its size below.";
+  heading.textContent =
+    "Select a pet, drag it to move, or adjust its size below.";
 
   const pickerLabel = document.createElement("label");
   pickerLabel.htmlFor = "multi-pet-selected";
@@ -49,31 +60,43 @@ export function initMultiPetComposition(): void {
   sizeSlider.max = String(MAX_SCALE);
   sizeSlider.step = "0.05";
   const sizeValue = document.createElement("output");
-  sizeValue.htmlFor = sizeSlider.id;
+  sizeValue.setAttribute("for", sizeSlider.id);
 
   const shadowRow = document.createElement("label");
   shadowRow.className = "multi-pet-shadow-option";
-  shadowRow.style.cssText = "display:flex;align-items:center;gap:10px;margin:12px 0;cursor:pointer;";
+  shadowRow.style.cssText =
+    "display:flex;align-items:center;gap:10px;margin:12px 0;cursor:pointer;";
   const shadowToggle = document.createElement("input");
   shadowToggle.type = "checkbox";
   shadowToggle.id = "multi-pet-ground-shadow";
-  shadowRow.append(shadowToggle, document.createTextNode("Soft ground shadow (full-body pets)"));
+  shadowRow.append(
+    shadowToggle,
+    document.createTextNode("Soft ground shadow (full-body pets)"),
+  );
 
   const frontButton = document.createElement("button");
   frontButton.type = "button";
   frontButton.className = "btn btn-secondary";
   frontButton.textContent = "";
-  frontButton.append(Object.assign(document.createElement("span"), {
-    textContent: "▣↑", className: "layer-icon",
-  }), document.createTextNode(" Move in front"));
+  frontButton.append(
+    Object.assign(document.createElement("span"), {
+      textContent: "▣↑",
+      className: "layer-icon",
+    }),
+    document.createTextNode(" Move in front"),
+  );
 
   const backButton = document.createElement("button");
   backButton.type = "button";
   backButton.className = "btn btn-secondary";
   backButton.textContent = "";
-  backButton.append(Object.assign(document.createElement("span"), {
-    textContent: "▣↓", className: "layer-icon",
-  }), document.createTextNode(" Move behind"));
+  backButton.append(
+    Object.assign(document.createElement("span"), {
+      textContent: "▣↓",
+      className: "layer-icon",
+    }),
+    document.createTextNode(" Move behind"),
+  );
 
   const resetButton = document.createElement("button");
   resetButton.type = "button";
@@ -103,7 +126,9 @@ export function initMultiPetComposition(): void {
   let requestId = 0;
   let saveQueue: Promise<void> = Promise.resolve();
   const extracted = new Map<string, ExtractedImage>();
-  function prepareSubject(subject: PortraitSubject): Promise<HTMLCanvasElement> {
+  function prepareSubject(
+    subject: PortraitSubject,
+  ): Promise<HTMLCanvasElement> {
     return preparePetCutout(subject);
   }
   // Preview every pet in each shape card, rather than showing only
@@ -119,8 +144,12 @@ export function initMultiPetComposition(): void {
     const subjects = orderedSubjects();
     const multiPet = subjects.length > 1;
     const activeIds = new Set(subjects.map((subject) => subject.id));
-    for (const [id, stored] of fallbackUrls) {
-      if (!activeIds.has(id) || subjects.find((subject) => subject.id === id)?.photo !== stored.file) {
+
+    for (const [id, stored] of Array.from(fallbackUrls.entries())) {
+      if (
+        !activeIds.has(id) ||
+        subjects.find((subject) => subject.id === id)?.photo !== stored.file
+      ) {
         URL.revokeObjectURL(stored.url);
         fallbackUrls.delete(id);
         fallbackImages.delete(id);
@@ -128,7 +157,9 @@ export function initMultiPetComposition(): void {
     }
 
     for (const card of shapeCards) {
-      const illustration = card.querySelector<HTMLElement>(".shape-illustration");
+      const illustration = card.querySelector<HTMLElement>(
+        ".shape-illustration",
+      );
       if (!illustration) continue;
       card.classList.toggle("has-pet-composition", multiPet);
       illustration.querySelector(".shape-pet-preview")?.remove();
@@ -138,8 +169,16 @@ export function initMultiPetComposition(): void {
       const shape = card.dataset.shape;
       panel.dataset.shape = shape ?? "portrait";
       const canvas = document.createElement("canvas");
-      canvas.width = shape === "landscape" ? 240 : shape === "square" ? 200 : 160;
-      canvas.height = shape === "landscape" ? 160 : shape === "square" ? 200 : 220;
+      canvas.width = shape === "landscape"
+        ? 240
+        : shape === "square"
+        ? 200
+        : 160;
+      canvas.height = shape === "landscape"
+        ? 160
+        : shape === "square"
+        ? 200
+        : 220;
       canvas.setAttribute("aria-hidden", "true");
       panel.append(canvas);
       illustration.append(panel);
@@ -149,23 +188,43 @@ export function initMultiPetComposition(): void {
       ctx.clearRect(0, 0, width, height);
       ctx.fillStyle = "#eee7dd";
       ctx.fillRect(0, 0, width, height);
-      for (const subject of subjects.slice().sort((a, b) => a.layer - b.layer)) {
+      for (
+        const subject of subjects.slice().sort((a, b) => a.layer - b.layer)
+      ) {
         const cutout = extracted.get(subject.id);
-        if (cutout?.file !== subject.photo || !hasGroundShadow(subject.id)) continue;
-        const scale = height * BASE_HEIGHT / cutout.image.height * subject.scale;
-        drawGroundShadow(ctx, cutout.image,
-          subject.position.x * width, subject.position.y * height, scale);
+        if (
+          cutout?.file !== subject.photo || !hasGroundShadow(subject.id)
+        ) continue;
+        const scale = height * BASE_HEIGHT / cutout.image.height *
+          subject.scale;
+        drawGroundShadow(
+          ctx,
+          cutout.image,
+          subject.position.x * width,
+          subject.position.y * height,
+          scale,
+        );
       }
-      for (const subject of subjects.slice().sort((a, b) => a.layer - b.layer)) {
+      for (
+        const subject of subjects.slice().sort((a, b) => a.layer - b.layer)
+      ) {
         const cutout = extracted.get(subject.id);
         if (cutout?.file === subject.photo) {
           const source = cutout.image;
           const scale = height * BASE_HEIGHT / source.height * subject.scale;
           ctx.save();
-          ctx.translate(subject.position.x * width, subject.position.y * height);
+          ctx.translate(
+            subject.position.x * width,
+            subject.position.y * height,
+          );
           ctx.rotate(subject.rotation * Math.PI / 180);
-          ctx.drawImage(source, -source.width * scale / 2, -source.height * scale / 2,
-            source.width * scale, source.height * scale);
+          ctx.drawImage(
+            source,
+            -source.width * scale / 2,
+            -source.height * scale / 2,
+            source.width * scale,
+            source.height * scale,
+          );
           ctx.restore();
           continue;
         }
@@ -173,7 +232,10 @@ export function initMultiPetComposition(): void {
         let cached = fallbackUrls.get(subject.id);
         if (!cached || cached.file !== subject.photo) {
           if (cached) URL.revokeObjectURL(cached.url);
-          cached = { file: subject.photo, url: URL.createObjectURL(subject.photo) };
+          cached = {
+            file: subject.photo,
+            url: URL.createObjectURL(subject.photo),
+          };
           fallbackUrls.set(subject.id, cached);
           const image = new Image();
           fallbackImages.set(subject.id, image);
@@ -186,10 +248,19 @@ export function initMultiPetComposition(): void {
           const index = subjects.indexOf(subject);
           const cellHeight = height * 0.55;
           const cellWidth = slotWidth * 0.92;
-          const fit = Math.min(cellWidth / image.naturalWidth, cellHeight / image.naturalHeight);
+          const fit = Math.min(
+            cellWidth / image.naturalWidth,
+            cellHeight / image.naturalHeight,
+          );
           const w = image.naturalWidth * fit;
           const h = image.naturalHeight * fit;
-          ctx.drawImage(image, (index + 0.5) * slotWidth - w / 2, (height - h) / 2, w, h);
+          ctx.drawImage(
+            image,
+            (index + 0.5) * slotWidth - w / 2,
+            (height - h) / 2,
+            w,
+            h,
+          );
         }
       }
     }
@@ -240,14 +311,18 @@ export function initMultiPetComposition(): void {
       let stored = instantUrls.get(subject.id);
       if (!stored || stored.file !== subject.photo) {
         if (stored) URL.revokeObjectURL(stored.url);
-        stored = { file: subject.photo, url: URL.createObjectURL(subject.photo) };
+        stored = {
+          file: subject.photo,
+          url: URL.createObjectURL(subject.photo),
+        };
         instantUrls.set(subject.id, stored);
       }
       const image = document.createElement("img");
       image.src = stored.url;
       image.alt = "";
-      image.style.cssText =
-        `display:block;max-width:${Math.floor(90 / subjects.length)}%;max-height:65%;object-fit:contain;border-radius:3px;`;
+      image.style.cssText = `display:block;max-width:${
+        Math.floor(90 / subjects.length)
+      }%;max-height:65%;object-fit:contain;border-radius:3px;`;
       instantPreview.append(image);
     }
     elements.preview.append(instantPreview);
@@ -291,10 +366,17 @@ export function initMultiPetComposition(): void {
     ctx.clearRect(0, 0, width, height);
     for (const subject of orderedSubjects()) {
       const item = extracted.get(subject.id);
-      if (!item || item.file !== subject.photo || !hasGroundShadow(subject.id)) continue;
+      if (
+        !item || item.file !== subject.photo || !hasGroundShadow(subject.id)
+      ) continue;
       const scale = height * BASE_HEIGHT / item.image.height * subject.scale;
-      drawGroundShadow(ctx, item.image, subject.position.x * width,
-        subject.position.y * height, scale);
+      drawGroundShadow(
+        ctx,
+        item.image,
+        subject.position.x * width,
+        subject.position.y * height,
+        scale,
+      );
     }
     for (const subject of orderedSubjects()) {
       const item = extracted.get(subject.id);
@@ -303,9 +385,13 @@ export function initMultiPetComposition(): void {
       ctx.save();
       ctx.translate(subject.position.x * width, subject.position.y * height);
       ctx.rotate(subject.rotation * Math.PI / 180);
-      ctx.drawImage(item.image,
-        -item.image.width * scale / 2, -item.image.height * scale / 2,
-        item.image.width * scale, item.image.height * scale);
+      ctx.drawImage(
+        item.image,
+        -item.image.width * scale / 2,
+        -item.image.height * scale / 2,
+        item.image.width * scale,
+        item.image.height * scale,
+      );
       ctx.restore();
     }
   }
@@ -316,8 +402,12 @@ export function initMultiPetComposition(): void {
       position: { ...subject.position },
       referencePhotos: [...subject.referencePhotos],
     }));
-    saveQueue = saveQueue.catch(() => {}).then(() => savePortraitSubjects(snapshot))
-      .catch(() => { status.textContent = "Your arrangement could not be saved."; });
+    saveQueue = saveQueue.catch(() => {}).then(() =>
+      savePortraitSubjects(snapshot)
+    )
+      .catch(() => {
+        status.textContent = "Your arrangement could not be saved.";
+      });
   }
 
   function isActive(): boolean {
@@ -336,13 +426,17 @@ export function initMultiPetComposition(): void {
   }
 
   function orderedSubjects(): PortraitSubject[] {
-    return [...atelierState.portrait.subjects].sort((a, b) => a.layer - b.layer);
+    return [...atelierState.portrait.subjects].sort((a, b) =>
+      a.layer - b.layer
+    );
   }
 
   function setSelected(id: string): void {
     selectedId = id;
     picker.value = id;
-    const subject = atelierState.portrait.subjects.find((item) => item.id === id);
+    const subject = atelierState.portrait.subjects.find((item) =>
+      item.id === id
+    );
     if (!subject) return;
     sizeSlider.value = String(subject.scale);
     shadowToggle.checked = hasGroundShadow(id);
@@ -365,12 +459,20 @@ export function initMultiPetComposition(): void {
       if (!shape || !item) continue;
       const base = height * BASE_HEIGHT / item.image.height;
       const actualScale = base * subject.scale;
-      shape.position({ x: subject.position.x * width, y: subject.position.y * height });
+      shape.position({
+        x: subject.position.x * width,
+        y: subject.position.y * height,
+      });
       shape.scale({ x: actualScale, y: actualScale });
       shape.rotation(subject.rotation);
       const shadow = shadowShapes.get(subject.id);
       if (shadow) {
-        const box = groundShadowBounds(item.image, shape.x(), shape.y(), actualScale);
+        const box = groundShadowBounds(
+          item.image,
+          shape.x(),
+          shape.y(),
+          actualScale,
+        );
         shadow.position({ x: box.x, y: box.y });
         shadow.size({ width: box.width, height: box.height });
         shadow.visible(hasGroundShadow(subject.id));
@@ -430,8 +532,14 @@ export function initMultiPetComposition(): void {
         subject.position.y = clamp(shape.y() / stage.height(), 0, 1);
         const shadow = shadowShapes.get(subject.id);
         if (shadow) {
-          const actualScale = stage.height() * BASE_HEIGHT / item.image.height * subject.scale;
-          const box = groundShadowBounds(item.image, shape.x(), shape.y(), actualScale);
+          const actualScale = stage.height() * BASE_HEIGHT / item.image.height *
+            subject.scale;
+          const box = groundShadowBounds(
+            item.image,
+            shape.x(),
+            shape.y(),
+            actualScale,
+          );
           shadow.position({ x: box.x, y: box.y });
           shadow.size({ width: box.width, height: box.height });
           layer?.batchDraw();
@@ -449,7 +557,9 @@ export function initMultiPetComposition(): void {
     }
     applyPositions();
     if (selectedId && shapes.has(selectedId)) setSelected(selectedId);
-    else if (atelierState.portrait.subjects[0]) setSelected(atelierState.portrait.subjects[0].id);
+    else if (atelierState.portrait.subjects[0]) {
+      setSelected(atelierState.portrait.subjects[0].id);
+    }
   }
 
   async function refresh(): Promise<void> {
@@ -459,7 +569,10 @@ export function initMultiPetComposition(): void {
     drawShapeCards();
     tools.hidden = !hasSeveralPets;
     elements.preview.classList.toggle("is-multi-pet-active", active);
-    elements.preview.classList.toggle("is-multi-pet-before-size", active && atelierState.canvas.sizeId === null);
+    elements.preview.classList.toggle(
+      "is-multi-pet-before-size",
+      active && atelierState.canvas.sizeId === null,
+    );
     destroyStage();
     hideInstantPreview();
     // canvasSizePreview replaces preview children on every size change.
@@ -469,10 +582,13 @@ export function initMultiPetComposition(): void {
     drawComparison();
     if (!active) {
       if (hasSeveralPets) {
-        status.textContent = "Your pets will appear here when the preview is ready.";
+        status.textContent =
+          "Your pets will appear here when the preview is ready.";
         picker.replaceChildren();
         atelierState.portrait.subjects.forEach((subject, index) => {
-          picker.add(new Option(subject.name || `Pet ${index + 1}`, subject.id));
+          picker.add(
+            new Option(subject.name || `Pet ${index + 1}`, subject.id),
+          );
         });
         picker.disabled = true;
         sizeSlider.disabled = true;
@@ -500,7 +616,11 @@ export function initMultiPetComposition(): void {
     });
 
     // Only arrange defaults; never overwrite an existing customer arrangement.
-    if (subjects.every((subject) => subject.position.x === 0.5 && subject.position.y === 0.5)) {
+    if (
+      subjects.every((subject) =>
+        subject.position.x === 0.5 && subject.position.y === 0.5
+      )
+    ) {
       subjects.forEach((subject, index) => {
         subject.position.x = (index + 1) / (subjects.length + 1);
         subject.position.y = 0.54;
@@ -516,29 +636,43 @@ export function initMultiPetComposition(): void {
     // Give immediate feedback on a first visit and when a photograph changes.
     if (pending.length > 0) {
       showInstantPreview();
-      setLoading("Preparing your composition", "Starting background removal…", 0);
+      setLoading(
+        "Preparing your composition",
+        "Starting background removal…",
+        0,
+      );
     }
 
     let completed = 0;
     for (const subject of pending) {
       if (currentRequest !== requestId) return;
       const petName = subject.name || `Pet ${subjects.indexOf(subject) + 1}`;
-      setLoading("Preparing your composition",
-        `Separating ${petName} from the background (${completed + 1} of ${pending.length})…`,
-        Math.round(completed / pending.length * 100));
+      setLoading(
+        "Preparing your composition",
+        `Separating ${petName} from the background (${
+          completed + 1
+        } of ${pending.length})…`,
+        Math.round(completed / pending.length * 100),
+      );
       try {
         const file = subject.photo;
         const cropped = await prepareSubject(subject);
         // Store completed results even if the layout changed while processing.
-        if (atelierState.portrait.subjects.some((item) => item.id === subject.id && item.photo === file)) {
+        if (
+          atelierState.portrait.subjects.some((item) =>
+            item.id === subject.id && item.photo === file
+          )
+        ) {
           extracted.set(subject.id, { file, image: cropped });
         }
         if (currentRequest !== requestId) return;
         drawShapeCards();
         completed++;
-        setLoading("Preparing your composition",
+        setLoading(
+          "Preparing your composition",
           `${completed} of ${pending.length} photographs prepared`,
-          Math.round(completed / pending.length * 100));
+          Math.round(completed / pending.length * 100),
+        );
       } catch {
         if (currentRequest !== requestId) return;
         hideLoading();
@@ -574,7 +708,9 @@ export function initMultiPetComposition(): void {
     document.dispatchEvent(new Event("atelier:composition-changed"));
   });
   sizeSlider.addEventListener("input", () => {
-    const subject = atelierState.portrait.subjects.find((item) => item.id === selectedId);
+    const subject = atelierState.portrait.subjects.find((item) =>
+      item.id === selectedId
+    );
     if (!subject) return;
     subject.scale = clamp(Number(sizeSlider.value), MIN_SCALE, MAX_SCALE);
     sizeValue.textContent = `${Math.round(subject.scale * 100)}%`;
@@ -591,7 +727,9 @@ export function initMultiPetComposition(): void {
     // restored composition contains duplicate or nonsequential values.
     const [selected] = subjects.splice(index, 1);
     subjects.splice(next, 0, selected);
-    subjects.forEach((subject, position) => { subject.layer = position; });
+    subjects.forEach((subject, position) => {
+      subject.layer = position;
+    });
     save();
     buildStage();
   }
@@ -609,11 +747,18 @@ export function initMultiPetComposition(): void {
     buildStage();
   });
 
-  document.addEventListener("atelier:preview-updated", () => { void refresh(); });
-  document.addEventListener("atelier:subjects-changed", () => { void refresh(); });
+  document.addEventListener("atelier:preview-updated", () => {
+    void refresh();
+  });
+  document.addEventListener("atelier:subjects-changed", () => {
+    void refresh();
+  });
   const observer = new ResizeObserver(() => {
     if (stage) {
-      stage.size({ width: elements.preview.clientWidth, height: elements.preview.clientHeight });
+      stage.size({
+        width: elements.preview.clientWidth,
+        height: elements.preview.clientHeight,
+      });
       applyPositions();
     }
     drawComparison();

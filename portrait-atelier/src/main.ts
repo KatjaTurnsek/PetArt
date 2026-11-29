@@ -17,6 +17,15 @@ import { initFrameSelection } from "./screens/frameSelection";
 import { initRoomVisualiser } from "./screens/roomVisualiser";
 import { initPortraitSummary } from "./screens/portraitSummary";
 import { initEnquiryForm } from "./screens/enquiryForm";
+
+import { captureCompositionPreview } from "./app/compositionPreviewExport";
+import { getCompositionPreviewSignature } from "./app/compositionPreviewSignature";
+
+import {
+  loadCompositionPreview,
+  saveCompositionPreview,
+} from "./app/compositionPreviewStorage";
+
 import "./styles/enquiryForm.css";
 import "./styles/portraitSummary.css";
 
@@ -34,9 +43,13 @@ function isValidStep(step: number): boolean {
  * Updates the Atelier progress indicator.
  */
 function updateProgress(step: number): void {
-  const buttons = document.querySelectorAll<HTMLButtonElement>(".atelier-progress-step");
+  const buttons = document.querySelectorAll<HTMLButtonElement>(
+    ".atelier-progress-step",
+  );
 
-  const status = document.querySelector<HTMLElement>("#atelier-progress-status");
+  const status = document.querySelector<HTMLElement>(
+    "#atelier-progress-status",
+  );
 
   const fill = document.querySelector<HTMLElement>("#atelier-progress-fill");
 
@@ -79,7 +92,9 @@ function goToStep(step: number): void {
 
   const canvasScreen = document.querySelector<HTMLElement>("#canvas-screen");
 
-  const backgroundScreen = document.querySelector<HTMLElement>("#background-screen");
+  const backgroundScreen = document.querySelector<HTMLElement>(
+    "#background-screen",
+  );
   const frameScreen = document.querySelector<HTMLElement>("#frame-screen");
   const roomScreen = document.querySelector<HTMLElement>("#room-screen");
   const summaryScreen = document.querySelector<HTMLElement>("#summary-screen");
@@ -161,7 +176,9 @@ function goToStep(step: number): void {
  * any available Atelier stage.
  */
 function initProgressNavigation(): void {
-  const buttons = document.querySelectorAll<HTMLButtonElement>(".atelier-progress-step");
+  const buttons = document.querySelectorAll<HTMLButtonElement>(
+    ".atelier-progress-step",
+  );
 
   buttons.forEach((button) => {
     button.addEventListener("click", () => {
@@ -182,7 +199,9 @@ function initProgressNavigation(): void {
  * the customer chooses a different shape.
  */
 function initCanvasShapeSelection(): void {
-  const shapeButtons = document.querySelectorAll<HTMLButtonElement>(".shape-option");
+  const shapeButtons = document.querySelectorAll<HTMLButtonElement>(
+    ".shape-option",
+  );
 
   type CanvasShape = "portrait" | "landscape" | "square";
 
@@ -233,7 +252,9 @@ function initCanvasShapeSelection(): void {
 function initNavigation(): void {
   // Step 1 → Step 2
   // Both modes share the same screens and preserve customer selections.
-  const choiceButtons = document.querySelectorAll<HTMLButtonElement>("[data-choice]");
+  const choiceButtons = document.querySelectorAll<HTMLButtonElement>(
+    "[data-choice]",
+  );
 
   choiceButtons.forEach((button) => {
     button.addEventListener("click", () => {
@@ -250,29 +271,38 @@ function initNavigation(): void {
   });
 
   // Step 2 → Step 1
-  document.querySelector<HTMLButtonElement>("#photo-back")?.addEventListener("click", () => {
-    goToStep(1);
-  });
+  document.querySelector<HTMLButtonElement>("#photo-back")?.addEventListener(
+    "click",
+    () => {
+      goToStep(1);
+    },
+  );
 
   // Step 2 → Step 3
-  document.querySelector<HTMLButtonElement>("#photo-continue")?.addEventListener("click", () => {
-    goToStep(3);
-  });
+  document.querySelector<HTMLButtonElement>("#photo-continue")
+    ?.addEventListener("click", () => {
+      goToStep(3);
+    });
 
   // Step 3 → Step 2
-  document.querySelector<HTMLButtonElement>("#canvas-back")?.addEventListener("click", () => {
-    goToStep(2);
-  });
+  document.querySelector<HTMLButtonElement>("#canvas-back")?.addEventListener(
+    "click",
+    () => {
+      goToStep(2);
+    },
+  );
 
   // Step 3 → Step 4
-  document.querySelector<HTMLButtonElement>("#canvas-continue")?.addEventListener("click", () => {
-    goToStep(4);
-  });
+  document.querySelector<HTMLButtonElement>("#canvas-continue")
+    ?.addEventListener("click", () => {
+      goToStep(4);
+    });
 
   // Step 4 → Step 3
-  document.querySelector<HTMLButtonElement>("#background-back")?.addEventListener("click", () => {
-    goToStep(3);
-  });
+  document.querySelector<HTMLButtonElement>("#background-back")
+    ?.addEventListener("click", () => {
+      goToStep(3);
+    });
 
   // Step 4 → Step 5
   document
@@ -282,13 +312,61 @@ function initNavigation(): void {
     });
 
   // Step 5 → Step 4
-  document.querySelector<HTMLButtonElement>("#frame-back")?.addEventListener("click", () => {
-    goToStep(4);
-  });
+  document.querySelector<HTMLButtonElement>("#frame-back")?.addEventListener(
+    "click",
+    () => {
+      goToStep(4);
+    },
+  );
 
-  document
-    .querySelector<HTMLButtonElement>("#frame-continue")
-    ?.addEventListener("click", () => goToStep(6));
+  const frameContinue = document.querySelector<HTMLButtonElement>(
+    "#frame-continue",
+  );
+
+  frameContinue?.addEventListener("click", async () => {
+    if (frameContinue.disabled) return;
+
+    const feedback = document.querySelector<HTMLElement>("#frame-feedback");
+
+    frameContinue.disabled = true;
+
+    try {
+      // Step 5 is still visible, so its composition can be captured.
+
+      const signatureBefore = getCompositionPreviewSignature();
+
+      // Capture the portrait while Step 5 is still visible.
+      const preview = await captureCompositionPreview();
+
+      const signatureAfter = getCompositionPreviewSignature();
+
+      // Don't save an image if the customer changed something
+      // while the asynchronous capture was running.
+      if (signatureBefore !== signatureAfter) {
+        throw new Error(
+          "Your portrait changed during capture. Please try again.",
+        );
+      }
+
+      // Save the image and its matching composition signature.
+      await saveCompositionPreview(preview, signatureAfter);
+
+      const verifiedPreview = await loadCompositionPreview();
+
+      if (!verifiedPreview) {
+        throw new Error("Composition preview was not found after saving.");
+      }
+
+      goToStep(6);
+    } catch {
+      if (feedback) {
+        feedback.textContent =
+          "We couldn't save your portrait preview. Please try again.";
+      }
+    } finally {
+      frameContinue.disabled = false;
+    }
+  });
 
   document
     .querySelector<HTMLButtonElement>("#room-back")
@@ -322,13 +400,16 @@ async function startAtelier(): Promise<void> {
     if (
       (atelierState.currentStep !== 5 && atelierState.currentStep !== 6) ||
       pendingFrameRefresh !== 0
-    )
+    ) {
       return;
+    }
 
     pendingFrameRefresh = window.requestAnimationFrame(() => {
       pendingFrameRefresh = 0;
 
-      if (atelierState.currentStep !== 5 && atelierState.currentStep !== 6) return;
+      if (atelierState.currentStep !== 5 && atelierState.currentStep !== 6) {
+        return;
+      }
 
       // Step 4 builds the current multi-pet composition synchronously when ready.
       document.dispatchEvent(new Event("atelier:background-screen-opened"));
@@ -342,8 +423,14 @@ async function startAtelier(): Promise<void> {
     });
   }
 
-  document.addEventListener("atelier:subjects-changed", refreshFramingAfterPhotoRestore);
-  document.addEventListener("atelier:cutout-ready", refreshFramingAfterPhotoRestore);
+  document.addEventListener(
+    "atelier:subjects-changed",
+    refreshFramingAfterPhotoRestore,
+  );
+  document.addEventListener(
+    "atelier:cutout-ready",
+    refreshFramingAfterPhotoRestore,
+  );
 
   // Step 2 — Photograph
   initPhotoUpload();

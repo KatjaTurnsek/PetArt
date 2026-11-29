@@ -4,6 +4,7 @@ const DB_NAME = "portrait-atelier";
 const STORE_NAME = "photographs";
 const PHOTO_KEY = "current-pet-photo";
 const SUBJECTS_KEY = "portrait-subjects-v1";
+const ENQUIRY_BACKGROUND_KEY = "enquiry-background-v1";
 
 function openDatabase(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -100,4 +101,24 @@ export async function loadPortraitSubjects(): Promise<PortraitSubject[]> {
     throw new Error("Saved portrait subjects are invalid.");
   }
   return value as PortraitSubject[];
+}
+
+/**
+ * Saves the optional background photograph selected
+ * directly in the enquiry form.
+ */
+export async function saveEnquiryBackground(
+  file: File | null,
+): Promise<void> {
+  await writeRecord(ENQUIRY_BACKGROUND_KEY, file);
+}
+
+/**
+ * Restores the optional enquiry background after
+ * a browser refresh.
+ */
+export async function loadEnquiryBackground(): Promise<File | null> {
+  const value = await readRecord(ENQUIRY_BACKGROUND_KEY);
+
+  return value instanceof File ? value : null;
 }
