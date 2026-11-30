@@ -6,12 +6,19 @@ import { withSupabase } from "@supabase/server";
  *
  * Authenticates the upload token before asking PostgreSQL
  * to verify and complete the enquiry.
+ *
+ * Triggers independent artist and customer emails
+ * after successful completion.
  */
 
 interface CompletionRequest {
   enquiryId: string;
   uploadToken: string;
 }
+
+type CompletionEmailFunction =
+  | "send-enquiry-notification"
+  | "send-customer-confirmation";
 
 function jsonResponse(
   body: Record<string, unknown>,
@@ -49,13 +56,14 @@ async function hashUploadToken(token: string): Promise<string> {
 }
 
 /**
- * Notify the artist after the database confirms completion.
+ * Requests an email notification from a server-only Edge Function.
  *
- * This runs only on the server. The secret API key
- * is never exposed to the customer's browser.
+ * The secret API key is never exposed to the customer's browser.
+ * Email delivery failures must never undo a completed enquiry.
  */
-async function sendCompletionNotification(
+async function sendCompletionEmail(
   enquiryId: string,
+  functionName: CompletionEmailFunction,
 ): Promise<void> {
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
@@ -74,11 +82,11 @@ async function sendCompletionNotification(
     const secretKey = namedSecret ?? Deno.env.get("SUPABASE_SECRET_KEY");
 
     if (!supabaseUrl || !secretKey) {
-      throw new Error("Notification service is not configured.");
+      throw new Error("Email service is not configured.");
     }
 
     const endpoint = new URL(
-      "/functions/v1/send-enquiry-notification",
+      `/functions/v1/${functionName}`,
       supabaseUrl,
     );
 
@@ -94,14 +102,14 @@ async function sendCompletionNotification(
 
     if (!response.ok) {
       throw new Error(
-        `Notification service returned HTTP ${response.status}.`,
+        `Email service returned HTTP ${response.status}.`,
       );
     }
   } catch (error: unknown) {
-    // The enquiry remains completed even when email delivery fails.
-    // An unsent notification can be recovered separately.
+    // The enquiry remains completed even if email delivery fails.
+    // Unsent emails can be recovered independently.
     console.error(
-      "Enquiry notification failed:",
+      `${functionName} failed:`,
       error instanceof Error ? error.message : "Unknown error",
     );
   }
@@ -166,7 +174,10 @@ export default {
         !/^[A-Za-z0-9_-]{43}$/.test(uploadToken)
       ) {
         return jsonResponse(
-          { success: false, message: "Invalid enquiry credentials." },
+          {
+            success: false,
+            message: "Invalid enquiry credentials.",
+          },
           422,
         );
       }
@@ -181,7 +192,8 @@ export default {
           credentials.uploadToken,
         );
 
-        const { data: enquiry, error: lookupError } = await ctx.supabaseAdmin
+        const { data: enquiry, error: lookupError } = await ctx
+          .supabaseAdmin
           .from("portrait_enquiries")
           .select(
             "id, upload_token_hash, upload_expires_at",
@@ -191,7 +203,10 @@ export default {
 
         if (lookupError) {
           return jsonResponse(
-            { success: false, message: "Enquiry lookup failed." },
+            {
+              success: false,
+              message: "Enquiry lookup failed.",
+            },
             503,
           );
         }
@@ -201,7 +216,10 @@ export default {
           enquiry.upload_token_hash !== tokenHash
         ) {
           return jsonResponse(
-            { success: false, message: "Enquiry not authorised." },
+            {
+              success: false,
+              message: "Enquiry not authorised.",
+            },
             403,
           );
         }
@@ -211,15 +229,19 @@ export default {
           Date.parse(enquiry.upload_expires_at) <= Date.now()
         ) {
           return jsonResponse(
-            { success: false, message: "Upload permission expired." },
+            {
+              success: false,
+              message: "Upload permission expired.",
+            },
             403,
           );
         }
 
-        // The database performs the photograph-count check
-        // and completion update within one transaction.
+        // The database verifies the required photographs
+        // and composition before completing the enquiry.
         const { data: completed, error: completionError } = await ctx
-          .supabaseAdmin.rpc(
+          .supabaseAdmin
+          .rpc(
             "complete_portrait_enquiry",
             {
               p_enquiry_id: credentials.enquiryId,
@@ -247,9 +269,19 @@ export default {
           );
         }
 
-        // The enquiry is complete. Attempt the artist notification.
-        // Email failure must not undo a successfully saved enquiry.
-        await sendCompletionNotification(credentials.enquiryId);
+        // The enquiry is complete.
+        // Attempt both emails independently and in parallel.
+        // Email failures must not undo the completed enquiry.
+        await Promise.all([
+          sendCompletionEmail(
+            credentials.enquiryId,
+            "send-enquiry-notification",
+          ),
+          sendCompletionEmail(
+            credentials.enquiryId,
+            "send-customer-confirmation",
+          ),
+        ]);
 
         return jsonResponse(
           {

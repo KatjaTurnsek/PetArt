@@ -526,5 +526,11 @@
       "import_map": "./functions/upload-composition-preview/deno.json",
       "entrypoint": "./functions/upload-composition-preview/index.ts",
     },
+    "send-customer-confirmation": {
+      "enabled": true,
+      "verify_jwt": false,
+      "import_map": "./functions/send-customer-confirmation/deno.json",
+      "entrypoint": "./functions/send-customer-confirmation/index.ts"
+    },
   },
 }

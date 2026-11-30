@@ -70,7 +70,7 @@ export function initEnquiryForm(): void {
   );
 
   const honeypot = document.querySelector<HTMLInputElement>(
-    "#enquiry-website",
+    "#enquiry-check",
   );
 
   const name = document.querySelector<HTMLInputElement>(
