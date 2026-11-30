@@ -538,5 +538,11 @@
       "import_map": "./functions/cancel-enquiry/deno.json",
       "entrypoint": "./functions/cancel-enquiry/index.ts"
     },
+    "cleanup-enquiries": {
+      "enabled": true,
+      "verify_jwt": false,
+      "import_map": "./functions/cleanup-enquiries/deno.json",
+      "entrypoint": "./functions/cleanup-enquiries/index.ts"
+    },
   },
 }
