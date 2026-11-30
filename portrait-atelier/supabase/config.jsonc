@@ -532,5 +532,11 @@
       "import_map": "./functions/send-customer-confirmation/deno.json",
       "entrypoint": "./functions/send-customer-confirmation/index.ts"
     },
+    "cancel-enquiry": {
+      "enabled": true,
+      "verify_jwt": false,
+      "import_map": "./functions/cancel-enquiry/deno.json",
+      "entrypoint": "./functions/cancel-enquiry/index.ts"
+    },
   },
 }

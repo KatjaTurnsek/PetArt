@@ -23,6 +23,7 @@ import {
 } from "../app/photoStorage";
 import { isUsingExamplePhotos } from "./photoUpload";
 import { completeEnquiry } from "../app/enquiryCompletionApi";
+import { cancelEnquiry } from "../app/enquiryCancellationApi";
 
 import {
   loadMatchingCompositionPreview,
@@ -62,6 +63,7 @@ function createUploadToken(): string {
  * Step 7 — Submit an enquiry and its reference photographs.
  *
  * Preserves unfinished submissions in sessionStorage.
+ * Supports resuming or securely cancelling unfinished submissions.
  * Photograph files remain in IndexedDB.
  */
 export function initEnquiryForm(): void {
@@ -121,6 +123,18 @@ export function initEnquiryForm(): void {
     "#enquiry-form-status",
   );
 
+  const recovery = document.querySelector<HTMLElement>(
+    "#enquiry-recovery",
+  );
+
+  const resume = document.querySelector<HTMLButtonElement>(
+    "#enquiry-resume",
+  );
+
+  const restart = document.querySelector<HTMLButtonElement>(
+    "#enquiry-restart",
+  );
+
   if (
     !form ||
     !honeypot ||
@@ -135,7 +149,10 @@ export function initEnquiryForm(): void {
     !removeBackground ||
     !exampleNote ||
     !submit ||
-    !status
+    !status ||
+    !recovery ||
+    !resume ||
+    !restart
   ) {
     throw new Error("Enquiry form elements not found.");
   }
@@ -157,11 +174,15 @@ export function initEnquiryForm(): void {
     exampleNote,
     submit,
     status,
+    recovery,
+    resume,
+    restart,
   };
 
   let progress: SavedEnquiryProgress | null = loadEnquiryProgress();
 
   let isSubmitting = false;
+  let isCancelling = false;
   let isComplete = false;
   let backgroundChanged = false;
   let backgroundSave: Promise<void> = Promise.resolve();
@@ -179,8 +200,7 @@ export function initEnquiryForm(): void {
     atelierState.enquiry.email = view.email.value;
     atelierState.enquiry.message = view.message.value;
 
-    view.status.textContent = "An unfinished enquiry was found. " +
-      "Submit again to resume where you left off.";
+    view.status.textContent = "Your previous submission can be resumed.";
   } else {
     view.name.value = atelierState.enquiry.name;
     view.email.value = atelierState.enquiry.email;
@@ -192,7 +212,15 @@ export function initEnquiryForm(): void {
    * must remain unchanged during retries.
    */
   function updateFormLock(): void {
-    const locked = progress !== null || isSubmitting;
+    const busy = isSubmitting || isCancelling;
+    const locked = progress !== null || busy || isComplete;
+    const showRecovery = progress !== null && !isSubmitting && !isComplete;
+
+    view.recovery.hidden = !showRecovery;
+    view.resume.disabled = busy || isComplete;
+    view.restart.disabled = busy || isComplete;
+    view.submit.hidden = showRecovery;
+    view.submit.disabled = busy || isComplete || progress !== null;
 
     view.name.readOnly = locked;
     view.email.readOnly = locked;
@@ -265,7 +293,7 @@ export function initEnquiryForm(): void {
   })();
 
   view.backgroundInput.addEventListener("change", () => {
-    if (progress || isSubmitting) return;
+    if (progress || isSubmitting || isCancelling || isComplete) return;
 
     view.backgroundFeedback.textContent = "";
 
@@ -297,7 +325,7 @@ export function initEnquiryForm(): void {
   });
 
   view.removeBackground.addEventListener("click", () => {
-    if (progress || isSubmitting) return;
+    if (progress || isSubmitting || isCancelling || isComplete) return;
 
     backgroundChanged = true;
     atelierState.enquiry.additionalBackground = null;
@@ -445,16 +473,83 @@ export function initEnquiryForm(): void {
   }
 
   /**
+   * Show successful completion and remove temporary recovery credentials.
+   */
+  function finishEnquiry(): void {
+    isComplete = true;
+    clearEnquiryProgress();
+    progress = null;
+
+    view.status.textContent = "Your enquiry and photographs have been " +
+      "saved successfully.";
+
+    view.submit.textContent = "Enquiry submitted";
+  }
+
+  /**
+   * Cancel the original submission before unlocking the form.
+   * Keep all portrait choices, photographs and customer details.
+   */
+  async function restartEnquiry(): Promise<void> {
+    if (!progress || isSubmitting || isCancelling || isComplete) return;
+
+    const saved = progress;
+    isCancelling = true;
+    updateFormLock();
+
+    view.status.textContent = "Checking your previous enquiry…";
+
+    try {
+      const result = await cancelEnquiry(
+        saved.submissionKey,
+        saved.uploadToken,
+      );
+
+      if (result.status === "already-completed") {
+        finishEnquiry();
+        return;
+      }
+
+      // Only discard the original credentials after confirmed cancellation.
+      clearEnquiryProgress();
+      progress = null;
+
+      view.status.textContent =
+        "Your portrait choices and photographs are still saved. " +
+        "You can make changes before sending a new enquiry.";
+    } catch (error: unknown) {
+      const detail = error instanceof EnquiryApiError
+        ? error.message
+        : "Your enquiry status could not be confirmed. Please try again.";
+
+      view.status.textContent = detail +
+        " Your submission progress has been preserved.";
+    } finally {
+      isCancelling = false;
+      updateFormLock();
+    }
+  }
+
+  /**
    * Submits or resumes an enquiry.
    *
    * Verifies that the composition preview matches
    * the customer's choices throughout the submission.
    */
   async function sendEnquiry(): Promise<void> {
-    if (isSubmitting || isComplete) return;
+    if (isSubmitting || isCancelling || isComplete) return;
+
+    // Validate editable fields before making them read-only.
+    if (!progress) {
+      if (!view.form.reportValidity()) return;
+
+      // Read the current inputs, including browser-autofilled values.
+      atelierState.enquiry.name = view.name.value;
+      atelierState.enquiry.email = view.email.value;
+      atelierState.enquiry.message = view.message.value;
+    }
 
     isSubmitting = true;
-    view.submit.disabled = true;
     updateFormLock();
 
     try {
@@ -474,8 +569,6 @@ export function initEnquiryForm(): void {
             "before submitting.",
         );
       }
-
-      if (!view.form.reportValidity()) return;
 
       // Verify the portrait preview before creating an enquiry
       // or uploading any original photographs.
@@ -501,14 +594,14 @@ export function initEnquiryForm(): void {
         if (!progress.compositionSignature) {
           throw new Error(
             "This unfinished enquiry uses an older recovery format. " +
-              "Please contact Pet Art with Heart for assistance.",
+              "Choose ‘I’d like to make changes’ to start a new submission.",
           );
         }
 
         if (progress.compositionSignature !== submissionSignature) {
           throw new Error(
             "Your portrait has changed since this enquiry was started. " +
-              "Please restore your original portrait choices before retrying.",
+              "Restore your original choices or choose ‘I’d like to make changes’.",
           );
         }
       }
@@ -546,14 +639,25 @@ export function initEnquiryForm(): void {
       ) {
         throw new Error(
           "The upload period for this enquiry has expired. " +
-            "Please contact Pet Art with Heart for assistance.",
+            "Choose ‘I’d like to make changes’ to start a new submission.",
         );
       }
 
       if (!saved.enquiry) {
         view.status.textContent = "Saving your enquiry…";
 
-        saved.enquiry = await submitEnquiry(saved.payload);
+        try {
+          saved.enquiry = await submitEnquiry(saved.payload);
+        } catch (error: unknown) {
+          // A validation rejection occurs before the database insert.
+          // A conflict or network failure can be ambiguous, so keep recovery.
+          if (error instanceof EnquiryApiError && error.status === 422) {
+            clearEnquiryProgress();
+            progress = null;
+          }
+
+          throw error;
+        }
 
         // Persist the server response before uploading files.
         saveEnquiryProgress(saved);
@@ -637,32 +741,11 @@ export function initEnquiryForm(): void {
       // Supabase must confirm completion before we show success.
       await completeEnquiry(enquiry);
 
-      isComplete = true;
-
-      // Remove temporary credentials only after confirmation.
-      clearEnquiryProgress();
-      progress = null;
-
-      view.status.textContent = "Your enquiry and photographs have been " +
-        "saved successfully.";
-
-      view.submit.textContent = "Enquiry submitted";
+      finishEnquiry();
     } catch (error: unknown) {
       const detail = error instanceof Error
         ? error.message
         : "Something went wrong. Please try again.";
-
-      const isPermanentRejection = error instanceof EnquiryApiError &&
-        (error.status === 422 || error.status === 409);
-
-      // Rejected unsaved enquiries must not get trapped in recovery.
-      if (
-        isPermanentRejection &&
-        progress?.enquiry === null
-      ) {
-        clearEnquiryProgress();
-        progress = null;
-      }
 
       view.status.textContent = error instanceof EnquiryApiError &&
           error.status === 429
@@ -673,8 +756,6 @@ export function initEnquiryForm(): void {
         : detail;
     } finally {
       isSubmitting = false;
-      view.submit.disabled = isComplete;
-
       updateFormLock();
     }
   }
@@ -682,13 +763,20 @@ export function initEnquiryForm(): void {
   view.form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    if (isSubmitting || isComplete) return;
+    if (progress || isSubmitting || isCancelling || isComplete) return;
 
     void sendEnquiry();
   });
 
-  // Production launch still requires security and privacy review.
-  view.submit.disabled = false;
+  view.resume.addEventListener("click", () => {
+    if (!progress || isSubmitting || isCancelling || isComplete) return;
+
+    void sendEnquiry();
+  });
+
+  view.restart.addEventListener("click", () => {
+    void restartEnquiry();
+  });
 
   document.addEventListener(
     "atelier:summary-screen-opened",

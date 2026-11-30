@@ -118,3 +118,57 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* ==========================================
+   ENQUIRY RECOVERY
+   ========================================== */
+
+.enquiry-recovery {
+  margin-block: 1.5rem;
+  padding: 1.5rem;
+  background-color: #f6f0e9;
+  border: 1px solid #e5d8ca;
+  border-radius: 0.5rem;
+}
+
+.enquiry-recovery[hidden] {
+  display: none;
+}
+
+.enquiry-recovery h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.enquiry-recovery p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.enquiry-recovery-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.enquiry-recovery-actions .btn {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+}
+
+.enquiry-recovery-actions .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (min-width: 480px) {
+  .enquiry-recovery {
+    padding: 1.75rem;
+  }
+}

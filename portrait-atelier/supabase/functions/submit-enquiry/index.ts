@@ -3,7 +3,7 @@ import { withSupabase } from "@supabase/server";
 import {
   getRateLimitIdentity,
   hashRateLimitIdentity,
-} from "./rateLimitIdentity.ts";
+} from "../_shared/security/rateLimitIdentity.ts";
 
 /**
  * Portrait Atelier — Enquiry submission.
@@ -475,6 +475,23 @@ export default {
             payload.uploadToken,
             uploadExpiresAt,
             false,
+          );
+        }
+
+        // A previously cancelled submission must not be recreated.
+        if (
+          error?.code === "P0001" &&
+          error.message === "SUBMISSION_CANCELLED"
+        ) {
+          return jsonResponse(
+            {
+              success: false,
+              saved: false,
+              code: "SUBMISSION_CANCELLED",
+              message:
+                "This submission has been cancelled. Please start a new enquiry.",
+            },
+            409,
           );
         }
 
