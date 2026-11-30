@@ -1,4 +1,5 @@
 import type { EnquiryResponse } from "./enquiryApi";
+import { getFunctionUrl, SUPABASE_PUBLISHABLE_KEY } from "./supabaseConfig";
 
 const MAX_PREVIEW_BYTES = 5 * 1024 * 1024;
 
@@ -35,11 +36,11 @@ export async function uploadCompositionPreview(
     );
 
     const response = await fetch(
-        "http://127.0.0.1:54321/functions/v1/upload-composition-preview",
+        getFunctionUrl("upload-composition-preview"),
         {
             method: "POST",
             headers: {
-                apikey: "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH",
+                apikey: SUPABASE_PUBLISHABLE_KEY,
             },
             body: formData,
         },

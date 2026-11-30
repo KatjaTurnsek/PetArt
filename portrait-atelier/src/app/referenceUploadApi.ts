@@ -1,4 +1,5 @@
 import type { EnquiryResponse } from "./enquiryApi";
+import { getFunctionUrl, SUPABASE_PUBLISHABLE_KEY } from "./supabaseConfig";
 
 export type ReferenceType = "pet" | "background";
 
@@ -28,11 +29,11 @@ export async function uploadReference(
   formData.append("file", file);
 
   const response = await fetch(
-    "http://127.0.0.1:54321/functions/v1/upload-reference",
+    getFunctionUrl("upload-reference"),
     {
       method: "POST",
       headers: {
-        apikey: "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH",
+        apikey: SUPABASE_PUBLISHABLE_KEY,
       },
       body: formData,
     },

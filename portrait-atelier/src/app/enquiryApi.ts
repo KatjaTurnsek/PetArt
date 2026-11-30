@@ -1,4 +1,5 @@
 import type { AtelierState } from "./atelierState";
+import { getFunctionUrl, SUPABASE_PUBLISHABLE_KEY } from "./supabaseConfig";
 
 /**
  * Customer information accepted by our submit-enquiry API.
@@ -104,7 +105,7 @@ export class EnquiryApiError extends Error {
 }
 
 /**
- * Sends an enquiry to our local Supabase Edge Function.
+ * Sends an enquiry to our Supabase Edge Function.
  *
  * Throws an error if the backend cannot save the enquiry.
  */
@@ -112,12 +113,12 @@ export async function submitEnquiry(
   payload: EnquiryPayload,
 ): Promise<EnquiryResponse> {
   const response = await fetch(
-    "http://127.0.0.1:54321/functions/v1/submit-enquiry",
+    getFunctionUrl("submit-enquiry"),
     {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        apikey: "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH",
+        apikey: SUPABASE_PUBLISHABLE_KEY,
       },
       body: JSON.stringify(payload),
     },

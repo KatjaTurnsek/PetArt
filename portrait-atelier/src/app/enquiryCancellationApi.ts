@@ -1,4 +1,5 @@
 import { EnquiryApiError } from "./enquiryApi";
+import { getFunctionUrl, SUPABASE_PUBLISHABLE_KEY } from "./supabaseConfig";
 
 /**
  * Portrait Atelier — Enquiry cancellation API.
@@ -33,12 +34,12 @@ export async function cancelEnquiry(
     uploadToken: string,
 ): Promise<EnquiryCancellationResult> {
     const response = await fetch(
-        "http://127.0.0.1:54321/functions/v1/cancel-enquiry",
+        getFunctionUrl("cancel-enquiry"),
         {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                apikey: "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH",
+                apikey: SUPABASE_PUBLISHABLE_KEY,
             },
             body: JSON.stringify({
                 submissionKey,

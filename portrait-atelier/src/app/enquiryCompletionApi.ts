@@ -1,4 +1,5 @@
 import type { EnquiryResponse } from "./enquiryApi";
+import { getFunctionUrl, SUPABASE_PUBLISHABLE_KEY } from "./supabaseConfig";
 
 /**
  * Requests server-side verification of an enquiry.
@@ -10,12 +11,12 @@ export async function completeEnquiry(
     enquiry: EnquiryResponse,
 ): Promise<void> {
     const response = await fetch(
-        "http://127.0.0.1:54321/functions/v1/complete-enquiry",
+        getFunctionUrl("complete-enquiry"),
         {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                "apikey": "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH",
+                apikey: SUPABASE_PUBLISHABLE_KEY,
             },
             body: JSON.stringify({
                 enquiryId: enquiry.enquiryId,
