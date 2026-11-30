@@ -2,17 +2,24 @@ import { atelierState } from "./atelierState";
 import { backgroundSelection } from "../screens/backgroundSelection";
 import { hasGroundShadow } from "./groundShadow";
 
+const COMPOSITION_PREVIEW_VERSION = 2;
+
 /**
  * Identifies the choices used to generate a portrait preview.
  *
  * If any relevant choice changes, the signature changes too.
  * This helps prevent an outdated preview from being submitted.
+ *
+ * Increment the preview version whenever rendering changes
+ * make previously generated previews outdated.
  */
 export function getCompositionPreviewSignature(): string {
     const state = atelierState;
     const background = backgroundSelection;
 
     return JSON.stringify({
+        version: COMPOSITION_PREVIEW_VERSION,
+
         canvas: {
             shape: state.canvas.shape,
             width: state.canvas.width,
@@ -25,6 +32,14 @@ export function getCompositionPreviewSignature(): string {
             offsetX: state.composition.offsetX,
             offsetY: state.composition.offsetY,
         },
+
+        originalPhoto: state.portrait.photo
+            ? {
+                name: state.portrait.photo.name,
+                size: state.portrait.photo.size,
+                lastModified: state.portrait.photo.lastModified,
+            }
+            : null,
 
         pets: state.portrait.subjects.map((subject) => ({
             id: subject.id,

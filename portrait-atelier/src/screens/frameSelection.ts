@@ -197,6 +197,12 @@ export function initFrameSelection(): void {
     renderSelection();
   });
 
+  // Refresh only the decorative frame before exporting.
+  // Preserve the currently displayed artwork and pet arrangement.
+  document.addEventListener("atelier:frame-render-requested", () => {
+    void drawFrame();
+  });
+
   const observer = new ResizeObserver(() => {
     void drawFrame();
   });

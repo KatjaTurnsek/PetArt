@@ -25,8 +25,7 @@ import { isUsingExamplePhotos } from "./photoUpload";
 import { completeEnquiry } from "../app/enquiryCompletionApi";
 
 import {
-  loadCompositionPreview,
-  loadCompositionPreviewSignature,
+  loadMatchingCompositionPreview,
 } from "../app/compositionPreviewStorage";
 import { getCompositionPreviewSignature } from "../app/compositionPreviewSignature";
 import { uploadCompositionPreview } from "../app/compositionPreviewUploadApi";
@@ -48,9 +47,10 @@ interface PendingReference extends EnquiryReference {
 function createUploadToken(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(32));
 
-  const binary = Array.from(bytes, (byte) => String.fromCharCode(byte)).join(
-    "",
-  );
+  const binary = Array.from(
+    bytes,
+    (byte) => String.fromCharCode(byte),
+  ).join("");
 
   return btoa(binary)
     .replace(/\+/g, "-")
@@ -68,42 +68,55 @@ export function initEnquiryForm(): void {
   const form = document.querySelector<HTMLFormElement>(
     "#atelier-enquiry-form",
   );
+
   const honeypot = document.querySelector<HTMLInputElement>(
     "#enquiry-website",
   );
+
   const name = document.querySelector<HTMLInputElement>(
     "#enquiry-name",
   );
+
   const email = document.querySelector<HTMLInputElement>(
     "#enquiry-email",
   );
+
   const message = document.querySelector<HTMLTextAreaElement>(
     "#enquiry-message",
   );
+
   const backgroundInput = document.querySelector<HTMLInputElement>(
     "#enquiry-background-file",
   );
+
   const backgroundSection = document.querySelector<HTMLElement>(
     "#enquiry-extra-background",
   );
+
   const backgroundFeedback = document.querySelector<HTMLElement>(
     "#enquiry-background-feedback",
   );
+
   const fileRow = document.querySelector<HTMLElement>(
     "#enquiry-file-row",
   );
+
   const filename = document.querySelector<HTMLElement>(
     "#enquiry-file-name",
   );
+
   const removeBackground = document.querySelector<HTMLButtonElement>(
     "#enquiry-remove-background",
   );
+
   const exampleNote = document.querySelector<HTMLElement>(
     "#enquiry-example-note",
   );
+
   const submit = document.querySelector<HTMLButtonElement>(
     "#summary-enquiry",
   );
+
   const status = document.querySelector<HTMLElement>(
     "#enquiry-form-status",
   );
@@ -127,7 +140,8 @@ export function initEnquiryForm(): void {
     throw new Error("Enquiry form elements not found.");
   }
 
-  // Keep validated elements together so nested handlers retain non-null types.
+  // Keep validated elements together so nested handlers
+  // retain non-null types.
   const view = {
     form,
     honeypot,
@@ -256,11 +270,13 @@ export function initEnquiryForm(): void {
     view.backgroundFeedback.textContent = "";
 
     const file = view.backgroundInput.files?.[0];
+
     if (!file) return;
 
     if (!ALLOWED_BACKGROUND_TYPES.has(file.type)) {
       view.backgroundFeedback.textContent =
         "Please choose a JPG, PNG or WebP photograph.";
+
       view.backgroundInput.value = "";
       return;
     }
@@ -268,6 +284,7 @@ export function initEnquiryForm(): void {
     if (file.size === 0 || file.size > MAX_BACKGROUND_SIZE) {
       view.backgroundFeedback.textContent =
         "Please choose a photograph smaller than 15 MB.";
+
       view.backgroundInput.value = "";
       return;
     }
@@ -310,6 +327,7 @@ export function initEnquiryForm(): void {
     }
 
     const pending: PendingReference[] = [];
+
     const savedByKey = new Map(
       saved.references.map((reference) => [
         reference.key,
@@ -359,7 +377,9 @@ export function initEnquiryForm(): void {
    * Create and persist the complete upload manifest
    * before making the first network request.
    */
-  async function createProgress(): Promise<{
+  async function createProgress(
+    compositionSignature: string,
+  ): Promise<{
     saved: SavedEnquiryProgress;
     references: PendingReference[];
   }> {
@@ -405,12 +425,15 @@ export function initEnquiryForm(): void {
       ),
 
       enquiry: null,
+
       references: prepared.map((reference) => ({
         key: reference.key,
         uploadId: reference.uploadId,
         fingerprint: reference.fingerprint,
       })),
+
       completedUploadIds: [],
+      compositionSignature,
     };
 
     saveEnquiryProgress(saved);
@@ -421,6 +444,12 @@ export function initEnquiryForm(): void {
     };
   }
 
+  /**
+   * Submits or resumes an enquiry.
+   *
+   * Verifies that the composition preview matches
+   * the customer's choices throughout the submission.
+   */
   async function sendEnquiry(): Promise<void> {
     if (isSubmitting || isComplete) return;
 
@@ -450,13 +479,15 @@ export function initEnquiryForm(): void {
 
       // Verify the portrait preview before creating an enquiry
       // or uploading any original photographs.
-      const savedPreview = await loadCompositionPreview();
-      const savedPreviewSignature = await loadCompositionPreviewSignature();
+      const submissionSignature = getCompositionPreviewSignature();
+
+      const savedPreview = await loadMatchingCompositionPreview(
+        submissionSignature,
+      );
 
       if (
         !savedPreview ||
-        !savedPreviewSignature ||
-        savedPreviewSignature !== getCompositionPreviewSignature()
+        submissionSignature !== getCompositionPreviewSignature()
       ) {
         throw new Error(
           "Your portrait preview needs updating. " +
@@ -465,21 +496,39 @@ export function initEnquiryForm(): void {
         );
       }
 
+      // Protect the original composition during recovery.
+      if (progress) {
+        if (!progress.compositionSignature) {
+          throw new Error(
+            "This unfinished enquiry uses an older recovery format. " +
+              "Please contact Pet Art with Heart for assistance.",
+          );
+        }
+
+        if (progress.compositionSignature !== submissionSignature) {
+          throw new Error(
+            "Your portrait has changed since this enquiry was started. " +
+              "Please restore your original portrait choices before retrying.",
+          );
+        }
+      }
+
       let pendingReferences: PendingReference[];
 
       if (progress) {
         view.status.textContent = "Checking your saved photographs…";
 
-        pendingReferences = await prepareReferences(
-          progress,
-        );
+        pendingReferences = await prepareReferences(progress);
       } else {
         view.status.textContent = "Preparing your photographs…";
 
-        const prepared = await createProgress();
+        const prepared = await createProgress(
+          submissionSignature,
+        );
 
         progress = prepared.saved;
         pendingReferences = prepared.references;
+
         updateFormLock();
       }
 
@@ -547,22 +596,18 @@ export function initEnquiryForm(): void {
 
       view.status.textContent = "Preparing your composition preview…";
 
-      const compositionPreview = await loadCompositionPreview();
+      // Verify that the composition still matches the choices
+      // recorded when this submission attempt began.
+      const compositionPreview = await loadMatchingCompositionPreview(
+        submissionSignature,
+      );
 
-      if (!compositionPreview) {
+      if (
+        !compositionPreview ||
+        submissionSignature !== getCompositionPreviewSignature()
+      ) {
         throw new Error(
-          "Your composition preview is missing. " +
-            "Please return to the framing step and click Continue " +
-            "to save your latest portrait before submitting.",
-        );
-      }
-
-      const savedSignature = await loadCompositionPreviewSignature();
-      const currentSignature = getCompositionPreviewSignature();
-
-      if (!savedSignature || savedSignature !== currentSignature) {
-        throw new Error(
-          "Your portrait has changed since the preview was saved. " +
+          "Your portrait has changed since submission began. " +
             "Please return to the framing step and click Continue " +
             "to save your latest composition before submitting.",
         );
@@ -570,8 +615,22 @@ export function initEnquiryForm(): void {
 
       view.status.textContent = "Uploading your composition preview…";
 
-      // This upload is independent of the original reference photographs.
-      await uploadCompositionPreview(compositionPreview, enquiry);
+      // Upload the verified composition independently
+      // of the original reference photographs.
+      await uploadCompositionPreview(
+        compositionPreview,
+        enquiry,
+      );
+
+      // Prevent completion if choices changed during the upload.
+      if (
+        submissionSignature !== getCompositionPreviewSignature()
+      ) {
+        throw new Error(
+          "Your portrait changed during submission. " +
+            "Please review your composition before retrying.",
+        );
+      }
 
       view.status.textContent = "Verifying your photographs and composition…";
 
@@ -597,21 +656,25 @@ export function initEnquiryForm(): void {
         (error.status === 422 || error.status === 409);
 
       // Rejected unsaved enquiries must not get trapped in recovery.
-      if (isPermanentRejection && progress?.enquiry === null) {
+      if (
+        isPermanentRejection &&
+        progress?.enquiry === null
+      ) {
         clearEnquiryProgress();
         progress = null;
       }
 
-      view.status.textContent =
-        error instanceof EnquiryApiError && error.status === 429
-          ? detail
-          : progress
-          ? `${detail} Your submission progress has been ` +
-            "preserved. You can retry."
-          : detail;
+      view.status.textContent = error instanceof EnquiryApiError &&
+          error.status === 429
+        ? detail
+        : progress
+        ? `${detail} Your submission progress has been ` +
+          "preserved. You can retry."
+        : detail;
     } finally {
       isSubmitting = false;
       view.submit.disabled = isComplete;
+
       updateFormLock();
     }
   }

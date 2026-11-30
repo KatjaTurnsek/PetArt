@@ -2,15 +2,25 @@ import { getPetCutoutBlob } from "../app/petCutoutCache";
 import { atelierState } from "../app/atelierState";
 import { createGuidedAdvice } from "../components/guidedAdvice";
 import { isUsingExamplePhotos } from "./photoUpload";
-import { drawMultiPetComposition, preparePetCutout } from "../app/multiPetPreview";
-import { loadBackgroundSelection, saveBackgroundSelection } from "../app/atelierChoiceStorage";
+import {
+  drawMultiPetComposition,
+  preparePetCutout,
+} from "../app/multiPetPreview";
+import {
+  loadBackgroundSelection,
+  saveBackgroundSelection,
+} from "../app/atelierChoiceStorage";
 import { makeBlurredBackground } from "../app/graduatedBackground";
 import { reconstructPetBackground } from "../app/reconstructPetBackground";
 
 /**
  * Available background styles.
  */
-export type BackgroundPreference = "original" | "softened" | "neutral" | "personal";
+export type BackgroundPreference =
+  | "original"
+  | "softened"
+  | "neutral"
+  | "personal";
 
 /**
  * Curated colours for the neutral background.
@@ -65,52 +75,98 @@ const BACKGROUND_PREFERENCES: BackgroundPreference[] = [
   "personal",
 ];
 
-const BACKGROUND_TONES: BackgroundTone[] = ["ivory", "stone", "sage", "umber", "blue"];
+const BACKGROUND_TONES: BackgroundTone[] = [
+  "ivory",
+  "stone",
+  "sage",
+  "umber",
+  "blue",
+];
 
 /**
  * Initialise Step 4 — Background Visualiser.
  */
 export function initBackgroundSelection(): void {
-  const preview = document.querySelector<HTMLElement>("#background-live-preview");
+  const preview = document.querySelector<HTMLElement>(
+    "#background-live-preview",
+  );
 
-  const sceneImage = document.querySelector<HTMLImageElement>("#background-scene-image");
+  const sceneImage = document.querySelector<HTMLImageElement>(
+    "#background-scene-image",
+  );
 
-  const subjectImage = document.querySelector<HTMLImageElement>("#background-subject-image");
+  const subjectImage = document.querySelector<HTMLImageElement>(
+    "#background-subject-image",
+  );
 
-  const emptyMessage = document.querySelector<HTMLElement>("#background-empty-message");
+  const emptyMessage = document.querySelector<HTMLElement>(
+    "#background-empty-message",
+  );
 
-  const previewFeedback = document.querySelector<HTMLElement>("#background-preview-feedback");
+  const previewFeedback = document.querySelector<HTMLElement>(
+    "#background-preview-feedback",
+  );
 
-  const options = document.querySelectorAll<HTMLButtonElement>(".background-option");
+  const options = document.querySelectorAll<HTMLButtonElement>(
+    ".background-option",
+  );
 
-  const swatches = document.querySelectorAll<HTMLButtonElement>(".background-swatch");
+  const swatches = document.querySelectorAll<HTMLButtonElement>(
+    ".background-swatch",
+  );
 
-  const swatchPanel = document.querySelector<HTMLElement>("#background-swatches");
+  const swatchPanel = document.querySelector<HTMLElement>(
+    "#background-swatches",
+  );
 
-  const referencePanel = document.querySelector<HTMLElement>("#background-reference");
+  const referencePanel = document.querySelector<HTMLElement>(
+    "#background-reference",
+  );
 
-  const photoInput = document.querySelector<HTMLInputElement>("#background-photo");
+  const photoInput = document.querySelector<HTMLInputElement>(
+    "#background-photo",
+  );
 
-  const uploadPreview = document.querySelector<HTMLElement>("#background-photo-preview");
+  const uploadPreview = document.querySelector<HTMLElement>(
+    "#background-photo-preview",
+  );
 
-  const uploadPreviewImage = document.querySelector<HTMLImageElement>("#background-preview-image");
+  const uploadPreviewImage = document.querySelector<HTMLImageElement>(
+    "#background-preview-image",
+  );
 
-  const removeButton = document.querySelector<HTMLButtonElement>("#remove-background-photo");
+  const removeButton = document.querySelector<HTMLButtonElement>(
+    "#remove-background-photo",
+  );
 
-  const uploadFeedback = document.querySelector<HTMLElement>("#background-upload-feedback");
+  const uploadFeedback = document.querySelector<HTMLElement>(
+    "#background-upload-feedback",
+  );
 
-  const notesInput = document.querySelector<HTMLTextAreaElement>("#background-notes");
+  const notesInput = document.querySelector<HTMLTextAreaElement>(
+    "#background-notes",
+  );
   const fineTune = document.querySelector<HTMLElement>("#background-finetune");
   const blurStrengthButtons = Array.from(
-    document.querySelectorAll<HTMLButtonElement>("[data-blur-strength]")
+    document.querySelectorAll<HTMLButtonElement>("[data-blur-strength]"),
   );
-  const blurFadeInput = document.querySelector<HTMLInputElement>("#background-blur-fade");
-  const blurFadeValue = document.querySelector<HTMLOutputElement>("#background-blur-fade-value");
-  const personalPosition = document.querySelector<HTMLElement>("#background-personal-position");
-  const backgroundZoomInput = document.querySelector<HTMLInputElement>("#background-zoom");
-  const backgroundZoomValue = document.querySelector<HTMLOutputElement>("#background-zoom-value");
+  const blurFadeInput = document.querySelector<HTMLInputElement>(
+    "#background-blur-fade",
+  );
+  const blurFadeValue = document.querySelector<HTMLOutputElement>(
+    "#background-blur-fade-value",
+  );
+  const personalPosition = document.querySelector<HTMLElement>(
+    "#background-personal-position",
+  );
+  const backgroundZoomInput = document.querySelector<HTMLInputElement>(
+    "#background-zoom",
+  );
+  const backgroundZoomValue = document.querySelector<HTMLOutputElement>(
+    "#background-zoom-value",
+  );
   const resetAdjustments = document.querySelector<HTMLButtonElement>(
-    "#background-reset-adjustments"
+    "#background-reset-adjustments",
   );
 
   if (
@@ -144,22 +200,25 @@ export function initBackgroundSelection(): void {
   // The existing personal-background card doubles as an example-meadow card.
   // Reuse all its existing fine-tuning controls instead of introducing a second editor.
   const personalOption = Array.from(options).find(
-    (button) => button.dataset.background === "personal"
+    (button) => button.dataset.background === "personal",
   );
   const personalOptionTitle = personalOption?.querySelector<HTMLElement>(
-    ".background-option-copy strong"
+    ".background-option-copy strong",
   );
   const personalOptionDescription = personalOption?.querySelector<HTMLElement>(
-    ".background-option-copy span"
+    ".background-option-copy span",
   );
-  const personalOptionSymbol = personalOption?.querySelector<HTMLElement>(".thumbnail-symbol");
+  const personalOptionSymbol = personalOption?.querySelector<HTMLElement>(
+    ".thumbnail-symbol",
+  );
 
   const meadowCredit = document.createElement("p");
   meadowCredit.className = "example-photo-credits";
   meadowCredit.hidden = true;
   meadowCredit.append("Example meadow photo by ");
   const meadowCreditLink = document.createElement("a");
-  meadowCreditLink.href = "https://unsplash.com/photos/field-of-green-trees--F5ik109zfU";
+  meadowCreditLink.href =
+    "https://unsplash.com/photos/field-of-green-trees--F5ik109zfU";
   meadowCreditLink.textContent = "Madeleine Wilson";
   meadowCreditLink.target = "_blank";
   meadowCreditLink.rel = "noopener noreferrer";
@@ -198,7 +257,7 @@ export function initBackgroundSelection(): void {
         }
         throw new Error(
           "Example meadow not found. Check that example-background-desktop.webp " +
-            "is in public/images/examples/ or public/images/."
+            "is in public/images/examples/ or public/images/.",
         );
       })().catch((error: unknown) => {
         meadowPromise = null;
@@ -219,8 +278,9 @@ export function initBackgroundSelection(): void {
           version !== meadowRequestVersion ||
           !isUsingExamplePhotos() ||
           backgroundSelection.preference !== "personal"
-        )
+        ) {
           return;
+        }
         if (backgroundSelection.photo !== file) {
           backgroundSelection.photo = file;
           persistBackground();
@@ -229,10 +289,9 @@ export function initBackgroundSelection(): void {
       })
       .catch((error: unknown) => {
         if (version !== meadowRequestVersion || !isUsingExamplePhotos()) return;
-        elements.previewFeedback.textContent =
-          error instanceof Error
-            ? error.message
-            : "The example meadow couldn't be loaded. Please try again.";
+        elements.previewFeedback.textContent = error instanceof Error
+          ? error.message
+          : "The example meadow couldn't be loaded. Please try again.";
       })
       .finally(() => {
         meadowLoading = false;
@@ -252,15 +311,19 @@ export function initBackgroundSelection(): void {
         ? "Explore a meadow setting and make it your own with adjustments."
         : "Try a garden, favourite place or special scenery.";
     }
-    if (personalOptionSymbol) personalOptionSymbol.textContent = example ? "✿" : "＋";
+    if (personalOptionSymbol) {
+      personalOptionSymbol.textContent = example ? "✿" : "＋";
+    }
     if (personalOption) {
       personalOption.setAttribute(
         "aria-controls",
-        example ? "background-finetune" : "background-reference"
+        example ? "background-finetune" : "background-reference",
       );
     }
-    meadowCredit.hidden = !example || backgroundSelection.preference !== "personal";
-    elements.referencePanel.hidden = example || backgroundSelection.preference !== "personal";
+    meadowCredit.hidden = !example ||
+      backgroundSelection.preference !== "personal";
+    elements.referencePanel.hidden = example ||
+      backgroundSelection.preference !== "personal";
     elements.photoInput.disabled = example;
 
     // A demo image must never silently become a customer's background reference.
@@ -328,10 +391,14 @@ export function initBackgroundSelection(): void {
   const reconstructionPending = new WeakSet<File>();
   const reconstructionFailed = new WeakSet<File>();
 
-  function getReconstructedScene(photo: File): { file: File; url: string } | null {
+  function getReconstructedScene(
+    photo: File,
+  ): { file: File; url: string } | null {
     const cached = reconstructedScenes.get(photo);
     if (cached) return cached;
-    if (reconstructionPending.has(photo) || reconstructionFailed.has(photo)) return null;
+    if (reconstructionPending.has(photo) || reconstructionFailed.has(photo)) {
+      return null;
+    }
 
     reconstructionPending.add(photo);
     void getPetCutoutBlob(photo)
@@ -341,8 +408,12 @@ export function initBackgroundSelection(): void {
           file: sceneFile,
           url: URL.createObjectURL(sceneFile),
         });
-        if (atelierState.portrait.photo === photo && backgroundSelection.preference === "softened")
+        if (
+          atelierState.portrait.photo === photo &&
+          backgroundSelection.preference === "softened"
+        ) {
           render();
+        }
       })
       .catch((error: unknown) => {
         console.error("Could not reconstruct the pet-free background", error);
@@ -379,7 +450,9 @@ export function initBackgroundSelection(): void {
             blurredUrls.set(file, versions);
           }
           versions.set(strength, url);
-          if (currentBlurFile === file && currentBlurStrength === strength) render();
+          if (currentBlurFile === file && currentBlurStrength === strength) {
+            render();
+          }
         })
         .catch(() => {
           if (currentBlurFile === file && currentBlurStrength === strength) {
@@ -393,8 +466,7 @@ export function initBackgroundSelection(): void {
   }
 
   function setScenePhoto(file: File | null, originalUrl: string | null): void {
-    const photographic =
-      backgroundSelection.preference === "softened" ||
+    const photographic = backgroundSelection.preference === "softened" ||
       backgroundSelection.preference === "personal";
     blurredImage.hidden = true;
     currentBlurFile = photographic ? file : null;
@@ -424,7 +496,8 @@ export function initBackgroundSelection(): void {
     // at 100 the blurred layer extends all the way toward the ground.
     const start = 0;
     const end = Math.round(35 + fade * 0.65);
-    blurredImage.style.maskImage = `linear-gradient(to bottom, black ${start}%, transparent ${end}%)`;
+    blurredImage.style.maskImage =
+      `linear-gradient(to bottom, black ${start}%, transparent ${end}%)`;
     blurredImage.style.webkitMaskImage = blurredImage.style.maskImage;
   }
 
@@ -434,17 +507,21 @@ export function initBackgroundSelection(): void {
     elements.fineTune.hidden = !available;
     elements.personalPosition.hidden = mode !== "personal";
     blurStrengthButtons.forEach((button) => {
-      const selected = button.dataset.blurStrength === backgroundSelection.blurStrength;
+      const selected =
+        button.dataset.blurStrength === backgroundSelection.blurStrength;
       button.classList.toggle("is-selected", selected);
       button.setAttribute("aria-pressed", String(selected));
     });
     elements.blurFadeInput.value = String(backgroundSelection.blurFade);
     elements.blurFadeValue.textContent = `${backgroundSelection.blurFade}%`;
-    elements.backgroundZoomInput.value = String(backgroundSelection.backgroundZoom);
-    elements.backgroundZoomValue.textContent = `${backgroundSelection.backgroundZoom}%`;
+    elements.backgroundZoomInput.value = String(
+      backgroundSelection.backgroundZoom,
+    );
+    elements.backgroundZoomValue.textContent =
+      `${backgroundSelection.backgroundZoom}%`;
     elements.preview.classList.toggle(
       "is-background-draggable",
-      mode === "personal" && Boolean(backgroundSelection.photo)
+      mode === "personal" && Boolean(backgroundSelection.photo),
     );
     applyBlurFade();
   }
@@ -496,7 +573,9 @@ export function initBackgroundSelection(): void {
       const subjects = [...atelierState.portrait.subjects];
       for (let i = 0; i < subjects.length; i++) {
         if (version !== multiRequest) return;
-        elements.previewFeedback.textContent = `Preparing pet ${i + 1} of ${subjects.length}…`;
+        elements.previewFeedback.textContent = `Preparing pet ${
+          i + 1
+        } of ${subjects.length}…`;
         await preparePetCutout(subjects[i]);
       }
       if (version === multiRequest) render();
@@ -514,8 +593,8 @@ export function initBackgroundSelection(): void {
     multiModeWasActive = true;
     const optionsForMultiple = options;
     optionsForMultiple.forEach((button) => {
-      const unavailable =
-        button.dataset.background === "original" || button.dataset.background === "softened";
+      const unavailable = button.dataset.background === "original" ||
+        button.dataset.background === "softened";
       button.disabled = unavailable;
       button.setAttribute("aria-disabled", String(unavailable));
       button.title = unavailable
@@ -539,7 +618,10 @@ export function initBackgroundSelection(): void {
     syncFineTune();
     elements.sceneImage.hidden = true;
     blurredImage.hidden = true;
-    if (backgroundSelection.preference === "personal" && sceneryUrl && backgroundSelection.photo) {
+    if (
+      backgroundSelection.preference === "personal" && sceneryUrl &&
+      backgroundSelection.photo
+    ) {
       setScenePhoto(backgroundSelection.photo, sceneryUrl);
     }
     applySceneTransform();
@@ -559,15 +641,22 @@ export function initBackgroundSelection(): void {
       height,
       subjects: atelierState.portrait.subjects.map((subject) => ({
         id: subject.id,
-        file: [subject.photo.name, subject.photo.size, subject.photo.lastModified],
+        file: [
+          subject.photo.name,
+          subject.photo.size,
+          subject.photo.lastModified,
+        ],
         position: subject.position,
         scale: subject.scale,
         rotation: subject.rotation,
         layer: subject.layer,
       })),
     });
-    const needsDrawing = lastMultiPreviewKey !== previewKey || multiImage.hidden;
-    const composite = needsDrawing ? drawMultiPetComposition(width, height) : null;
+    const needsDrawing = lastMultiPreviewKey !== previewKey ||
+      multiImage.hidden;
+    const composite = needsDrawing
+      ? drawMultiPetComposition(width, height)
+      : null;
     if (needsDrawing && composite) {
       setMultiPreviewImage(composite);
       lastMultiPreviewKey = previewKey;
@@ -689,34 +778,36 @@ export function initBackgroundSelection(): void {
   /**
    * Curated mottled backgrounds for portrait previews.
    */
-  const backgroundColours: Record<BackgroundTone, { top: string; middle: string; bottom: string }> =
-    {
-      ivory: {
-        top: "#EBDCC7",
-        middle: "#C5AA8C",
-        bottom: "#85705D",
-      },
-      stone: {
-        top: "#E3DED3",
-        middle: "#B5A99B",
-        bottom: "#6F645A",
-      },
-      sage: {
-        top: "#CCD1B5",
-        middle: "#899374",
-        bottom: "#454F38",
-      },
-      umber: {
-        top: "#D9B38D",
-        middle: "#9A7656",
-        bottom: "#503B2D",
-      },
-      blue: {
-        top: "#C6D2D2",
-        middle: "#8B9FA6",
-        bottom: "#4B626D",
-      },
-    };
+  const backgroundColours: Record<
+    BackgroundTone,
+    { top: string; middle: string; bottom: string }
+  > = {
+    ivory: {
+      top: "#EBDCC7",
+      middle: "#C5AA8C",
+      bottom: "#85705D",
+    },
+    stone: {
+      top: "#E3DED3",
+      middle: "#B5A99B",
+      bottom: "#6F645A",
+    },
+    sage: {
+      top: "#CCD1B5",
+      middle: "#899374",
+      bottom: "#454F38",
+    },
+    umber: {
+      top: "#D9B38D",
+      middle: "#9A7656",
+      bottom: "#503B2D",
+    },
+    blue: {
+      top: "#C6D2D2",
+      middle: "#8B9FA6",
+      bottom: "#4B626D",
+    },
+  };
 
   /**
    * Applies the selected background effect.
@@ -724,7 +815,9 @@ export function initBackgroundSelection(): void {
    */
   function applyBackgroundEffects(): void {
     const mode = backgroundSelection.preference;
-    const scene = elements.preview.querySelector<HTMLElement>("#background-scene");
+    const scene = elements.preview.querySelector<HTMLElement>(
+      "#background-scene",
+    );
 
     if (!scene) {
       throw new Error("Background scene element not found");
@@ -772,9 +865,12 @@ export function initBackgroundSelection(): void {
 
   function applySceneTransform(): void {
     const factor = 1.06 * (backgroundSelection.backgroundZoom / 100);
-    const x = (backgroundSelection.backgroundX * (elements.preview.clientWidth || 350)) / 100;
-    const y = (backgroundSelection.backgroundY * (elements.preview.clientHeight || 430)) / 100;
-    const transform = `translate(${x}px, ${y}px) scale(${factor})`;
+
+    const x = backgroundSelection.backgroundX;
+    const y = backgroundSelection.backgroundY;
+
+    const transform = `translate(${x}%, ${y}%) scale(${factor})`;
+
     elements.sceneImage.style.transform = transform;
     blurredImage.style.transform = transform;
   }
@@ -791,14 +887,12 @@ export function initBackgroundSelection(): void {
 
     const safeZoom = Math.min(3, Math.max(1, Number(zoom) || 1));
 
-    const previewWidth = elements.preview.clientWidth || 350;
+    const aspectRatio = Number(elements.preview.style.aspectRatio) || 0.8;
 
-    const scaleFactor = previewWidth / 300;
+    const x = ((Number(offsetX) || 0) / 300) * 100;
+    const y = ((Number(offsetY) || 0) / 300) * aspectRatio * 100;
 
-    const x = (Number(offsetX) || 0) * scaleFactor;
-    const y = (Number(offsetY) || 0) * scaleFactor;
-
-    const compositionTransform = `translate(${x}px, ${y}px) scale(${safeZoom})`;
+    const compositionTransform = `translate(${x}%, ${y}%) scale(${safeZoom})`;
 
     // The separated pet retains the original composition.
     elements.subjectImage.style.transform = compositionTransform;
@@ -845,7 +939,9 @@ export function initBackgroundSelection(): void {
       const transparentImage = await getPetCutoutBlob(file);
 
       // Ignore results from an old photograph.
-      if (version !== processingVersion || atelierState.portrait.photo !== file) {
+      if (
+        version !== processingVersion || atelierState.portrait.photo !== file
+      ) {
         return;
       }
 
@@ -859,7 +955,9 @@ export function initBackgroundSelection(): void {
 
       render();
     } catch {
-      if (version === processingVersion && atelierState.portrait.photo === file) {
+      if (
+        version === processingVersion && atelierState.portrait.photo === file
+      ) {
         failedFile = file;
 
         elements.previewFeedback.textContent =
@@ -906,10 +1004,14 @@ export function initBackgroundSelection(): void {
 
     // Place the note directly after the selected card in the options column.
     const selectedButton = Array.from(options).find(
-      (button) => button.dataset.background === backgroundSelection.preference
+      (button) => button.dataset.background === backgroundSelection.preference,
     );
-    const selectedCard = selectedButton?.closest<HTMLElement>(".background-option-card");
-    if (selectedCard) selectedCard.insertAdjacentElement("afterend", guidance.element);
+    const selectedCard = selectedButton?.closest<HTMLElement>(
+      ".background-option-card",
+    );
+    if (selectedCard) {
+      selectedCard.insertAdjacentElement("afterend", guidance.element);
+    }
   }
 
   /**
@@ -917,7 +1019,8 @@ export function initBackgroundSelection(): void {
    */
   function renderOptions(): void {
     options.forEach((button) => {
-      const selected = button.dataset.background === backgroundSelection.preference;
+      const selected =
+        button.dataset.background === backgroundSelection.preference;
 
       button.classList.toggle("is-selected", selected);
 
@@ -934,8 +1037,8 @@ export function initBackgroundSelection(): void {
 
     elements.swatchPanel.hidden = backgroundSelection.preference !== "neutral";
 
-    elements.referencePanel.hidden =
-      isUsingExamplePhotos() || backgroundSelection.preference !== "personal";
+    elements.referencePanel.hidden = isUsingExamplePhotos() ||
+      backgroundSelection.preference !== "personal";
 
     elements.preview.dataset.tone = backgroundSelection.tone;
     updateGuidedAdvice();
@@ -1057,7 +1160,8 @@ export function initBackgroundSelection(): void {
 
       if (failedFile === file) {
         elements.previewFeedback.textContent =
-          "Background removal wasn't successful. " + "Your original photograph is preserved.";
+          "Background removal wasn't successful. " +
+          "Your original photograph is preserved.";
       }
 
       return;
@@ -1084,7 +1188,8 @@ export function initBackgroundSelection(): void {
           elements.sceneImage.hidden = false;
           blurredImage.hidden = true;
           if (file && !reconstructionFailed.has(file)) {
-            elements.previewFeedback.textContent = "Preparing the softened background…";
+            elements.previewFeedback.textContent =
+              "Preparing the softened background…";
           }
         }
         break;
@@ -1105,18 +1210,17 @@ export function initBackgroundSelection(): void {
         break;
     }
 
-    const waitingForScene =
-      mode === "softened" &&
+    const waitingForScene = mode === "softened" &&
       file &&
       !reconstructedScenes.has(file) &&
       !reconstructionFailed.has(file);
     elements.previewFeedback.textContent = waitingForScene
       ? "Preparing the softened background…"
       : mode === "softened" && file && reconstructionFailed.has(file)
-        ? "We couldn't rebuild the scenery for this photograph. Showing the original."
-        : mode === "personal" && !sceneryUrl
-          ? "Add a scenery photograph to preview your background."
-          : "";
+      ? "We couldn't rebuild the scenery for this photograph. Showing the original."
+      : mode === "personal" && !sceneryUrl
+      ? "Add a scenery photograph to preview your background."
+      : "";
 
     updateComposition();
   }
@@ -1170,14 +1274,16 @@ export function initBackgroundSelection(): void {
     }
 
     if (!ACCEPTED_IMAGE_TYPES.has(file.type)) {
-      elements.uploadFeedback.textContent = "Please choose a JPG, PNG or WebP photograph.";
+      elements.uploadFeedback.textContent =
+        "Please choose a JPG, PNG or WebP photograph.";
 
       elements.photoInput.value = "";
       return;
     }
 
     if (file.size > MAX_IMAGE_SIZE) {
-      elements.uploadFeedback.textContent = "The photograph must be 15 MB or smaller.";
+      elements.uploadFeedback.textContent =
+        "The photograph must be 15 MB or smaller.";
 
       elements.photoInput.value = "";
       return;
@@ -1208,7 +1314,9 @@ export function initBackgroundSelection(): void {
   blurStrengthButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const choice = button.dataset.blurStrength;
-      if (choice !== "soft" && choice !== "natural" && choice !== "dreamy") return;
+      if (choice !== "soft" && choice !== "natural" && choice !== "dreamy") {
+        return;
+      }
       backgroundSelection.blurStrength = choice;
       persistBackground();
       render();
@@ -1223,8 +1331,11 @@ export function initBackgroundSelection(): void {
   elements.blurFadeInput.addEventListener("change", persistBackground);
 
   elements.backgroundZoomInput.addEventListener("input", () => {
-    backgroundSelection.backgroundZoom = Number(elements.backgroundZoomInput.value);
-    elements.backgroundZoomValue.textContent = `${backgroundSelection.backgroundZoom}%`;
+    backgroundSelection.backgroundZoom = Number(
+      elements.backgroundZoomInput.value,
+    );
+    elements.backgroundZoomValue.textContent =
+      `${backgroundSelection.backgroundZoom}%`;
     applySceneTransform();
   });
   elements.backgroundZoomInput.addEventListener("change", persistBackground);
@@ -1241,10 +1352,18 @@ export function initBackgroundSelection(): void {
 
   // Move personal backgrounds directly on the preview. Pointer events also
   // support touch. A drag never changes the pet arrangement.
-  let drag: { pointerId: number; x: number; y: number; startX: number; startY: number } | null =
-    null;
+  let drag: {
+    pointerId: number;
+    x: number;
+    y: number;
+    startX: number;
+    startY: number;
+  } | null = null;
   elements.preview.addEventListener("pointerdown", (event: PointerEvent) => {
-    if (backgroundSelection.preference !== "personal" || !backgroundSelection.photo) return;
+    if (
+      backgroundSelection.preference !== "personal" ||
+      !backgroundSelection.photo
+    ) return;
     drag = {
       pointerId: event.pointerId,
       x: event.clientX,
@@ -1260,11 +1379,11 @@ export function initBackgroundSelection(): void {
     const height = Math.max(1, elements.preview.clientHeight);
     backgroundSelection.backgroundX = Math.max(
       -35,
-      Math.min(35, drag.startX + ((event.clientX - drag.x) / width) * 100)
+      Math.min(35, drag.startX + ((event.clientX - drag.x) / width) * 100),
     );
     backgroundSelection.backgroundY = Math.max(
       -35,
-      Math.min(35, drag.startY + ((event.clientY - drag.y) / height) * 100)
+      Math.min(35, drag.startY + ((event.clientY - drag.y) / height) * 100),
     );
     applySceneTransform();
   });
@@ -1321,27 +1440,33 @@ export function initBackgroundSelection(): void {
       if (!saved || hasChangedBackground) return;
       Object.assign(backgroundSelection, saved);
       backgroundSelection.blurStrength = ["soft", "natural", "dreamy"].includes(
-        backgroundSelection.blurStrength
-      )
+          backgroundSelection.blurStrength,
+        )
         ? backgroundSelection.blurStrength
         : "natural";
-      backgroundSelection.blurFade = Number.isFinite(backgroundSelection.blurFade)
-        ? Math.max(0, Math.min(100, backgroundSelection.blurFade))
-        : 55;
-      backgroundSelection.backgroundZoom = Number.isFinite(backgroundSelection.backgroundZoom)
-        ? Math.max(100, Math.min(160, backgroundSelection.backgroundZoom))
-        : 100;
-      backgroundSelection.backgroundX = Number.isFinite(backgroundSelection.backgroundX)
-        ? backgroundSelection.backgroundX
-        : 0;
-      backgroundSelection.backgroundY = Number.isFinite(backgroundSelection.backgroundY)
-        ? backgroundSelection.backgroundY
-        : 0;
+      backgroundSelection.blurFade =
+        Number.isFinite(backgroundSelection.blurFade)
+          ? Math.max(0, Math.min(100, backgroundSelection.blurFade))
+          : 55;
+      backgroundSelection.backgroundZoom =
+        Number.isFinite(backgroundSelection.backgroundZoom)
+          ? Math.max(100, Math.min(160, backgroundSelection.backgroundZoom))
+          : 100;
+      backgroundSelection.backgroundX =
+        Number.isFinite(backgroundSelection.backgroundX)
+          ? backgroundSelection.backgroundX
+          : 0;
+      backgroundSelection.backgroundY =
+        Number.isFinite(backgroundSelection.backgroundY)
+          ? backgroundSelection.backgroundY
+          : 0;
       elements.notesInput.value = backgroundSelection.notes;
       const notesDetails = elements.notesInput.closest<HTMLDetailsElement>(
-        ".background-notes-details"
+        ".background-notes-details",
       );
-      if (notesDetails && backgroundSelection.notes.trim()) notesDetails.open = true;
+      if (notesDetails && backgroundSelection.notes.trim()) {
+        notesDetails.open = true;
+      }
       render();
     } catch {
       elements.uploadFeedback.textContent =

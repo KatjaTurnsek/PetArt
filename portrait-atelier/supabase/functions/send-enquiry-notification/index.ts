@@ -7,11 +7,15 @@ import { createArtistNotification } from "../_shared/email/artistNotification.ts
  * Portrait Atelier — Enquiry notification.
  *
  * Server-to-server only.
- * Sends a notification for an already completed enquiry.
+ * Sends a notification for an already completed enquiry,
+ * including private reference and composition preview links.
  */
 
 const RECIPIENT_EMAIL = "katja@pet-art.net";
 const SIGNED_LINK_LIFETIME = 24 * 60 * 60;
+
+const REFERENCE_BUCKET = "portrait-references";
+const COMPOSITION_BUCKET = "portrait-composition-previews";
 
 function jsonResponse(
   body: Record<string, unknown>,
@@ -39,6 +43,31 @@ function isUuid(value: unknown): value is string {
   return typeof value === "string" &&
     /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
       .test(value);
+}
+
+/**
+ * Converts internal Docker URLs into browser-accessible URLs.
+ * Hosted Supabase URLs remain unchanged.
+ */
+function toBrowserUrl(signedUrl: string): string {
+  const url = new URL(signedUrl);
+
+  if (url.hostname === "kong") {
+    url.protocol = "http:";
+    url.host = "127.0.0.1:54321";
+  }
+
+  if (
+    url.protocol !== "https:" &&
+    !(
+      url.protocol === "http:" &&
+      ["localhost", "127.0.0.1"].includes(url.hostname)
+    )
+  ) {
+    throw new Error("Invalid signed image URL.");
+  }
+
+  return url.toString();
 }
 
 export default {
@@ -81,10 +110,11 @@ export default {
 
       const enquiryId = input.enquiryId;
 
-      const { data: enquiry, error: enquiryError } = await ctx.supabaseAdmin
+      const { data: enquiry, error: enquiryError } = await ctx
+        .supabaseAdmin
         .from("portrait_enquiries")
         .select(
-          "id, customer_name, customer_email, customer_message, portrait_choices, expected_reference_count, completed_at, notification_sent_at",
+          "id, customer_name, customer_email, customer_message, portrait_choices, expected_reference_count, completed_at, notification_sent_at, composition_preview_required",
         )
         .eq("id", enquiryId)
         .maybeSingle();
@@ -118,7 +148,8 @@ export default {
       }
 
       // Claim the notification atomically.
-      const { data: claimToken, error: claimError } = await ctx.supabaseAdmin
+      const { data: claimToken, error: claimError } = await ctx
+        .supabaseAdmin
         .rpc(
           "claim_enquiry_notification",
           { p_enquiry_id: enquiryId },
@@ -126,7 +157,10 @@ export default {
 
       if (claimError) {
         return jsonResponse(
-          { success: false, message: "Notification claim failed." },
+          {
+            success: false,
+            message: "Notification claim failed.",
+          },
           503,
         );
       }
@@ -144,6 +178,7 @@ export default {
       let emailAccepted = false;
 
       try {
+        // Retrieve the original reference photographs.
         const { data: references, error: referencesError } = await ctx
           .supabaseAdmin
           .from("portrait_reference_files")
@@ -162,12 +197,17 @@ export default {
           throw new Error("Photograph count does not match.");
         }
 
-        const photographLinks: string[] = [];
+        const photographLinks: {
+          type: string;
+          url: string;
+        }[] = [];
 
-        for (const [index, reference] of references.entries()) {
-          const { data: signed, error: signedError } = await ctx.supabaseAdmin
+        // Create temporary links to the original photographs.
+        for (const reference of references) {
+          const { data: signed, error: signedError } = await ctx
+            .supabaseAdmin
             .storage
-            .from("portrait-references")
+            .from(REFERENCE_BUCKET)
             .createSignedUrl(
               reference.storage_path,
               SIGNED_LINK_LIFETIME,
@@ -177,21 +217,79 @@ export default {
             throw new Error("Unable to create photograph link.");
           }
 
-          // Convert internal Docker URLs into browser-accessible URLs.
-          // Hosted Supabase URLs are preserved unchanged.
-          const photographUrl = new URL(signed.signedUrl);
+          photographLinks.push({
+            type: reference.reference_type,
+            url: toBrowserUrl(signed.signedUrl),
+          });
+        }
 
-          if (photographUrl.hostname === "kong") {
-            photographUrl.protocol = "http:";
-            photographUrl.host = "127.0.0.1:54321";
-          }
+        // Retrieve the customer's assembled composition.
+        const {
+          data: composition,
+          error: compositionError,
+        } = await ctx.supabaseAdmin
+          .from("portrait_composition_previews")
+          .select("storage_path, content_type, file_size")
+          .eq("enquiry_id", enquiryId)
+          .maybeSingle();
 
-          photographLinks.push(
-            `${index + 1}. ${reference.reference_type}\n` +
-              photographUrl.toString(),
+        if (compositionError) {
+          throw new Error(
+            "Unable to retrieve composition preview.",
           );
         }
 
+        // Older enquiries may not require a composition preview.
+        // New enquiries must have one before notification.
+        if (
+          enquiry.composition_preview_required &&
+          !composition
+        ) {
+          throw new Error(
+            "Required composition preview is missing.",
+          );
+        }
+
+        let compositionPreviewUrl: string | null = null;
+
+        if (composition) {
+          if (
+            composition.content_type !== "image/png" ||
+            composition.file_size <= 0 ||
+            typeof composition.storage_path !== "string" ||
+            composition.storage_path.trim().length === 0
+          ) {
+            throw new Error(
+              "The composition preview record is invalid.",
+            );
+          }
+
+          const {
+            data: signedComposition,
+            error: signedCompositionError,
+          } = await ctx.supabaseAdmin
+            .storage
+            .from(COMPOSITION_BUCKET)
+            .createSignedUrl(
+              composition.storage_path,
+              SIGNED_LINK_LIFETIME,
+            );
+
+          if (
+            signedCompositionError ||
+            !signedComposition?.signedUrl
+          ) {
+            throw new Error(
+              "Unable to create composition preview link.",
+            );
+          }
+
+          compositionPreviewUrl = toBrowserUrl(
+            signedComposition.signedUrl,
+          );
+        }
+
+        // Validate SMTP configuration.
         const host = Deno.env.get("SMTP_HOST");
         const port = Number(Deno.env.get("SMTP_PORT"));
         const username = Deno.env.get("SMTP_USERNAME");
@@ -221,16 +319,15 @@ export default {
           socketTimeout: 30000,
         });
 
+        // Generate the branded artist notification.
         const email = createArtistNotification({
           enquiryId: enquiry.id,
           customerName: enquiry.customer_name,
           customerEmail: enquiry.customer_email,
           customerMessage: enquiry.customer_message,
           portraitChoices: enquiry.portrait_choices,
-          photographs: references.map((reference, index) => ({
-            type: reference.reference_type,
-            url: photographLinks[index].split("\n").slice(1).join("\n"),
-          })),
+          photographs: photographLinks,
+          compositionPreviewUrl,
         });
 
         await transporter.sendMail({
@@ -245,13 +342,15 @@ export default {
         emailAccepted = true;
 
         // Record successful submission to the SMTP server.
-        const { data: marked, error: markError } = await ctx.supabaseAdmin.rpc(
-          "mark_enquiry_notification_sent",
-          {
-            p_enquiry_id: enquiryId,
-            p_claim_token: claimToken,
-          },
-        );
+        const { data: marked, error: markError } = await ctx
+          .supabaseAdmin
+          .rpc(
+            "mark_enquiry_notification_sent",
+            {
+              p_enquiry_id: enquiryId,
+              p_claim_token: claimToken,
+            },
+          );
 
         if (markError || marked !== true) {
           return jsonResponse(

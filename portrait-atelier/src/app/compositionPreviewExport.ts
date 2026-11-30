@@ -80,10 +80,10 @@ function waitForFrameRender(): Promise<void> {
             onFrameRendered,
         );
 
-        // Refresh the artwork and request a new frame render.
+        // Refresh only the decorative frame without rebuilding the artwork.
         // The listener is registered first so we cannot miss the event.
         document.dispatchEvent(
-            new Event("atelier:frame-screen-opened"),
+            new Event("atelier:frame-render-requested"),
         );
     });
 }

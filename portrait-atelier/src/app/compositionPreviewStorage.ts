@@ -216,3 +216,59 @@ export async function loadCompositionPreviewSignature(): Promise<
         database.close();
     }
 }
+
+/**
+ * Loads a saved composition preview only when its signature
+ * matches the expected composition.
+ *
+ * Outdated, invalid and unsigned previews return null
+ * and must be regenerated.
+ */
+export async function loadMatchingCompositionPreview(
+    expectedSignature: string,
+): Promise<Blob | null> {
+    const database = await openDatabase();
+
+    try {
+        return await new Promise<Blob | null>((resolve, reject) => {
+            const transaction = database.transaction(
+                STORE_NAME,
+                "readonly",
+            );
+
+            const request = transaction
+                .objectStore(STORE_NAME)
+                .get(PREVIEW_KEY);
+
+            request.onsuccess = () => {
+                const value: unknown = request.result;
+
+                if (
+                    typeof value === "object" &&
+                    value !== null &&
+                    "blob" in value &&
+                    value.blob instanceof Blob &&
+                    value.blob.size > 0 &&
+                    value.blob.type === "image/png" &&
+                    "signature" in value &&
+                    value.signature === expectedSignature
+                ) {
+                    resolve(value.blob);
+                    return;
+                }
+
+                resolve(null);
+            };
+
+            request.onerror = () =>
+                reject(
+                    request.error ??
+                        new Error(
+                            "Could not verify composition preview.",
+                        ),
+                );
+        });
+    } finally {
+        database.close();
+    }
+}
