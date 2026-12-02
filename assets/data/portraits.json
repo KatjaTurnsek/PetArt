@@ -646,5 +646,77 @@
       "en": "Gala · Cat",
       "sv": "Gala · Katt"
     }
+  },
+  {
+    "id": "dog-oil-portrait-jack-russell-doris",
+    "image": "/assets/images/pet-portraits/dog-oil-portrait-jack-russell-doris.webp",
+    "name": "Doris",
+    "description": {
+      "en": "Oil portrait of Doris, a rough-coated Jack Russell Terrier",
+      "sv": "Oljeporträtt av Doris, en strävhårig jack russell-terrier"
+    },
+    "dimensions": "35 × 30 cm",
+    "story": {},
+    "progressImages": [],
+    "framedImages": [],
+    "testimonial": {},
+    "caption": {
+      "en": "Doris · Jack Russell Terrier",
+      "sv": "Doris · Jack russell-terrier"
+    }
+  },
+  {
+    "id": "cat-oil-portrait-scottish-straight",
+    "image": "/assets/images/pet-portraits/cat-oil-portrait-scottish-straight.webp",
+    "name": "Scottish Straight",
+    "description": {
+      "en": "Oil portrait of a Scottish Straight cat with golden eyes",
+      "sv": "Oljeporträtt av en Scottish Straight-katt med gyllene ögon"
+    },
+    "dimensions": "10 × 12 in",
+    "story": {},
+    "progressImages": [],
+    "framedImages": [],
+    "testimonial": {},
+    "caption": {
+      "en": "Scottish Straight · Cat",
+      "sv": "Scottish Straight · Katt"
+    }
+  },
+  {
+    "id": "dog-oil-portrait-cavalier-coco",
+    "image": "/assets/images/pet-portraits/dog-oil-portrait-cavalier-coco.webp",
+    "name": "Coco",
+    "description": {
+      "en": "Oil portrait of Coco, a Cavalier King Charles Spaniel in a snowy landscape",
+      "sv": "Oljeporträtt av Coco, en cavalier king charles spaniel i snölandskap"
+    },
+    "dimensions": "40 × 30 cm",
+    "story": {},
+    "progressImages": [],
+    "framedImages": [],
+    "testimonial": {},
+    "caption": {
+      "en": "Coco · Cavalier King Charles Spaniel",
+      "sv": "Coco · Cavalier king charles spaniel"
+    }
+  },
+  {
+    "id": "dog-oil-portrait-mixed-breed-oliver",
+    "image": "/assets/images/pet-portraits/dog-oil-portrait-mixed-breed-oliver.webp",
+    "name": "Oliver",
+    "description": {
+      "en": "Oil portrait of Oliver, a mixed-breed dog",
+      "sv": "Oljeporträtt av Oliver, en blandrashund"
+    },
+    "dimensions": "12 × 14 in",
+    "story": {},
+    "progressImages": [],
+    "framedImages": [],
+    "testimonial": {},
+    "caption": {
+      "en": "Oliver · Mixed Breed",
+      "sv": "Oliver · Blandras"
+    }
   }
 ]
