@@ -10,7 +10,7 @@
     />
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-    <link rel="stylesheet" href="/dist/styles.min.css?v=languages-2" />
+    <link rel="stylesheet" href="/dist/styles.min.css?v=cookie-consent-2" />
     <noscript>
       <style>
         .menu-toggle {
@@ -153,6 +153,8 @@
             <a href="/html/terms-privacy.html">Terms &amp; Privacy</a>
             <a href="/html/return-policy.html">Returns</a>
             <a href="/html/petart-with-heart-sitemap.html">Site Map</a>
+
+            <button type="button" data-cookie-settings>Cookie settings</button>
           </nav>
           <div class="social">
             <a
@@ -177,6 +179,43 @@
             </a>
           </div>
         </div>
+        <!-- Cookie consent component -->
+
+        <!-- Cookie consent component -->
+
+        <section
+          id="cookie-consent"
+          class="cookie-consent"
+          aria-labelledby="cookie-consent-title"
+          hidden
+        >
+          <div class="cookie-consent__content">
+            <h2 id="cookie-consent-title" class="cookie-consent__title">Cookie preferences</h2>
+
+            <p id="cookie-consent-description" class="cookie-consent__description">
+              I use optional analytics cookies to understand how visitors use my website and improve
+              their experience.
+            </p>
+
+            <a
+              id="cookie-consent-privacy"
+              class="cookie-consent__privacy"
+              href="/html/terms-privacy.html"
+            >
+              Privacy &amp; cookie policy
+            </a>
+
+            <div class="cookie-consent__actions">
+              <button type="button" id="cookie-consent-decline" class="cookie-consent__button">
+                Decline
+              </button>
+
+              <button type="button" id="cookie-consent-accept" class="cookie-consent__button">
+                Accept
+              </button>
+            </div>
+          </div>
+        </section>
         <p class="copyright">© 2026 Pet Art with Heart. All rights reserved.</p>
         <a class="back-to-top" href="#top">
           <span class="back-to-top-label">Back to top</span>
@@ -206,6 +245,10 @@
     </aside>
     <script defer src="/src/js/site.js?v=languages-2"></script>
     <script defer src="/src/js/animations.js?v=languages-2"></script>
-    <script defer src="/src/js/analytics.js"></script>
+
+    <script defer src="/src/js/cookie-consent.js?v=cookie-consent-1"></script>
+    <script defer src="/src/js/cookie-translations.js?v=cookie-consent-1"></script>
+    <script defer src="/src/js/analytics.js?v=cookie-consent-2"></script>
+    <script defer src="/src/js/cookie-consent-ui.js?v=cookie-consent-1"></script>
   </body>
 </html>

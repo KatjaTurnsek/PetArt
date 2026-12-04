@@ -155,6 +155,22 @@ select:focus-visible {
   margin-inline: auto;
 }
 
+/* Refined focus indicators for navigation controls */
+.brand:focus-visible,
+.menu-toggle:focus-visible,
+.close-menu:focus-visible,
+.social a:focus-visible,
+.fab:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 2px;
+}
+
+/* Prevent unnecessary outlines during pointer interaction */
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
 /* Main content sections */
 .section {
   padding-top: var(--section-top, 64px);

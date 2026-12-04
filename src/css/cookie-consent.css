@@ -1,0 +1,121 @@
+/* Cookie consent — shared floating component */
+
+.cookie-consent {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  width: min(520px, calc(100% - 48px));
+  padding: 20px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cookie-consent__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.cookie-consent__title {
+  margin: 0;
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+.cookie-consent__description {
+  margin: 0;
+  color: var(--paper);
+  font-size: 14px;
+}
+
+.cookie-consent__privacy,
+.cookie-consent__privacy:hover {
+  color: var(--paper);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cookie-consent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.cookie-consent__button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cookie-consent__button:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Permanent footer settings control */
+
+.site-footer [data-cookie-settings] {
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  text-align: left;
+}
+
+.site-footer [data-cookie-settings]:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* Accessible keyboard focus */
+
+.site-footer .cookie-consent :focus-visible {
+  outline: 3px solid var(--line);
+  outline-offset: 4px;
+}
+
+.site-footer [data-cookie-settings]:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .cookie-consent {
+    bottom: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: calc(100% - 32px);
+    padding: 16px;
+    max-height: 80dvh;
+    overflow-y: auto;
+  }
+}
+
+@media print {
+  .cookie-consent {
+    display: none;
+  }
+}
