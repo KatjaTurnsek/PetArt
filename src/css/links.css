@@ -110,3 +110,22 @@ a:where(
     transform: translateX(3px);
   }
 }
+
+/* Three-language navigation: keep the header clear of overflow. */
+@media (min-width: 801px) and (max-width: 1000px) {
+  .site-header .desktop-nav, .site-header .header-enquire { display: none; }
+  .site-header .menu-toggle { display: grid; place-items: center; }
+}
+@media (min-width: 1001px) and (max-width: 1200px) {
+  .site-header .header-inner { gap: 14px; padding-inline: 24px; }
+  .site-header .desktop-nav { gap: 15px; }
+  .site-header .brand img { width: 160px; }
+  .site-header .header-enquire { padding-inline: 14px; }
+}
+@media (max-width: 370px) {
+  .header-inner .brand img { width: 125px; }
+  .header-inner { padding-inline: 10px; }
+}
+@media (min-width: 801px) {
+  .sitemap-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+}

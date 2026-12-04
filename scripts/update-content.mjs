@@ -51,13 +51,31 @@ function dimensions(src) {
   // For another format, browser intrinsic dimensions still preserve the artwork ratio.
   return null;
 }
+function formatPrice(value, language) {
+  return language === "sl"
+    ? new Intl.NumberFormat("sl-SI", {
+        style: "currency",
+        currency: "EUR",
+        useGrouping: "always",
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+      }).format(value)
+    : `€${value.toLocaleString("en-GB")}`;
+}
 function card(art, language, home = false) {
-  const caption = art.caption?.[language] || art.description?.[language] || art.name;
-  const alt = art.description?.[language] || caption;
+  const caption = art.caption?.[language] || art.description?.[language] || art.caption?.en || art.name;
+  const alt = art.description?.[language] || art.description?.en || caption;
   const dims = dimensions(art.image);
-  return `<figure class="art-card"><a href="${escape(art.image)}" data-portrait="${escape(art.id)}" aria-label="${escape((language === "sv" ? "Visa " : "View ") + alt)}"${home ? ' class="art-image"' : ""}><img src="${escape(art.image)}" alt="${escape(alt)}"${dims ? ` width="${dims[0]}" height="${dims[1]}"` : ""} loading="lazy" decoding="async"></a><figcaption class="art-caption"><strong>${escape(caption)}</strong><span>${language === "sv" ? "Olja på linneduk" : "Oil on linen"}</span></figcaption></figure>`;
+  return `<figure class="art-card"><a href="${escape(art.image)}" data-portrait="${escape(art.id)}" aria-label="${escape((language === "sl" ? "Oglejte si: " : language === "sv" ? "Visa " : "View ") + alt)}"${home ? ' class="art-image"' : ""}><img src="${escape(art.image)}" alt="${escape(alt)}"${dims ? ` width="${dims[0]}" height="${dims[1]}"` : ""} loading="lazy" decoding="async"></a><figcaption class="art-caption"><strong>${escape(caption)}</strong><span>${language === "sl" ? "Olje na lanenem platnu" : language === "sv" ? "Olja på linneduk" : "Oil on linen"}</span></figcaption></figure>`;
 }
 const configurations = [
+  {
+    language: "sl",
+    home: "si/index.html",
+    gallery: "si/oljni-portreti-zivali.html",
+    prices: "si/cene-in-narocila.html",
+    wildlife: "si/slike-divjih-zivali.html",
+  },
   {
     language: "en",
     home: "index.html",
@@ -102,13 +120,15 @@ for (const config of configurations) {
   const rows = prices.sizes
     .map(
       (row) =>
-        `<tr><td data-description="${escape(row[language])}">${escape(row.cm)} cm${row.inches ? `<br><small>${escape(row.inches)} ${language === "sv" ? "tum (ca)" : "in (approx.)"}</small>` : ""}</td><td>${escape(row[language])}</td><td><span class="dcconvert" data-amount="${row.price}">€${row.price.toLocaleString("en-GB")}</span></td></tr>`
+        `<tr><td data-description="${escape(row[language])}">${escape(row.cm)} cm${row.inches ? `<br><small>${escape(row.inches)} ${language === "sl" ? "palcev (pribl.)" : language === "sv" ? "tum (ca)" : "in (approx.)"}</small>` : ""}</td><td>${escape(row[language])}</td><td><span class="dcconvert" data-amount="${row.price}">${escape(formatPrice(row.price, language))}</span></td></tr>`
     )
     .join("");
   pricePage = pricePage.replace(/<tbody>[\s\S]*?<\/tbody>/, `<tbody>${rows}</tbody>`);
   // Keep the existing final-quote note. Only replace our legacy preview wording.
   const finalNote =
-    language === "sv"
+    language === "sl"
+      ? "Vse osnovne cene so v EUR. Končno ponudbo potrdimo pred rezervacijo."
+      : language === "sv"
       ? "Alla grundpriser är i EUR. Ditt slutliga pris bekräftas innan bokning."
       : "All base prices are in EUR. Your final quote is confirmed before booking.";
   pricePage = pricePage.replace(
@@ -121,7 +141,7 @@ for (const config of configurations) {
   const values = [prices.wildlife.wonderment, prices.wildlife["curious-encounter"]];
   wildlife = wildlife.replace(
     /<p class="wildlife-price">[^<]*<\/p>/g,
-    () => `<p class="wildlife-price">€${values[index++].toLocaleString("en-GB")}</p>`
+    () => `<p class="wildlife-price">${escape(formatPrice(values[index++], language))}</p>`
   );
   if (prices.wildlifeProvisional === false)
     wildlife = wildlife.replace(/<p class="price-note"[^>]*>[\s\S]*?<\/p>/g, "");
@@ -141,8 +161,9 @@ for (const [filename, page] of pages) {
 for (const [filename, page] of pages) {
   fs.writeFileSync(path.join(root, filename), page);
 }
+fs.writeFileSync(path.join(root, "assets/data/portraits.json"), JSON.stringify(portraits, null, 2) + "\n");
 console.log(
-  `Updated ${portraits.length} portraits, EN/SV gallery cards and EUR prices (converter markup preserved).`
+  `Updated ${portraits.length} portraits, EN/SV/SL gallery cards and EUR prices (converter markup preserved).`
 );
 
 // Reapply responsive markup after cards are rebuilt.

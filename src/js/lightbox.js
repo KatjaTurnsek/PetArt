@@ -5,7 +5,7 @@
   // Language and analytics
   const language = document.body.dataset.language || "en";
   const sv = language === "sv";
-  const translate = (en, se) => (sv ? se : en);
+  const translate = (en, se, sl) => (language === "sl" ? sl : sv ? se : en);
 
   const track = (name, parameters = {}) => {
     if (typeof window.gtag === "function") {
@@ -32,7 +32,7 @@
     let portraits;
 
     try {
-      const response = await fetch("/assets/data/portraits.json");
+      const response = await fetch("/assets/data/portraits.json?v=languages-2", { cache: "no-cache" });
 
       if (!response.ok) {
         throw new Error("Portrait data could not be loaded");
@@ -82,19 +82,31 @@
     // Enlarged image dialog
     const zoomDialog = document.createElement("dialog");
     zoomDialog.className = "art-zoom";
-    zoomDialog.setAttribute("aria-label", translate("Enlarged portrait", "Förstorat porträtt"));
+    zoomDialog.setAttribute("aria-label", translate(
+      "Enlarged portrait",
+      "Förstorat porträtt",
+      "Povečan portret"
+    ));
 
     const zoomBar = document.createElement("div");
     zoomBar.className = "art-zoom-bar";
 
     const zoomHint = document.createElement("span");
-    zoomHint.textContent = translate("Tap the image to zoom", "Tryck på bilden för att zooma");
+    zoomHint.textContent = translate(
+      "Tap the image to zoom",
+      "Tryck på bilden för att zooma",
+      "Za povečavo se dotaknite slike"
+    );
 
     const zoomClose = document.createElement("button");
     zoomClose.type = "button";
     zoomClose.className = "icon-button";
     zoomClose.textContent = "×";
-    zoomClose.setAttribute("aria-label", translate("Close enlarged image", "Stäng förstorad bild"));
+    zoomClose.setAttribute("aria-label", translate(
+      "Close enlarged image",
+      "Stäng förstorad bild",
+      "Zapri povečano sliko"
+    ));
 
     zoomBar.append(zoomHint, zoomClose);
 
@@ -144,7 +156,8 @@
     guidanceText.className = "art-zoom-guidance-text";
     guidanceText.textContent = translate(
       "Swipe to explore · Tap to zoom out",
-      "Svep för att se mer · Tryck för att zooma ut"
+      "Svep för att se mer · Tryck för att zooma ut",
+      "Podrsajte za ogled · Dotaknite se za pomanjšanje"
     );
 
     guidance.append(guidanceText);
@@ -158,10 +171,15 @@
 
       zoomHint.textContent = zoomed
         ? translate(
-            "Swipe to explore · Tap to zoom out",
-            "Svep för att se mer · Tryck för att zooma ut"
-          )
-        : translate("Tap the image to zoom", "Tryck på bilden för att zooma");
+          "Swipe to explore · Tap to zoom out",
+          "Svep för att se mer · Tryck för att zooma ut",
+          "Podrsajte za ogled · Dotaknite se za pomanjšanje"
+        )
+        : translate(
+          "Tap the image to zoom",
+          "Tryck på bilden för att zooma",
+          "Za povečavo se dotaknite slike"
+        );
 
       guidance.hidden = !zoomed || guidanceDismissed;
 
@@ -198,7 +216,7 @@
     const enlargeLink = document.createElement("button");
     enlargeLink.type = "button";
     enlargeLink.className = "lightbox-enlarge";
-    enlargeLink.textContent = translate("Enlarge image ↗", "Förstora bilden ↗");
+    enlargeLink.textContent = translate("Enlarge image ↗", "Förstora bilden ↗", "Povečaj sliko ↗");
 
     lightbox
       .querySelector(".lightbox-top")
@@ -208,8 +226,12 @@
     const imageEnlarge = document.createElement("button");
     imageEnlarge.type = "button";
     imageEnlarge.className = "lightbox-image-enlarge";
-    imageEnlarge.setAttribute("aria-label", translate("Enlarge image", "Förstora bilden"));
-    imageEnlarge.title = translate("Enlarge image", "Förstora bilden");
+    imageEnlarge.setAttribute("aria-label", translate(
+      "Enlarge image",
+      "Förstora bilden",
+      "Povečaj sliko"
+    ));
+    imageEnlarge.title = translate("Enlarge image", "Förstora bilden", "Povečaj sliko");
 
     imageEnlarge.append(
       makeIcon("M21 21l-5-5M10.5 7v7M7 10.5h7M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0")
@@ -296,7 +318,8 @@
       if (!ready) {
         byId("art-count").textContent = translate(
           "Image could not load. Try another portrait.",
-          "Bilden kunde inte laddas. Prova ett annat porträtt."
+          "Bilden kunde inte laddas. Prova ett annat porträtt.",
+          "Slike ni bilo mogoče naložiti. Poskusite z drugim portretom."
         );
 
         return false;
@@ -305,9 +328,9 @@
       byId("art-image").width = ready.naturalWidth;
       byId("art-image").height = ready.naturalHeight;
       byId("art-image").src = art.image;
-      byId("art-image").alt = art.description?.[language] || art.name;
+      byId("art-image").alt = art.description?.[language] || art.description?.en || art.name;
       byId("art-title").textContent = art.name;
-      byId("art-description").textContent = art.description?.[language] || "";
+      byId("art-description").textContent = art.description?.[language] || art.description?.en || "";
       byId("art-size").textContent = art.dimensions || "";
       byId("art-count").textContent = `${selected + 1} / ${ordered.length}`;
 
@@ -325,8 +348,8 @@
       }
 
       for (const [field, heading] of [
-        ["progressImages", translate("In the studio", "I ateljén")],
-        ["framedImages", translate("In its home", "I sitt hem")],
+        ["progressImages", translate("In the studio", "I ateljén", "V ateljeju")],
+        ["framedImages", translate("In its home", "I sitt hem", "V novem domu")],
       ]) {
         if (!Array.isArray(art[field]) || !art[field].length) continue;
 
@@ -340,7 +363,7 @@
         art[field].forEach((item) => {
           const im = safeImage(
             typeof item === "string" ? item : item.src,
-            item.alt?.[language] || art.name
+            item.alt?.[language] || item.alt?.en || art.name
           );
 
           if (im) section.append(im);
@@ -367,7 +390,9 @@
       }
 
       byId("art-enquire").href =
-        (sv
+        (language === "sl"
+          ? "/si/kontakt.html"
+          : sv
           ? "/se/kontakta-djurportratt-konstnar.html"
           : "/html/contact-pet-portrait-artist.html") +
         "?artwork=" +

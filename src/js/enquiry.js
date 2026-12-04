@@ -5,7 +5,7 @@
   // Language and analytics
   const language = document.body.dataset.language || "en";
   const sv = language === "sv";
-  const translate = (en, se) => (sv ? se : en);
+  const translate = (en, se, sl) => (language === "sl" ? sl : sv ? se : en);
 
   const track = (name, parameters = {}) => {
     if (typeof window.gtag === "function") {
@@ -24,7 +24,8 @@
       message.value =
         translate(
           "I am interested in a portrait like ",
-          "Jag är intresserad av ett porträtt som "
+          "Jag är intresserad av ett porträtt som ",
+          "Zanima me portret, podoben "
         ) +
         params.get("artwork").slice(0, 200) +
         ".\n\n";
@@ -33,7 +34,8 @@
     if (params.has("gift")) {
       message.value = translate(
         "I would like to ask about a gift voucher.",
-        "Jag vill gärna fråga om ett presentkort."
+        "Jag vill gärna fråga om ett presentkort.",
+        "Zanima me darilni bon."
       );
     }
 
@@ -46,7 +48,11 @@
       const status = form.querySelector(".form-status");
 
       submit.disabled = true;
-      status.textContent = translate("Sending your enquiry…", "Skickar din förfrågan…");
+      status.textContent = translate(
+        "Sending your enquiry…",
+        "Skickar din förfrågan…",
+        "Pošiljanje povpraševanja …"
+      );
 
       const payload = new FormData(form);
       const redirect = payload.get("redirect");
@@ -73,7 +79,8 @@
 
         status.textContent = translate(
           "Thank you. Your enquiry has been sent.",
-          "Tack. Din förfrågan har skickats."
+          "Tack. Din förfrågan har skickats.",
+          "Hvala. Vaše povpraševanje je bilo poslano."
         );
 
         form.reset();
@@ -88,7 +95,8 @@
       } catch {
         status.textContent = translate(
           "Your enquiry could not be confirmed. Please try again or email katja@pet-art.net. Your message is still here.",
-          "Din förfrågan kunde inte bekräftas. Försök igen eller mejla katja@pet-art.net. Ditt meddelande finns kvar."
+          "Din förfrågan kunde inte bekräftas. Försök igen eller mejla katja@pet-art.net. Ditt meddelande finns kvar.",
+          "Pošiljanja povpraševanja ni bilo mogoče potrditi. Poskusite znova ali pišite na katja@pet-art.net. Vaše sporočilo je še vedno v obrazcu."
         );
       } finally {
         submit.disabled = false;

@@ -1,6 +1,6 @@
 # Pet Art with Heart — redesign
 
-Complete static redesign of the existing English and Swedish website. All original page paths, canonical/hreflang tags, `robots.txt`, `.htaccess`, sitemap and original image bytes are retained. Nothing has been deployed.
+Complete static redesign of the existing English, Swedish and Slovenian website. All original page paths, canonical/hreflang tags, `robots.txt`, `.htaccess`, sitemap and original image bytes are retained. Nothing has been deployed.
 
 ## Open locally
 
@@ -19,26 +19,28 @@ Open `http://localhost:3000`. VS Code Live Server is also suitable. Use a server
 ## Add a painting
 
 1. Add the image under `assets/images/pet-portraits/`.
-2. Add one object to `src/data/portraits.json`, following an existing entry. Use a unique `id`, the image's root-relative URL, name, EN/SV descriptions/captions and dimensions. Do not add the year.
+2. Add one object to `src/data/portraits.json`, following an existing entry. Use a unique `id`, the image's root-relative URL, name, EN/SV/SL descriptions/captions and dimensions. Do not add the year.
 3. Run `npm run build`.
 
-This creates both English and Swedish gallery cards and the lightbox data. Artwork proportions are preserved. Optional future fields are hidden when empty:
+This creates English, Swedish and Slovenian gallery cards and the lightbox data. Artwork proportions are preserved. Optional future fields are hidden when empty:
 
 ```json
 {
   "story": {
     "en": "The story behind this portrait.",
-    "sv": "Berättelsen bakom porträttet."
+    "sv": "Berättelsen bakom porträttet.",
+    "sl": "Zgodba za tem portretom."
   },
   "progressImages": [
-    {"src": "/assets/images/example-progress.webp", "alt": {"en": "Painting in progress", "sv": "Målningen under arbete"}}
+    {"src": "/assets/images/example-progress.webp", "alt": {"en": "Painting in progress", "sv": "Målningen under arbete", "sl": "Slika med nastajanjem"}}
   ],
   "framedImages": [
-    {"src": "/assets/images/example-framed.webp", "alt": {"en": "The framed portrait", "sv": "Det inramade porträttet"}}
+    {"src": "/assets/images/example-framed.webp", "alt": {"en": "The framed portrait", "sv": "Det inramade porträttet", "sl": "Uokvirjeni portret"}}
   ],
   "testimonial": {
     "en": {"quote": "An exact client quote", "author": "Client name"},
-    "sv": {"quote": "Ett exakt kundcitat", "author": "Kundens namn"}
+    "sv": {"quote": "Ett exakt kundcitat", "author": "Kundens namn"},
+    "sl": {"quote": "Prevod mnenja stranke", "author": "Ime stranke"}
   }
 }
 ```
@@ -59,7 +61,7 @@ The EUR values are **design placeholders, not researched prices or exchange-rate
 
 Wildlife placeholders: Wonderment €4,200; Curious Encounter €3,200.
 
-Edit `src/data/prices.json`, then run `npm run build`. Set `"provisional": false` only once all pet and wildlife amounts are confirmed; this removes the preview price notes from both languages. Payment wording throughout uses a 50% deposit, with the remaining 50% after completion and client approval, before dispatch. No online checkout was added.
+Edit `src/data/prices.json`, then run `npm run build`. Set `"provisional": false` only once all pet and wildlife amounts are confirmed; this removes the preview price notes from all three languages. Payment wording throughout uses a 50% deposit, with the remaining 50% after completion and client approval, before dispatch. No online checkout was added.
 
 ## Design and content
 
@@ -67,10 +69,10 @@ Edit `src/data/prices.json`, then run `npm run build`. Set `"provisional": false
 - Desktop layouts follow the supplied frames; mobile layouts are responsive.
 - Existing photographs are used in place of the temporary generated studio picture.
 - All original image files remain unchanged. The previously traced signature SVG is added beneath the artist introduction.
-- All 36 portraits and all 53 testimonial entries in each language are retained.
+- All 40 portraits and all 53 testimonial entries in each language are retained.
 - No Painterly/Detailed product split, painted years or gallery filters.
 - About, Photo Tips, Testimonials, Wildlife Art, Contact, policies, sitemap, thank-you and error pages use the same design system.
-- Titles, descriptions and sharing metadata are rewritten in EN/SV. Routing metadata, verification tokens and noindex directives are retained.
+- Titles, descriptions and sharing metadata are rewritten in EN/SV/SL. Routing metadata, verification tokens and noindex directives are retained.
 - Structured data describes the actual page and service, without stale SEK offers, fabricated ratings or mismatched FAQ content.
 - Terms are retained with the agreed payment/currency changes and a more accurate service-provider privacy sentence. The remaining cancellation and returns wording is the supplied policy, not newly drafted legal advice.
 
@@ -94,3 +96,7 @@ The existing deployment script is included unchanged. Do not run it just to prev
 ## Verification
 
 See `REDESIGN-NOTES.md` for checks and the remaining launch checks.
+
+## Slovenian version
+
+Pages in `si/` use `lang="sl"`, while the existing URL directory convention uses country codes. The build source is `src/data/portraits.json` and the published copy is `assets/data/portraits.json`; `npm run build` synchronizes these. Review Slovenian client quotation and legal translations before deployment.

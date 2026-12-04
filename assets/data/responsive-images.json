@@ -1670,5 +1670,93 @@
         "width": 1200
       }
     ]
+  },
+  "/assets/images/pet-portraits/dog-oil-portrait-jack-russell-doris.webp": {
+    "width": 1021,
+    "height": 1200,
+    "sources": [
+      {
+        "src": "/assets/images/responsive/pet-portraits/dog-oil-portrait-jack-russell-doris-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/images/responsive/pet-portraits/dog-oil-portrait-jack-russell-doris-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/images/responsive/pet-portraits/dog-oil-portrait-jack-russell-doris-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/assets/images/pet-portraits/dog-oil-portrait-jack-russell-doris.webp",
+        "width": 1021
+      }
+    ]
+  },
+  "/assets/images/pet-portraits/cat-oil-portrait-scottish-straight.webp": {
+    "width": 952,
+    "height": 1200,
+    "sources": [
+      {
+        "src": "/assets/images/responsive/pet-portraits/cat-oil-portrait-scottish-straight-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/images/responsive/pet-portraits/cat-oil-portrait-scottish-straight-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/images/responsive/pet-portraits/cat-oil-portrait-scottish-straight-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/assets/images/pet-portraits/cat-oil-portrait-scottish-straight.webp",
+        "width": 952
+      }
+    ]
+  },
+  "/assets/images/pet-portraits/dog-oil-portrait-cavalier-coco.webp": {
+    "width": 1200,
+    "height": 1021,
+    "sources": [
+      {
+        "src": "/assets/images/responsive/pet-portraits/dog-oil-portrait-cavalier-coco-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/images/responsive/pet-portraits/dog-oil-portrait-cavalier-coco-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/images/responsive/pet-portraits/dog-oil-portrait-cavalier-coco-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/assets/images/pet-portraits/dog-oil-portrait-cavalier-coco.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "/assets/images/pet-portraits/dog-oil-portrait-mixed-breed-oliver.webp": {
+    "width": 1037,
+    "height": 1200,
+    "sources": [
+      {
+        "src": "/assets/images/responsive/pet-portraits/dog-oil-portrait-mixed-breed-oliver-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/images/responsive/pet-portraits/dog-oil-portrait-mixed-breed-oliver-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/images/responsive/pet-portraits/dog-oil-portrait-mixed-breed-oliver-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/assets/images/pet-portraits/dog-oil-portrait-mixed-breed-oliver.webp",
+        "width": 1037
+      }
+    ]
   }
 }

@@ -8,35 +8,40 @@
       "price": 1100,
       "en": "A close-up portrait of one pet",
       "sv": "Ett nära porträtt av ett djur",
-      "inches": "12 × 10"
+      "inches": "12 × 10",
+      "sl": "Portret ene živali od blizu"
     },
     {
       "cm": "40 × 30",
       "price": 1450,
       "en": "More room for a single pet",
       "sv": "Mer utrymme för ett djur",
-      "inches": "16 × 12"
+      "inches": "16 × 12",
+      "sl": "Več prostora za portret ene živali"
     },
     {
       "cm": "45 × 35",
       "price": 1800,
       "en": "A larger composition with one pet",
       "sv": "En större komposition med ett djur",
-      "inches": "18 × 14"
+      "inches": "18 × 14",
+      "sl": "Večja kompozicija z eno živaljo"
     },
     {
       "cm": "50 × 40",
       "price": 2150,
       "en": "Space for one or more pets, depending on composition",
       "sv": "Plats för ett eller flera djur, beroende på komposition",
-      "inches": "20 × 16"
+      "inches": "20 × 16",
+      "sl": "Prostor za eno ali več živali, odvisno od kompozicije"
     },
     {
       "cm": "60 × 45",
       "price": 2600,
       "en": "More room for a full-body or multi-pet composition",
       "sv": "Mer utrymme för helfigur eller flera djur",
-      "inches": "24 × 18"
+      "inches": "24 × 18",
+      "sl": "Več prostora za upodobitev celotnega telesa ali več živali"
     }
   ],
   "wildlife": {

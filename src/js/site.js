@@ -15,7 +15,7 @@
   // Language and analytics
   const language = document.body.dataset.language || "en";
   const sv = language === "sv";
-  const translate = (en, se) => (sv ? se : en);
+  const translate = (en, se, sl) => (language === "sl" ? sl : sv ? se : en);
 
   const track = (name, parameters = {}) => {
     if (typeof window.gtag === "function") {
@@ -50,7 +50,7 @@
       a.addEventListener("click", close);
     });
 
-    window.matchMedia("(min-width: 801px)").addEventListener("change", (event) => {
+    window.matchMedia("(min-width: 1001px)").addEventListener("change", (event) => {
       if (event.matches && menu.open) close();
     });
   }
@@ -61,7 +61,8 @@
   if (sms) {
     const body = translate(
       "Hi Katja, I would like to discuss a pet portrait.",
-      "Hej Katja, jag vill gärna diskutera ett djurporträtt."
+      "Hej Katja, jag vill gärna diskutera ett djurporträtt.",
+      "Pozdravljena, Katja, zanima me portret mojega ljubljenčka."
     );
 
     const separator = /iPad|iPhone|iPod/.test(navigator.userAgent) ? "&" : "?";
@@ -89,7 +90,7 @@
 
   document
     .querySelectorAll(
-      'a[href*="contact-pet-portrait-artist"], a[href*="kontakta-djurportratt-konstnar"]'
+      'a[href*="contact-pet-portrait-artist"], a[href*="kontakta-djurportratt-konstnar"], a[href*="/si/kontakt.html"]'
     )
     .forEach((a) => {
       a.addEventListener("click", () => {

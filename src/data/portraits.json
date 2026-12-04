@@ -5,7 +5,8 @@
     "name": "Masquerade",
     "description": {
       "en": "Cat Portrait of Masquerade",
-      "sv": "Kattporträtt av Masquerade"
+      "sv": "Kattporträtt av Masquerade",
+      "sl": "Oljni portret mačke Masquerade"
     },
     "dimensions": "30 × 25 cm",
     "story": {},
@@ -14,7 +15,8 @@
     "testimonial": {},
     "caption": {
       "en": "Masquerade · Cat",
-      "sv": "Masquerade · Katt"
+      "sv": "Masquerade · Katt",
+      "sl": "Masquerade · Mačka"
     }
   },
   {
@@ -23,7 +25,8 @@
     "name": "Grace",
     "description": {
       "en": "Rabbit Painting of Grace",
-      "sv": "Kaninmålning av Grace"
+      "sv": "Kaninmålning av Grace",
+      "sl": "Oljni portret kunca Grace"
     },
     "dimensions": "60 × 50 cm",
     "story": {},
@@ -32,7 +35,8 @@
     "testimonial": {},
     "caption": {
       "en": "Grace · Rabbit",
-      "sv": "Grace · Kanin"
+      "sv": "Grace · Kanin",
+      "sl": "Grace · Kunec"
     }
   },
   {
@@ -41,7 +45,8 @@
     "name": "Odessa",
     "description": {
       "en": "Cat Painting of Odessa",
-      "sv": "Kattmålning av Odessa"
+      "sv": "Kattmålning av Odessa",
+      "sl": "Oljni portret mačke Odessa"
     },
     "dimensions": "30 × 25 cm",
     "story": {},
@@ -50,7 +55,8 @@
     "testimonial": {},
     "caption": {
       "en": "Odessa · Cat",
-      "sv": "Odessa · Katt"
+      "sv": "Odessa · Katt",
+      "sl": "Odessa · Mačka"
     }
   },
   {
@@ -59,7 +65,8 @@
     "name": "Juanita",
     "description": {
       "en": "Norwegian Forest Cat Juanita",
-      "sv": "Norsk skogskatt Juanita"
+      "sv": "Norsk skogskatt Juanita",
+      "sl": "Oljni portret norveške gozdne mačke Juanita"
     },
     "dimensions": "30 × 25 cm",
     "story": {},
@@ -68,7 +75,8 @@
     "testimonial": {},
     "caption": {
       "en": "Juanita · Norwegian Forest Cat",
-      "sv": "Juanita · Norsk skogskatt"
+      "sv": "Juanita · Norsk skogskatt",
+      "sl": "Juanita · Norveška gozdna mačka"
     }
   },
   {
@@ -77,7 +85,8 @@
     "name": "Saga",
     "description": {
       "en": "Cat Painting of Saga",
-      "sv": "Kattmålning av Saga"
+      "sv": "Kattmålning av Saga",
+      "sl": "Oljni portret mačke Saga"
     },
     "dimensions": "30 × 25 cm",
     "story": {},
@@ -86,7 +95,8 @@
     "testimonial": {},
     "caption": {
       "en": "Saga · Cat",
-      "sv": "Saga · Katt"
+      "sv": "Saga · Katt",
+      "sl": "Saga · Mačka"
     }
   },
   {
@@ -95,7 +105,8 @@
     "name": "Lennon",
     "description": {
       "en": "Dog Portrait of Flat Coated Retriever Lennon",
-      "sv": "Hundporträtt av Flat Coated Retriever Lennon"
+      "sv": "Hundporträtt av Flat Coated Retriever Lennon",
+      "sl": "Oljni portret gladkodlakega prinašalca Lennon"
     },
     "dimensions": "40 × 30 cm",
     "story": {},
@@ -104,7 +115,8 @@
     "testimonial": {},
     "caption": {
       "en": "Lennon · Flat-Coated Retriever",
-      "sv": "Lennon · Flatcoated retriever"
+      "sv": "Lennon · Flatcoated retriever",
+      "sl": "Lennon · Gladkodlaki prinašalec"
     }
   },
   {
@@ -113,7 +125,8 @@
     "name": "Bella",
     "description": {
       "en": "Dog Painting of Boston Terrier Bella",
-      "sv": "Hundmålning av Boston Terrier Bella"
+      "sv": "Hundmålning av Boston Terrier Bella",
+      "sl": "Oljni portret bostonskega terierja Bella"
     },
     "dimensions": "30 × 30 cm",
     "story": {},
@@ -122,7 +135,8 @@
     "testimonial": {},
     "caption": {
       "en": "Bella · Boston Terrier",
-      "sv": "Bella · Bostonterrier"
+      "sv": "Bella · Bostonterrier",
+      "sl": "Bella · Bostonski terier"
     }
   },
   {
@@ -131,7 +145,8 @@
     "name": "Maggie",
     "description": {
       "en": "Cat Portrait of Maggie",
-      "sv": "Kattporträtt av Maggie"
+      "sv": "Kattporträtt av Maggie",
+      "sl": "Oljni portret mačke Maggie"
     },
     "dimensions": "30 × 25 cm",
     "story": {},
@@ -140,7 +155,8 @@
     "testimonial": {},
     "caption": {
       "en": "Maggie · Cat",
-      "sv": "Maggie · Katt"
+      "sv": "Maggie · Katt",
+      "sl": "Maggie · Mačka"
     }
   },
   {
@@ -149,7 +165,8 @@
     "name": "Sadie",
     "description": {
       "en": "Dog Portrait in Oil of Sadie",
-      "sv": "Hundporträtt i olja av Sadie"
+      "sv": "Hundporträtt i olja av Sadie",
+      "sl": "Oljni portret psa Sadie"
     },
     "dimensions": "35 × 25 cm",
     "story": {},
@@ -158,7 +175,8 @@
     "testimonial": {},
     "caption": {
       "en": "Sadie · Dog",
-      "sv": "Sadie · Hund"
+      "sv": "Sadie · Hund",
+      "sl": "Sadie · Pes"
     }
   },
   {
@@ -167,7 +185,8 @@
     "name": "Viruta",
     "description": {
       "en": "Dog Oil Portrait of Viruta",
-      "sv": "Hundporträtt i olja av Viruta"
+      "sv": "Hundporträtt i olja av Viruta",
+      "sl": "Oljni portret psa Viruta"
     },
     "dimensions": "40 × 30 cm",
     "story": {},
@@ -176,7 +195,8 @@
     "testimonial": {},
     "caption": {
       "en": "Viruta · Dog",
-      "sv": "Viruta · Hund"
+      "sv": "Viruta · Hund",
+      "sl": "Viruta · Pes"
     }
   },
   {
@@ -185,7 +205,8 @@
     "name": "Dixie & Charlie",
     "description": {
       "en": "Schnauzers in Oils of Dixie and Charlie",
-      "sv": "Schnauzers i olja: Dixie och Charlie"
+      "sv": "Schnauzers i olja: Dixie och Charlie",
+      "sl": "Oljna portreta šnavcerjev Dixie in Charlie"
     },
     "dimensions": "",
     "story": {},
@@ -194,7 +215,8 @@
     "testimonial": {},
     "caption": {
       "en": "Dixie & Charlie · Schnauzers",
-      "sv": "Dixie & Charlie · Schnauzrar"
+      "sv": "Dixie & Charlie · Schnauzrar",
+      "sl": "Dixie & Charlie · Šnavcerja"
     }
   },
   {
@@ -203,7 +225,8 @@
     "name": "Laddie",
     "description": {
       "en": "Flat Coated Retriever in Snow, Laddie",
-      "sv": "Flat Coated Retriever i snö, Laddie"
+      "sv": "Flat Coated Retriever i snö, Laddie",
+      "sl": "Gladkodlaki prinašalec Laddie v snegu"
     },
     "dimensions": "35 × 25 cm",
     "story": {},
@@ -212,7 +235,8 @@
     "testimonial": {},
     "caption": {
       "en": "Laddie · Flat-Coated Retriever",
-      "sv": "Laddie · Flatcoated retriever"
+      "sv": "Laddie · Flatcoated retriever",
+      "sl": "Laddie · Gladkodlaki prinašalec"
     }
   },
   {
@@ -221,7 +245,8 @@
     "name": "Mazie",
     "description": {
       "en": "Portrait of Labrador Retriever Mazie",
-      "sv": "Porträtt av labrador retriever Mazie"
+      "sv": "Porträtt av labrador retriever Mazie",
+      "sl": "Portret labradorca Mazie"
     },
     "dimensions": "35 × 30 cm",
     "story": {},
@@ -230,7 +255,8 @@
     "testimonial": {},
     "caption": {
       "en": "Mazie · Labrador Retriever",
-      "sv": "Mazie · Labrador retriever"
+      "sv": "Mazie · Labrador retriever",
+      "sl": "Mazie · Labradorec"
     }
   },
   {
@@ -239,7 +265,8 @@
     "name": "Mitzy",
     "description": {
       "en": "Oil Portrait of Newfoundland Dog Mitzy",
-      "sv": "Oljeporträtt av Newfoundland-hunden Mitzy"
+      "sv": "Oljeporträtt av Newfoundland-hunden Mitzy",
+      "sl": "Oljni portret novofundlandca Mitzy"
     },
     "dimensions": "40 × 30 cm",
     "story": {},
@@ -248,7 +275,8 @@
     "testimonial": {},
     "caption": {
       "en": "Mitzy · Newfoundland",
-      "sv": "Mitzy · Newfoundlandshund"
+      "sv": "Mitzy · Newfoundlandshund",
+      "sl": "Mitzy · Novofundlandec"
     }
   },
   {
@@ -257,7 +285,8 @@
     "name": "Ferguson",
     "description": {
       "en": "Dog Painting in Oil of Terrier Ferguson",
-      "sv": "Hundmålning i olja av terriern Ferguson"
+      "sv": "Hundmålning i olja av terriern Ferguson",
+      "sl": "Oljna slika terierja Ferguson"
     },
     "dimensions": "35 × 30 cm",
     "story": {},
@@ -266,7 +295,8 @@
     "testimonial": {},
     "caption": {
       "en": "Ferguson · Terrier",
-      "sv": "Ferguson · Terrier"
+      "sv": "Ferguson · Terrier",
+      "sl": "Ferguson · Terier"
     }
   },
   {
@@ -275,7 +305,8 @@
     "name": "Jedi",
     "description": {
       "en": "Agility Painting of Tervueren Jedi",
-      "sv": "Agilitymålning av Tervueren Jedi"
+      "sv": "Agilitymålning av Tervueren Jedi",
+      "sl": "Oljna slika psa Jedi pasme tervueren med agilityjem"
     },
     "dimensions": "60 × 40 cm",
     "story": {},
@@ -284,7 +315,8 @@
     "testimonial": {},
     "caption": {
       "en": "Jedi · Tervueren",
-      "sv": "Jedi · Tervueren"
+      "sv": "Jedi · Tervueren",
+      "sl": "Jedi · Tervueren"
     }
   },
   {
@@ -293,7 +325,8 @@
     "name": "Winston",
     "description": {
       "en": "Dog Portrait of White Terrier Winston",
-      "sv": "Hundporträtt av vit terrier Winston"
+      "sv": "Hundporträtt av vit terrier Winston",
+      "sl": "Oljni portret belega terierja Winston"
     },
     "dimensions": "25 × 25 cm",
     "story": {},
@@ -302,7 +335,8 @@
     "testimonial": {},
     "caption": {
       "en": "Winston · White Terrier",
-      "sv": "Winston · Vit terrier"
+      "sv": "Winston · Vit terrier",
+      "sl": "Winston · Beli terier"
     }
   },
   {
@@ -311,7 +345,8 @@
     "name": "Wangelisa",
     "description": {
       "en": "Arab Horse Oil Painting of Wangelisa",
-      "sv": "Arabhäst i olja: Wangelisa"
+      "sv": "Arabhäst i olja: Wangelisa",
+      "sl": "Oljna slika arabskega konja Wangelisa"
     },
     "dimensions": "40 × 30 cm",
     "story": {},
@@ -320,7 +355,8 @@
     "testimonial": {},
     "caption": {
       "en": "Wangelisa · Arabian Horse",
-      "sv": "Wangelisa · Arabiskt fullblod"
+      "sv": "Wangelisa · Arabiskt fullblod",
+      "sl": "Wangelisa · Arabski konj"
     }
   },
   {
@@ -329,7 +365,8 @@
     "name": "Chatt",
     "description": {
       "en": "Oil Portrait of Border Collie Chatt",
-      "sv": "Oljeporträtt av border collien Chatt"
+      "sv": "Oljeporträtt av border collien Chatt",
+      "sl": "Oljni portret borderskega ovčarja Chatt"
     },
     "dimensions": "35 × 35 cm",
     "story": {},
@@ -338,7 +375,8 @@
     "testimonial": {},
     "caption": {
       "en": "Chatt · Border Collie",
-      "sv": "Chatt · Border collie"
+      "sv": "Chatt · Border collie",
+      "sl": "Chatt · Borderski ovčar"
     }
   },
   {
@@ -347,7 +385,8 @@
     "name": "Hoover",
     "description": {
       "en": "Cat Portrait of Hoover",
-      "sv": "Kattporträtt av Hoover"
+      "sv": "Kattporträtt av Hoover",
+      "sl": "Oljni portret mačke Hoover"
     },
     "dimensions": "35 × 35 cm",
     "story": {},
@@ -356,7 +395,8 @@
     "testimonial": {},
     "caption": {
       "en": "Hoover · Cat",
-      "sv": "Hoover · Katt"
+      "sv": "Hoover · Katt",
+      "sl": "Hoover · Mačka"
     }
   },
   {
@@ -365,7 +405,8 @@
     "name": "Maggie",
     "description": {
       "en": "Oil Portrait of Rough Collie Maggie",
-      "sv": "Oljeporträtt av rough collie Maggie"
+      "sv": "Oljeporträtt av rough collie Maggie",
+      "sl": "Oljni portret dolgodlakega škotskega ovčarja Maggie"
     },
     "dimensions": "",
     "story": {},
@@ -374,7 +415,8 @@
     "testimonial": {},
     "caption": {
       "en": "Maggie · Rough Collie",
-      "sv": "Maggie · Långhårig collie"
+      "sv": "Maggie · Långhårig collie",
+      "sl": "Maggie · Dolgodlaki škotski ovčar"
     }
   },
   {
@@ -383,7 +425,8 @@
     "name": "Rapp",
     "description": {
       "en": "Springer Spaniel Oil Painting of Rapp",
-      "sv": "Springer spaniel i olja: Rapp"
+      "sv": "Springer spaniel i olja: Rapp",
+      "sl": "Oljni portret springer španjela Rapp"
     },
     "dimensions": "40 × 40 cm",
     "story": {},
@@ -392,7 +435,8 @@
     "testimonial": {},
     "caption": {
       "en": "Rapp · Springer Spaniel",
-      "sv": "Rapp · Springer spaniel"
+      "sv": "Rapp · Springer spaniel",
+      "sl": "Rapp · Springer španjel"
     }
   },
   {
@@ -401,7 +445,8 @@
     "name": "Midge, Finnegan & Morgan",
     "description": {
       "en": "Oil Painting of Dogs Midge, Finnegan and Morgan",
-      "sv": "Oljemålning av hundarna Midge, Finnegan och Morgan"
+      "sv": "Oljemålning av hundarna Midge, Finnegan och Morgan",
+      "sl": "Oljna slika psov Midge, Finnegan in Morgan"
     },
     "dimensions": "90 × 65 cm",
     "story": {},
@@ -410,7 +455,8 @@
     "testimonial": {},
     "caption": {
       "en": "Midge, Finnegan & Morgan · Dogs",
-      "sv": "Midge, Finnegan & Morgan · Hundar"
+      "sv": "Midge, Finnegan & Morgan · Hundar",
+      "sl": "Midge, Finnegan & Morgan · Psi"
     }
   },
   {
@@ -419,7 +465,8 @@
     "name": "Griffyn",
     "description": {
       "en": "Pharaoh Dog Oil Portrait of Griffyn",
-      "sv": "Faraohund i olja: Griffyn"
+      "sv": "Faraohund i olja: Griffyn",
+      "sl": "Oljni portret faraonskega psa Griffyn"
     },
     "dimensions": "65 × 45 cm",
     "story": {},
@@ -428,7 +475,8 @@
     "testimonial": {},
     "caption": {
       "en": "Griffyn · Pharaoh Hound",
-      "sv": "Griffyn · Faraohund"
+      "sv": "Griffyn · Faraohund",
+      "sl": "Griffyn · Faraonski pes"
     }
   },
   {
@@ -437,7 +485,8 @@
     "name": "Aiko & Zuki",
     "description": {
       "en": "Painting of Shiba Inus Aiko and Zuki",
-      "sv": "Målning av shiba inu Aiko och Zuki"
+      "sv": "Målning av shiba inu Aiko och Zuki",
+      "sl": "Oljna slika psov Aiko in Zuki pasme shiba inu"
     },
     "dimensions": "58 × 47 cm",
     "story": {},
@@ -446,7 +495,8 @@
     "testimonial": {},
     "caption": {
       "en": "Aiko & Zuki · Shiba Inus",
-      "sv": "Aiko & Zuki · Shiba"
+      "sv": "Aiko & Zuki · Shiba",
+      "sl": "Aiko & Zuki · Shiba inu"
     }
   },
   {
@@ -455,7 +505,8 @@
     "name": "Duncan",
     "description": {
       "en": "Clumber Spaniel Pet Portrait Duncan",
-      "sv": "Clumber spaniel-porträtt i olja: Duncan"
+      "sv": "Clumber spaniel-porträtt i olja: Duncan",
+      "sl": "Oljni portret clumber španjela Duncan"
     },
     "dimensions": "35 × 35 cm",
     "story": {},
@@ -464,7 +515,8 @@
     "testimonial": {},
     "caption": {
       "en": "Duncan · Clumber Spaniel",
-      "sv": "Duncan · Clumber spaniel"
+      "sv": "Duncan · Clumber spaniel",
+      "sl": "Duncan · Clumber španjel"
     }
   },
   {
@@ -473,7 +525,8 @@
     "name": "Elvis",
     "description": {
       "en": "Beagle Oil Portrait of Elvis",
-      "sv": "Beagle-porträtt i olja: Elvis"
+      "sv": "Beagle-porträtt i olja: Elvis",
+      "sl": "Oljni portret beagla Elvis"
     },
     "dimensions": "40 × 35 cm",
     "story": {},
@@ -482,7 +535,8 @@
     "testimonial": {},
     "caption": {
       "en": "Elvis · Beagle",
-      "sv": "Elvis · Beagle"
+      "sv": "Elvis · Beagle",
+      "sl": "Elvis · Beagle"
     }
   },
   {
@@ -491,7 +545,8 @@
     "name": "Nicki",
     "description": {
       "en": "Dog Portrait of Nicki",
-      "sv": "Hundporträtt av Nicki"
+      "sv": "Hundporträtt av Nicki",
+      "sl": "Oljni portret psa Nicki"
     },
     "dimensions": "30 × 27 cm",
     "story": {},
@@ -500,7 +555,8 @@
     "testimonial": {},
     "caption": {
       "en": "Nicki · Dog",
-      "sv": "Nicki · Hund"
+      "sv": "Nicki · Hund",
+      "sl": "Nicki · Pes"
     }
   },
   {
@@ -509,7 +565,8 @@
     "name": "Georgie",
     "description": {
       "en": "German Shepherd Pet Oil Portrait of Georgie",
-      "sv": "Schäfer i olja: Georgie"
+      "sv": "Schäfer i olja: Georgie",
+      "sl": "Oljni portret nemškega ovčarja Georgie"
     },
     "dimensions": "60 × 50 cm",
     "story": {},
@@ -518,7 +575,8 @@
     "testimonial": {},
     "caption": {
       "en": "Georgie · German Shepherd",
-      "sv": "Georgie · Schäfer"
+      "sv": "Georgie · Schäfer",
+      "sl": "Georgie · Nemški ovčar"
     }
   },
   {
@@ -527,7 +585,8 @@
     "name": "Horses on a meadow",
     "description": {
       "en": "Oil Painting of Horses on Meadow",
-      "sv": "Oljemålning av hästar på ängen"
+      "sv": "Oljemålning av hästar på ängen",
+      "sl": "Oljna slika konj na travniku"
     },
     "dimensions": "128 × 88 cm",
     "story": {},
@@ -536,7 +595,8 @@
     "testimonial": {},
     "caption": {
       "en": "Horses on a meadow · Horses",
-      "sv": "Horses on a meadow · Hästar"
+      "sv": "Horses on a meadow · Hästar",
+      "sl": "Konji na travniku · Konji"
     }
   },
   {
@@ -545,7 +605,8 @@
     "name": "Nalle & Azlan",
     "description": {
       "en": "Newfoundlands in Oil of Nalle and Azlan",
-      "sv": "Newfoundland i olja: Nalle och Azlan"
+      "sv": "Newfoundland i olja: Nalle och Azlan",
+      "sl": "Oljna portreta novofundlandcev Nalle in Azlan"
     },
     "dimensions": "60 × 50 cm",
     "story": {},
@@ -554,7 +615,8 @@
     "testimonial": {},
     "caption": {
       "en": "Nalle & Azlan · Newfoundlands",
-      "sv": "Nalle & Azlan · Newfoundlandshundar"
+      "sv": "Nalle & Azlan · Newfoundlandshundar",
+      "sl": "Nalle & Azlan · Novofundlandca"
     }
   },
   {
@@ -563,7 +625,8 @@
     "name": "Vilda",
     "description": {
       "en": "Pharaoh Dog Portrait of Vilda",
-      "sv": "Faraohund-porträtt i olja: Vilda"
+      "sv": "Faraohund-porträtt i olja: Vilda",
+      "sl": "Oljni portret faraonskega psa Vilda"
     },
     "dimensions": "50 × 35 cm",
     "story": {},
@@ -572,7 +635,8 @@
     "testimonial": {},
     "caption": {
       "en": "Vilda · Pharaoh Hound",
-      "sv": "Vilda · Faraohund"
+      "sv": "Vilda · Faraohund",
+      "sl": "Vilda · Faraonski pes"
     }
   },
   {
@@ -581,7 +645,8 @@
     "name": "Kenzie",
     "description": {
       "en": "American Cocker Spaniel Kenzie",
-      "sv": "American cocker spaniel Kenzie"
+      "sv": "American cocker spaniel Kenzie",
+      "sl": "Oljni portret ameriškega koker španjela Kenzie"
     },
     "dimensions": "",
     "story": {},
@@ -590,7 +655,8 @@
     "testimonial": {},
     "caption": {
       "en": "Kenzie · American Cocker Spaniel",
-      "sv": "Kenzie · Amerikansk cocker spaniel"
+      "sv": "Kenzie · Amerikansk cocker spaniel",
+      "sl": "Kenzie · Ameriški koker španjel"
     }
   },
   {
@@ -599,7 +665,8 @@
     "name": "Tigerbull",
     "description": {
       "en": "American Bulldog Running in Water, “Tigerbull”",
-      "sv": "Amerikansk bulldogg springer i vatten, ”Tigerbull”"
+      "sv": "Amerikansk bulldogg springer i vatten, ”Tigerbull”",
+      "sl": "Ameriški buldog Tigerbull med tekom skozi vodo"
     },
     "dimensions": "82 × 55 cm",
     "story": {},
@@ -608,7 +675,8 @@
     "testimonial": {},
     "caption": {
       "en": "Tigerbull · American Bulldog",
-      "sv": "Tigerbull · Amerikansk bulldogg"
+      "sv": "Tigerbull · Amerikansk bulldogg",
+      "sl": "Tigerbull · Ameriški buldog"
     }
   },
   {
@@ -617,7 +685,8 @@
     "name": "Daisy",
     "description": {
       "en": "Welsh Terrier Portrait of Daisy",
-      "sv": "Welsh terrier-porträtt: Daisy"
+      "sv": "Welsh terrier-porträtt: Daisy",
+      "sl": "Oljni portret valižanskega terierja Daisy"
     },
     "dimensions": "",
     "story": {},
@@ -626,7 +695,8 @@
     "testimonial": {},
     "caption": {
       "en": "Daisy · Welsh Terrier",
-      "sv": "Daisy · Welshterrier"
+      "sv": "Daisy · Welshterrier",
+      "sl": "Daisy · Valižanski terier"
     }
   },
   {
@@ -635,7 +705,8 @@
     "name": "Gala",
     "description": {
       "en": "Cat Painting of Gala",
-      "sv": "Kattmålning av Gala"
+      "sv": "Kattmålning av Gala",
+      "sl": "Oljni portret mačke Gala"
     },
     "dimensions": "42 × 35 cm",
     "story": {},
@@ -644,7 +715,88 @@
     "testimonial": {},
     "caption": {
       "en": "Gala · Cat",
-      "sv": "Gala · Katt"
+      "sv": "Gala · Katt",
+      "sl": "Gala · Mačka"
+    }
+  },
+  {
+    "id": "dog-oil-portrait-jack-russell-doris",
+    "image": "/assets/images/pet-portraits/dog-oil-portrait-jack-russell-doris.webp",
+    "name": "Doris",
+    "description": {
+      "en": "Oil portrait of Doris, a rough-coated Jack Russell Terrier",
+      "sv": "Oljeporträtt av Doris, en strävhårig jack russell-terrier",
+      "sl": "Oljni portret Doris, resastega jack russell terierja"
+    },
+    "dimensions": "35 × 30 cm",
+    "story": {},
+    "progressImages": [],
+    "framedImages": [],
+    "testimonial": {},
+    "caption": {
+      "en": "Doris · Jack Russell Terrier",
+      "sv": "Doris · Jack russell-terrier",
+      "sl": "Doris · Jack Russell terier"
+    }
+  },
+  {
+    "id": "cat-oil-portrait-scottish-straight",
+    "image": "/assets/images/pet-portraits/cat-oil-portrait-scottish-straight.webp",
+    "name": "Scottish Straight",
+    "description": {
+      "en": "Oil portrait of a Scottish Straight cat with golden eyes",
+      "sv": "Oljeporträtt av en Scottish Straight-katt med gyllene ögon",
+      "sl": "Oljni portret škotske mačke z ravnimi ušesi in zlatimi očmi"
+    },
+    "dimensions": "10 × 12 in",
+    "story": {},
+    "progressImages": [],
+    "framedImages": [],
+    "testimonial": {},
+    "caption": {
+      "en": "Scottish Straight · Cat",
+      "sv": "Scottish Straight · Katt",
+      "sl": "Scottish Straight · Mačka"
+    }
+  },
+  {
+    "id": "dog-oil-portrait-cavalier-coco",
+    "image": "/assets/images/pet-portraits/dog-oil-portrait-cavalier-coco.webp",
+    "name": "Coco",
+    "description": {
+      "en": "Oil portrait of Coco, a Cavalier King Charles Spaniel in a snowy landscape",
+      "sv": "Oljeporträtt av Coco, en cavalier king charles spaniel i snölandskap",
+      "sl": "Oljni portret Coco, cavalier king charles španjela v zasneženi pokrajini"
+    },
+    "dimensions": "40 × 30 cm",
+    "story": {},
+    "progressImages": [],
+    "framedImages": [],
+    "testimonial": {},
+    "caption": {
+      "en": "Coco · Cavalier King Charles Spaniel",
+      "sv": "Coco · Cavalier king charles spaniel",
+      "sl": "Coco · Cavalier King Charles španjel"
+    }
+  },
+  {
+    "id": "dog-oil-portrait-mixed-breed-oliver",
+    "image": "/assets/images/pet-portraits/dog-oil-portrait-mixed-breed-oliver.webp",
+    "name": "Oliver",
+    "description": {
+      "en": "Oil portrait of Oliver, a mixed-breed dog",
+      "sv": "Oljeporträtt av Oliver, en blandrashund",
+      "sl": "Oljni portret Oliver, psa mešanca"
+    },
+    "dimensions": "12 × 14 in",
+    "story": {},
+    "progressImages": [],
+    "framedImages": [],
+    "testimonial": {},
+    "caption": {
+      "en": "Oliver · Mixed Breed",
+      "sv": "Oliver · Blandras",
+      "sl": "Oliver · Mešanec"
     }
   }
 ]
