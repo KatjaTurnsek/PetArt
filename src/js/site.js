@@ -24,10 +24,13 @@
   };
 
   // Mobile navigation
+  // Mobile navigation
   const menu = document.getElementById("mobile-menu");
   const menuToggle = document.querySelector(".menu-toggle");
 
   if (menu && menuToggle && typeof menu.showModal === "function") {
+    const closeMenu = menu.querySelector(".close-menu");
+
     const close = () => {
       menu.close();
       menuToggle.setAttribute("aria-expanded", "false");
@@ -36,14 +39,13 @@
     menuToggle.addEventListener("click", () => {
       menu.showModal();
       menuToggle.setAttribute("aria-expanded", "true");
-      menu.querySelector(".close-menu").focus();
     });
 
-    menu.querySelector(".close-menu").addEventListener("click", close);
+    closeMenu.addEventListener("click", close);
 
     menu.addEventListener("close", () => {
       menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.focus();
+      menuToggle.focus({ preventScroll: true });
     });
 
     menu.querySelectorAll("a").forEach((a) => {

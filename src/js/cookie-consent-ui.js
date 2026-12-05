@@ -50,11 +50,16 @@
    * Save the visitor's preference.
    * @param {boolean} analytics
    */
+  /**
+   * Save the visitor's preference without changing scroll position.
+   * @param {boolean} analytics
+   */
   function saveConsent(analytics) {
     try {
       consent.setConsent(analytics);
       hideConsent();
-      settings[0]?.focus();
+
+      settings[0]?.focus({ preventScroll: true });
     } catch (error) {
       console.warn("Unable to save cookie preferences.", error);
     }
@@ -70,7 +75,7 @@
 
     element.addEventListener("click", () => {
       showConsent();
-      accept.focus();
+      accept.focus({ preventScroll: true });
     });
   });
 
