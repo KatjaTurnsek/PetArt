@@ -36,6 +36,8 @@
       menuToggle.setAttribute("aria-expanded", "false");
     };
 
+    menu.setAttribute("autofocus", "");
+
     menuToggle.addEventListener("click", () => {
       menu.showModal();
       menuToggle.setAttribute("aria-expanded", "true");
