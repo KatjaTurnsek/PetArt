@@ -16,6 +16,7 @@
   "dependencies": {
     "html-to-image": "^1.11.13",
     "konva": "^10.9.1",
+    "lucide": "^1.93.0",
     "onnxruntime-web": "^1.31.1"
   }
 }
