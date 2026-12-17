@@ -193,5 +193,19 @@ export const en = {
   "bgPreparingPets": "Preparing your pets…",
   "bgTypeError": "Please choose a JPG, PNG or WebP photograph.",
   "bgSizeError": "The photograph must be 15 MB or smaller.",
-  "bgPreparingSoft": "Preparing the softened background…"
+  "bgPreparingSoft": "Preparing the softened background…",
+  "frameHeading": "Try a frame",
+  "frameIntro": "Explore what complements your portrait.",
+  "frameNone": "No frame",
+  "frameDefault": "Default",
+  "frameCollection": "Frame collection",
+  "frameRustic": "Rustic wood",
+  "frameGold": "Antique gold",
+  "frameNatural": "Natural wood",
+  "frameWhite": "Soft white",
+  "frameWalnut": "Dark walnut",
+  "frameBlack": "Classic black",
+  "frameDisclaimer": "For inspiration only. Framing is not available to order.",
+  "frameMissing": "Choose your background first.",
+  "frameError": "The frame preview could not load. Your portrait is unaffected."
 };

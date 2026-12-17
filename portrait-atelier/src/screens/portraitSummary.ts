@@ -9,6 +9,9 @@ const FRAME_LABELS: Record<string, string> = {
   rustic: "Rustic wood",
   "antique-gold": "Antique gold",
   "natural-wood": "Natural wood",
+  "soft-white": "Soft white",
+  "dark-walnut": "Dark walnut",
+  "classic-black": "Classic black",
 };
 
 function setText(selector: string, value: string): void {

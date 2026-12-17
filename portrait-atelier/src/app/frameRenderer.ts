@@ -5,7 +5,7 @@
  * Pet cutouts are never reprocessed.
  */
 
-export type FrameStyle = "none" | "rustic" | "antique-gold" | "natural-wood";
+export type FrameStyle = "none" | "rustic" | "antique-gold" | "natural-wood" | "soft-white" | "dark-walnut" | "classic-black";
 
 type DecoratedStyle = Exclude<FrameStyle, "none">;
 
@@ -33,6 +33,9 @@ const FRAME_ASSETS: Record<DecoratedStyle, FrameAsset> = {
     edge: "/frames/natural-wood-edge.png?v=3",
     cornerScale: 1,
   },
+  "soft-white": { corner: "/frames/soft-white-corner.png", edge: "/frames/soft-white-edge.png", cornerScale: 1 },
+  "dark-walnut": { corner: "/frames/dark-walnut-corner.png", edge: "/frames/dark-walnut-edge.png", cornerScale: 1 },
+  "classic-black": { corner: "/frames/classic-black-corner.png", edge: "/frames/classic-black-edge.png", cornerScale: 1 },
 };
 
 const decodedImages = new Map<string, Promise<HTMLImageElement>>();

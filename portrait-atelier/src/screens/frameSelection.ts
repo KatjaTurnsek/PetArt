@@ -1,7 +1,7 @@
 import { atelierState } from "../app/atelierState";
 import { drawPictureFrame, type FrameStyle } from "../app/frameRendererV2";
 import { getFramePreviewThickness } from "../app/frameDefinitions";
-import { createGuidedAdvice } from "../components/guidedAdvice";
+import { t, type TranslationKey } from "../i18n";
 
 const FRAME_STORAGE_KEY = "portrait-atelier-frame-v1";
 const FRAME_STYLES: FrameStyle[] = [
@@ -9,7 +9,9 @@ const FRAME_STYLES: FrameStyle[] = [
   "rustic",
   "antique-gold",
   "natural-wood",
+  "soft-white", "dark-walnut", "classic-black",
 ];
+const FRAME_KEYS: Record<FrameStyle, TranslationKey> = { none: "frameNone", rustic: "frameRustic", "antique-gold": "frameGold", "natural-wood": "frameNatural", "soft-white": "frameWhite", "dark-walnut": "frameWalnut", "classic-black": "frameBlack" };
 
 /** Step 5: frame-only visualisation. Frame assets are never included in portrait uploads. */
 export function initFrameSelection(): void {
@@ -23,42 +25,13 @@ export function initFrameSelection(): void {
   );
   if (
     !previewHost || !artworkHost || !stage || !canvas || !status ||
-    buttons.length !== 4
+    buttons.length !== FRAME_STYLES.length
   ) {
     throw new Error("Frame selection elements not found.");
   }
 
   const elements = { previewHost, artworkHost, stage, canvas, status };
 
-  // Keep the advice outside the frame-choice grid to preserve its layout.
-  const frameChoices = buttons[0].parentElement;
-  if (!frameChoices) {
-    throw new Error("Frame choices container not found.");
-  }
-
-  const guidance = createGuidedAdvice({ id: "frame-guidance" });
-  guidance.element.classList.add("frame-guided-advice");
-  frameChoices.insertAdjacentElement("afterend", guidance.element);
-
-  const frameAdvice: Record<FrameStyle, string> = {
-    none:
-      "A gallery-wrapped canvas has a clean, timeless look and can be displayed without a decorative frame.",
-    rustic:
-      "Rustic wood brings warmth and character, especially alongside earthy colours and natural scenery.",
-    "antique-gold":
-      "Antique gold creates a traditional, elegant look that can complement a classic portrait.",
-    "natural-wood":
-      "Natural wood offers a softer, understated look that suits many interiors without drawing attention away from your pet.",
-  };
-
-  /** Update the advice without changing the selected frame or artwork. */
-  function updateGuidedAdvice(): void {
-    guidance.update(
-      `${
-        frameAdvice[selected]
-      } These frames are for inspiration only; physical framing is not currently offered.`,
-    );
-  }
   let selected: FrameStyle = "none";
   let drawId = 0;
 
@@ -83,7 +56,7 @@ export function initFrameSelection(): void {
       "#background-live-preview",
     );
     if (!source) {
-      elements.status.textContent = "Choose your background in Step 4 first.";
+      elements.status.textContent = t("frameMissing");
       return;
     }
     // Clone the already prepared layered preview. This preserves graduated blur,
@@ -114,7 +87,7 @@ export function initFrameSelection(): void {
       "--frame-artwork-ratio",
       String(Math.min(4, Math.max(0.25, canvasRatio))),
     );
-    clone.setAttribute("aria-label", "Your portrait composition");
+    clone.setAttribute("aria-label", t("canvasComposition"));
     elements.artworkHost.replaceChildren(clone);
   }
 
@@ -151,14 +124,12 @@ export function initFrameSelection(): void {
         }),
       );
 
-      elements.status.textContent = selected === "none"
-        ? "Gallery-wrapped canvas without a decorative frame."
-        : "Frame preview only — framing is not currently available to order.";
+      elements.status.textContent = "";
     } catch {
       if (current !== drawId) return;
 
       elements.status.textContent =
-        "The frame preview could not load. Your portrait is unaffected.";
+        t("frameError");
     }
   }
 
@@ -168,7 +139,13 @@ export function initFrameSelection(): void {
       button.classList.toggle("is-selected", active);
       button.setAttribute("aria-pressed", String(active));
     }
-    updateGuidedAdvice();
+    const { width, height, shape } = atelierState.canvas;
+    const actual = width && height ? (width === height ? "square" : width > height ? "landscape" : "portrait") : shape;
+    const shapeLabel = t(actual === "square" ? "canvasSquare" : actual === "landscape" ? "canvasLandscape" : "canvasPortrait");
+    const dimensions = document.querySelector<HTMLElement>("#frame-dimensions");
+    const caption = document.querySelector<HTMLElement>("#frame-caption-style");
+    if (dimensions) dimensions.textContent = width && height ? `${width} × ${height} cm · ${shapeLabel}` : "";
+    if (caption) caption.textContent = t(FRAME_KEYS[selected]);
     void drawFrame();
   }
 
@@ -203,6 +180,7 @@ export function initFrameSelection(): void {
     void drawFrame();
   });
 
+  document.addEventListener("atelier:language-changed", renderSelection);
   const observer = new ResizeObserver(() => {
     void drawFrame();
   });

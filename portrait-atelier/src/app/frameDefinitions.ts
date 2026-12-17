@@ -49,7 +49,7 @@ export const FRAME_DEFINITIONS: Record<Exclude<FrameStyle, "none">, FrameDefinit
       maxPreviewPx: 32,
       mouldingWidthMm: null,
     },
-    rendering: { plannedRailMode: "stretch", profileDepthPx: 278, railCrop: {x: 0, y: 0, width: 960, height: 277} },
+    rendering: { plannedRailMode: "stretch", profileDepthPx: 278, railCrop: {x: 0, y: 0, width: 370, height: 278} },
   },
   "antique-gold": {
     id: "antique-gold",
@@ -79,7 +79,25 @@ export const FRAME_DEFINITIONS: Record<Exclude<FrameStyle, "none">, FrameDefinit
       maxPreviewPx: 28,
       mouldingWidthMm: null,
     },
-    rendering: { plannedRailMode: "stretch", profileDepthPx: 278, railCrop: {x: 0, y: 0, width: 86, height: 278} },
+    rendering: { plannedRailMode: "stretch", profileDepthPx: 278, railCrop: {x: 0, y: 0, width: 904, height: 278} },
+  },
+  "soft-white": {
+    id: "soft-white", label: "Soft white",
+    assets: { corner: "/frames/soft-white-corner.png", edge: "/frames/soft-white-edge.png" },
+    geometry: { previewWidthRatio: 0.06, minPreviewPx: 8, maxPreviewPx: 30, mouldingWidthMm: null },
+    rendering: { plannedRailMode: "stretch", profileDepthPx: 278, railCrop: { x: 0, y: 0, width: 1980, height: 278 } },
+  },
+  "dark-walnut": {
+    id: "dark-walnut", label: "Dark walnut",
+    assets: { corner: "/frames/dark-walnut-corner.png", edge: "/frames/dark-walnut-edge.png" },
+    geometry: { previewWidthRatio: 0.06, minPreviewPx: 8, maxPreviewPx: 30, mouldingWidthMm: null },
+    rendering: { plannedRailMode: "stretch", profileDepthPx: 278, railCrop: { x: 0, y: 0, width: 128, height: 278 } },
+  },
+  "classic-black": {
+    id: "classic-black", label: "Classic black",
+    assets: { corner: "/frames/classic-black-corner.png", edge: "/frames/classic-black-edge.png" },
+    geometry: { previewWidthRatio: 0.06, minPreviewPx: 8, maxPreviewPx: 30, mouldingWidthMm: null },
+    rendering: { plannedRailMode: "stretch", profileDepthPx: 278, railCrop: { x: 0, y: 0, width: 680, height: 278 } },
   },
 };
 

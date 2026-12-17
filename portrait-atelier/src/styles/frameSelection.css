@@ -1,213 +1,45 @@
-/* Step 5 — frame visualisation: mobile-first and independent of Step 4. */
-/* The artwork retains the same size for every frame choice. The frame canvas overlays its edges. */
-.frame-screen {
-  padding-bottom: 64px;
-}
-.frame-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 28px;
-  align-items: start;
-  margin-top: 28px;
-}
-.frame-preview-column {
-  min-width: 0;
-}
-.frame-preview-card {
-  border: 1px solid var(--line);
-  border-radius: var(--border-radius);
-  background: var(--white);
-  padding: 18px;
-}
-.frame-visualiser {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  min-height: 260px;
-}
-.frame-stage {
-  --frame-thickness: 0px;
-  width: min(100%, 530px);
-  padding: 0;
-  box-sizing: border-box;
-  position: relative;
-  filter: drop-shadow(0 6px 8px rgb(51 31 19 / 14%));
-}
-.frame-stage .frame-artwork {
-  display: block;
-  width: 100%;
-  position: relative;
-  overflow: hidden;
-}
-.frame-stage .frame-artwork > .background-preview-canvas {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  border-radius: 0;
-}
-.frame-overlay {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 3;
-}
-.frame-overlay[hidden] {
-  display: none;
-}
-.frame-feedback {
-  min-height: 22px;
-  margin: 13px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-  text-align: center;
-}
-.frame-choices {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-.frame-choice {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: 9px;
-  padding: 12px;
-  text-align: center;
-  border: 1px solid var(--line);
-  border-radius: var(--border-radius);
-  background: var(--white);
-  color: var(--ink);
-  cursor: pointer;
-}
-.frame-choice:is(:hover, .is-selected) {
-  border-color: var(--olive);
-}
-.frame-choice.is-selected {
-  background: var(--field-paper);
-}
-.frame-choice img {
-  display: block;
-  width: 100%;
-  height: 110px;
-  object-fit: contain;
-  background: #f5f0e8;
-  border-radius: 3px;
-}
-.frame-choice strong {
-  font-family: var(--serif);
-  font-size: 17px;
-}
-.frame-choice > span {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.4;
-}
-.frame-choice:focus-visible {
-  outline: 2px solid var(--olive);
-  outline-offset: 3px;
-}
-.frame-disclaimer {
-  margin-top: 18px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-.frame-screen .step-navigation {
-  margin-top: 32px;
-}
-@media (max-width: 900px) {
-  .frame-layout {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-  .frame-choices {
-    grid-row: 1;
-  }
-  .frame-preview-column {
-    grid-row: 2;
-  }
-}
-@media (max-width: 480px) {
-  .frame-choice {
-    padding: 9px;
-  }
-  .frame-choice img {
-    height: 85px;
-  }
-  .frame-choice strong {
-    font-size: 16px;
-  }
-  .frame-preview-card {
-    padding: 10px;
-  }
-}
+/* Frame workspace: shared geometry, stable painting dimensions, decorative preview only. */
+.frame-screen { padding-bottom: 64px; }
+.frame-layout { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "preview" "settings"; gap: 24px; align-items: start; }
+.frame-intro { grid-area: intro; min-width: 0; }
+.frame-intro h1 { font-size: clamp(32px, 3.8vw, 46px); margin: 0 0 8px; }
+.frame-intro p { margin: 0; font: 400 16px/1.5 var(--sans); color: var(--muted); }
+.frame-preview-column { grid-area: preview; min-width: 0; }
+.frame-preview-heading { margin: 0 0 var(--workspace-heading-gap, 16px); font: 600 18px/1.4 var(--sans); }
+.frame-preview-card { box-sizing: border-box; padding: 16px; background: var(--field-paper); border: 1px solid var(--line); border-radius: 3px; }
+.frame-visualiser { width: 100%; display: flex; justify-content: center; align-items: center; /* Reserve the widest moulding (8.5%, capped at 38px), using the card's existing 16px padding while leaving at least 4px of clearance. */ padding: clamp(0px, calc(8.5% - 12px), 26px); box-sizing: border-box; }
+.frame-stage { --frame-thickness: 0px; position: relative; width: min(100%, calc(520px * var(--frame-artwork-ratio, .8))); flex: none; }
+.frame-artwork { display: block; position: relative; width: 100%; overflow: hidden; }
+.frame-stage .frame-artwork > .background-preview-canvas { width: 100%; max-width: none; margin: 0; border-radius: 0; }
+.frame-overlay { position: absolute; top: calc(-1 * var(--frame-thickness)); left: calc(-1 * var(--frame-thickness)); width: calc(100% + 2 * var(--frame-thickness)); height: calc(100% + 2 * var(--frame-thickness)); pointer-events: none; z-index: 3; }
+.frame-screen [hidden] { display: none !important; }
+.frame-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding-top: 16px; font: 400 13px/1.5 var(--sans); color: var(--ink); }
+#frame-caption-style { font-weight: 600; }
+.frame-feedback { margin: 8px 0 0; font: 400 13px/1.5 var(--sans); color: var(--muted); }
+.frame-feedback:empty { display: none; }
+.frame-settings { grid-area: settings; min-width: 0; }
+.frame-settings h2 { margin: 20px 0 12px; font: 600 16px/1.4 var(--sans); }
+.frame-none { display: flex; align-items: center; gap: 10px; min-height: 44px; width: 100%; background: transparent; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; color: var(--ink); font: 400 15px/1.4 var(--sans); cursor: pointer; }
+.frame-radio { border: 1px solid var(--muted); width: 17px; height: 17px; border-radius: 50%; flex: none; }
+.frame-none.is-selected { border-color: var(--olive); box-shadow: inset 0 0 0 1px var(--olive); background: var(--wash); font-weight: 600; }
+.frame-none.is-selected .frame-radio { border: 5px solid var(--olive); }
+.frame-default { margin-inline-start: auto; font-size: 13px; font-weight: 400; color: var(--muted); }
+.frame-choices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px 12px; align-content: start; }
+.frame-choice { min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 7px; padding: 0; border: 0; color: var(--ink); background: transparent; font: 400 14px/1.4 var(--sans); cursor: pointer; text-align: center; }
+.frame-thumb { display: block; position: relative; border: 1px solid transparent; background: var(--wash); border-radius: 3px; padding: 5px; box-sizing: border-box; height: 85px; min-height: 0; overflow: hidden; }
+.frame-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.frame-choice:is(:hover,.is-selected) .frame-thumb { border-color: var(--olive); }
+.frame-choice.is-selected .frame-thumb { box-shadow: inset 0 0 0 1px var(--olive); }
+.frame-choice.is-selected .frame-label { font-weight: 600; }
+.frame-check { display: none; position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border: 1px solid var(--olive); border-radius: 50%; background: var(--paper); color: var(--olive); align-items: center; justify-content: center; }
+.frame-check svg { width: 15px; height: 15px; }
+.frame-choice.is-selected .frame-check { display: flex; }
+.frame-choice:focus-visible, .frame-none:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
+.frame-disclaimer { margin: 12px 0 0; font: 400 13px/1.5 var(--sans); color: var(--muted); }
+.frame-screen .step-navigation { margin-top: 48px; }
+@media (min-width: 900px) { .frame-layout { grid-template-areas: "preview intro" "preview settings"; grid-template-rows: auto 1fr; row-gap: 24px; } }
+@media (max-width: 899px) { .frame-intro h1 { font-size: clamp(30px,8vw,40px); } .frame-intro p { font-size: 14px; } .frame-preview-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .frame-stage { width: min(100%, calc(420px * var(--frame-artwork-ratio,.8))); } .frame-caption { flex-direction: column; text-align: center; gap: 4px; } .frame-choice { font-size: 13px; } .frame-choices { gap: 14px 10px; } }
 
-/* Limit by screen height as well as width: a tall portrait must not
-   fill the entire viewport and hide its bottom behind the browser edge. */
-/* Reserve outside-frame clearance for EVERY option, including No frame.
-   This keeps the actual painting size stable when selecting a frame. */
-.frame-visualiser {
-  min-height: 0;
-  align-items: center;
-  padding: 38px;
-  box-sizing: border-box;
-}
-.frame-stage .frame-overlay {
-  inset: auto;
-  top: calc(-1 * var(--frame-thickness));
-  left: calc(-1 * var(--frame-thickness));
-  width: calc(100% + 2 * var(--frame-thickness));
-  height: calc(100% + 2 * var(--frame-thickness));
-}
-/* Allow the frame to project outward without clipping the artwork. */
-.frame-stage,
-.frame-preview-card {
-  overflow: visible;
-}
-.frame-stage {
-  width: min(100%, 440px, calc(52dvh * var(--frame-artwork-ratio, 0.8)));
-  max-width: 100%;
-  flex: none;
-}
-.frame-preview-card {
-  display: flex;
-  justify-content: center;
-}
-.frame-choices {
-  align-content: start;
-}
-.frame-choice {
-  padding: 9px;
-  gap: 6px;
-}
-.frame-choice img,
-.frame-choice .frame-no-frame-thumb {
-  height: 86px !important;
-  object-fit: contain;
-}
-.frame-choice strong {
-  font-size: 16px;
-}
-.frame-choice > span {
-  font-size: 11px;
-}
-
-@media (max-width: 540px) {
-  .frame-stage {
-    width: min(100%, 410px, calc(44dvh * var(--frame-artwork-ratio, 0.8)));
-  }
-}
-
-.frame-no-frame-thumb {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 110px;
-  background-color: #e9dfd2;
-  border: 1px solid #cfc5b8;
+@media (max-width: 899px) {
+  .frame-thumb { height: 70px; }
 }

@@ -193,5 +193,19 @@ export const sv = {
   "bgPreparingPets": "Förbereder dina djur…",
   "bgTypeError": "Välj ett foto i JPG, PNG eller WebP.",
   "bgSizeError": "Fotot får vara högst 15 MB.",
-  "bgPreparingSoft": "Förbereder den mjuka bakgrunden…"
+  "bgPreparingSoft": "Förbereder den mjuka bakgrunden…",
+  "frameHeading": "Prova en ram",
+  "frameIntro": "Utforska vad som passar ditt porträtt.",
+  "frameNone": "Ingen ram",
+  "frameDefault": "Standard",
+  "frameCollection": "Ramsamling",
+  "frameRustic": "Rustikt trä",
+  "frameGold": "Antikt guld",
+  "frameNatural": "Naturträ",
+  "frameWhite": "Mjuk vit",
+  "frameWalnut": "Mörk valnöt",
+  "frameBlack": "Klassisk svart",
+  "frameDisclaimer": "Endast för inspiration. Inramning kan inte beställas.",
+  "frameMissing": "Välj en bakgrund först.",
+  "frameError": "Ramförhandsvisningen kunde inte laddas. Ditt porträtt påverkas inte."
 };

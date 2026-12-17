@@ -6,13 +6,14 @@
   --workspace-column-gap: clamp(40px, 6.8vw, 98px);
 }
 
-:is(.photo-screen, .canvas-screen, .background-screen) {
+:is(.photo-screen, .canvas-screen, .background-screen, .frame-screen) {
   padding-top: var(--workspace-top);
 }
 
 .photo-screen .photo-list-heading h2,
 .canvas-screen .canvas-preview-heading h2,
-.background-screen .background-preview-title {
+.background-screen .background-preview-title,
+.frame-screen .frame-preview-heading {
   font: 600 18px/1.4 var(--sans);
   color: var(--ink);
   padding: 0;
@@ -27,14 +28,15 @@
 @media (min-width: 900px) {
   :root { --workspace-top: 62px; }
 
-  :is(.photo-screen, .canvas-screen, .background-screen) {
+  :is(.photo-screen, .canvas-screen, .background-screen, .frame-screen) {
     width: min(calc(100% - var(--mobile-padding) * 2), var(--content-width));
     margin-inline: auto;
   }
 
   .photo-screen .photo-layout,
   .canvas-screen .canvas-editor-layout,
-  .background-screen .background-studio {
+  .background-screen .background-studio,
+  .frame-screen .frame-layout {
     display: grid;
     grid-template-columns: var(--workspace-columns);
     column-gap: var(--workspace-column-gap);
@@ -44,7 +46,8 @@
 
   .photo-screen .photo-workspace,
   .canvas-screen .canvas-size-preview,
-  .background-screen .background-studio-preview {
+  .background-screen .background-studio-preview,
+  .frame-screen .frame-preview-column {
     align-self: start;
     width: 100%;
     min-width: 0;
@@ -56,7 +59,8 @@
   .photo-screen .photo-upload { gap: 10px; }
   .photo-screen .photo-list-heading { margin: 0 0 calc(var(--workspace-heading-gap) - 10px); }
   .canvas-screen .canvas-preview-heading,
-  .background-screen .background-preview-title {
+  .background-screen .background-preview-title,
+  .frame-screen .frame-preview-heading {
     margin: 0 0 var(--workspace-heading-gap);
   }
 }

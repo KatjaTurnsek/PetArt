@@ -667,80 +667,62 @@
 </section>
 
         <!-- SCREEN 05 — FRAME PREVIEW -->
-        <section
-          id="frame-screen"
-          class="atelier-container frame-screen"
-          aria-labelledby="frame-heading"
-          hidden
-        >
-          <div class="step-header">
-            <span class="step-number">Step 5</span>
-            <h1 id="frame-heading">Try a frame</h1>
-            <p>
-              Explore how different frames could complement your portrait. No frame is the default.
-            </p>
-          </div>
+        <section id="frame-screen" class="atelier-container frame-screen" aria-labelledby="frame-heading" hidden>
           <div class="frame-layout">
-            <div class="frame-preview-column">
+            <div class="frame-intro">
+              <h1 id="frame-heading" data-i18n="frameHeading">Try a frame</h1>
+              <p data-i18n="frameIntro">Explore what complements your portrait.</p>
+            </div>
+            <section class="frame-preview-column" aria-labelledby="frame-preview-heading">
+              <h2 id="frame-preview-heading" class="frame-preview-heading" data-i18n="canvasComposition">Your composition</h2>
               <div class="frame-preview-card">
                 <div id="frame-visualiser" class="frame-visualiser">
                   <div id="frame-stage" class="frame-stage">
                     <div id="frame-artwork" class="frame-artwork"></div>
-                    <canvas id="frame-overlay" class="frame-overlay" aria-hidden="true"></canvas>
+                    <canvas id="frame-overlay" class="frame-overlay" aria-hidden="true" hidden></canvas>
                   </div>
                 </div>
+                <div class="frame-caption" aria-live="polite"><span id="frame-dimensions"></span><span id="frame-caption-style"></span></div>
               </div>
               <p id="frame-feedback" class="frame-feedback" role="status" aria-live="polite"></p>
-            </div>
-            <div>
-              <div class="frame-choices" role="group" aria-label="Frame style">
-                <button
-                  type="button"
-                  class="frame-choice is-selected"
-                  data-frame-style="none"
-                  aria-pressed="true"
-                >
-                  <span class="frame-no-frame-thumb" aria-hidden="true"> No frame </span>
-                  <strong>No frame</strong><span>Gallery-wrapped canvas</span>
+            </section>
+            <div class="frame-settings">
+              <button type="button" class="frame-none is-selected" data-frame-style="none" aria-pressed="true">
+                <span class="frame-radio" aria-hidden="true"></span><span data-i18n="frameNone">No frame</span><span class="frame-default" data-i18n="frameDefault">Default</span>
+              </button>
+              <h2 id="frame-collection" data-i18n="frameCollection">Frame collection</h2>
+              <div class="frame-choices" role="group" aria-labelledby="frame-collection">
+                <button type="button" class="frame-choice" data-frame-style="rustic" aria-pressed="false">
+                  <span class="frame-thumb"><img src="/frames/rustic-corner.png" alt="" loading="lazy"/><span class="frame-check" aria-hidden="true"><i data-lucide="check"></i></span></span>
+                  <span class="frame-label" data-i18n="frameRustic">Rustic wood</span>
                 </button>
-                <button
-                  type="button"
-                  class="frame-choice"
-                  data-frame-style="rustic"
-                  aria-pressed="false"
-                >
-                  <img src="/frames/rustic-corner.png" alt="" loading="lazy" />
-                  <strong>Rustic wood</strong><span>Weathered and characterful</span>
+                <button type="button" class="frame-choice" data-frame-style="antique-gold" aria-pressed="false">
+                  <span class="frame-thumb"><img src="/frames/antique-gold-corner.png" alt="" loading="lazy"/><span class="frame-check" aria-hidden="true"><i data-lucide="check"></i></span></span>
+                  <span class="frame-label" data-i18n="frameGold">Antique gold</span>
                 </button>
-                <button
-                  type="button"
-                  class="frame-choice"
-                  data-frame-style="antique-gold"
-                  aria-pressed="false"
-                >
-                  <img src="/frames/antique-gold-corner.png" alt="" loading="lazy" />
-                  <strong>Antique gold</strong><span>Classic and decorative</span>
+                <button type="button" class="frame-choice" data-frame-style="natural-wood" aria-pressed="false">
+                  <span class="frame-thumb"><img src="/frames/natural-wood-corner.png" alt="" loading="lazy"/><span class="frame-check" aria-hidden="true"><i data-lucide="check"></i></span></span>
+                  <span class="frame-label" data-i18n="frameNatural">Natural wood</span>
                 </button>
-                <button
-                  type="button"
-                  class="frame-choice"
-                  data-frame-style="natural-wood"
-                  aria-pressed="false"
-                >
-                  <img src="/frames/natural-wood-corner.png" alt="" loading="lazy" />
-                  <strong>Natural wood</strong><span>Warm and understated</span>
+                <button type="button" class="frame-choice" data-frame-style="soft-white" aria-pressed="false">
+                  <span class="frame-thumb"><img src="/frames/soft-white-corner.png" alt="" loading="lazy"/><span class="frame-check" aria-hidden="true"><i data-lucide="check"></i></span></span>
+                  <span class="frame-label" data-i18n="frameWhite">Soft white</span>
+                </button>
+                <button type="button" class="frame-choice" data-frame-style="dark-walnut" aria-pressed="false">
+                  <span class="frame-thumb"><img src="/frames/dark-walnut-corner.png" alt="" loading="lazy"/><span class="frame-check" aria-hidden="true"><i data-lucide="check"></i></span></span>
+                  <span class="frame-label" data-i18n="frameWalnut">Dark walnut</span>
+                </button>
+                <button type="button" class="frame-choice" data-frame-style="classic-black" aria-pressed="false">
+                  <span class="frame-thumb"><img src="/frames/classic-black-corner.png" alt="" loading="lazy"/><span class="frame-check" aria-hidden="true"><i data-lucide="check"></i></span></span>
+                  <span class="frame-label" data-i18n="frameBlack">Classic black</span>
                 </button>
               </div>
-              <p class="frame-disclaimer">
-                Frame options are for inspiration only. Physical framing is not currently offered.
-              </p>
+              <p class="frame-disclaimer" data-i18n="frameDisclaimer">For inspiration only. Framing is not available to order.</p>
             </div>
           </div>
-          <nav class="step-navigation" aria-label="Step navigation">
-            <button type="button" class="btn btn-secondary" id="frame-back">Back</button>
-            <button type="button" class="btn btn-primary" id="frame-continue">
-              Continue <span aria-hidden="true">→</span>
-            </button>
+          <nav class="step-navigation" aria-label="Step navigation" data-i18n-label="photoNav">
+            <button type="button" class="btn btn-secondary" id="frame-back"><i data-lucide="arrow-left"></i><span data-i18n="photoBack">Back</span></button>
+            <button type="button" class="btn btn-primary" id="frame-continue"><span data-i18n="photoContinue">Continue</span><i data-lucide="arrow-right"></i></button>
           </nav>
         </section>
         <!-- SCREEN 06 — ROOM VISUALISER -->

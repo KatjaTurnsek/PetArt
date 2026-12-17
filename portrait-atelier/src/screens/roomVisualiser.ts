@@ -474,7 +474,7 @@ export function initRoomVisualiser(): void {
     updateRoom();
     updatePlacement();
     const style = (atelierState.framing.selectedFrame ?? "none") as FrameStyle;
-    if (!["none", "rustic", "antique-gold", "natural-wood"].includes(style) || style === "none")
+    if (!["none", "rustic", "antique-gold", "natural-wood", "soft-white", "dark-walnut", "classic-black"].includes(style) || style === "none")
       return;
     const t = getFramePreviewThickness(style, sourceWidth);
     const frameCanvas = document.createElement("canvas");

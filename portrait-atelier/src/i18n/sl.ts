@@ -193,5 +193,19 @@ export const sl = {
   "bgPreparingPets": "Pripravljamo vaše ljubljenčke…",
   "bgTypeError": "Izberite fotografijo JPG, PNG ali WebP.",
   "bgSizeError": "Fotografija ne sme presegati 15 MB.",
-  "bgPreparingSoft": "Pripravljamo zmehčano ozadje…"
+  "bgPreparingSoft": "Pripravljamo zmehčano ozadje…",
+  "frameHeading": "Preizkusite okvir",
+  "frameIntro": "Odkrijte, kaj dopolnjuje vaš portret.",
+  "frameNone": "Brez okvirja",
+  "frameDefault": "Privzeto",
+  "frameCollection": "Zbirka okvirjev",
+  "frameRustic": "Rustikalni les",
+  "frameGold": "Antično zlato",
+  "frameNatural": "Naravni les",
+  "frameWhite": "Nežno bela",
+  "frameWalnut": "Temni oreh",
+  "frameBlack": "Klasična črna",
+  "frameDisclaimer": "Samo za navdih. Uokvirjanje ni na voljo za naročilo.",
+  "frameMissing": "Najprej izberite ozadje.",
+  "frameError": "Predogleda okvirja ni bilo mogoče naložiti. Vaš portret ostaja nespremenjen."
 };
