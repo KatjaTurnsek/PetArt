@@ -1,3 +1,5 @@
+import { t } from "../i18n";
+import { initAtelierIcons } from "../components/atelierIcons";
 import Konva from "konva";
 import { atelierState } from "../app/atelierState";
 import type { PortraitSubject } from "../app/atelierState";
@@ -41,18 +43,17 @@ export function initMultiPetComposition(): void {
 
   const heading = document.createElement("p");
   heading.className = "composition-instruction";
-  heading.textContent =
-    "Select a pet, drag it to move, or adjust its size below.";
+  heading.textContent = t("canvasArrange");
 
   const pickerLabel = document.createElement("label");
   pickerLabel.htmlFor = "multi-pet-selected";
-  pickerLabel.textContent = "Selected pet";
+  pickerLabel.textContent = t("canvasSelectedPet");
   const picker = document.createElement("select");
   picker.id = "multi-pet-selected";
 
   const sizeLabel = document.createElement("label");
   sizeLabel.htmlFor = "multi-pet-size";
-  sizeLabel.textContent = "Pet size";
+  sizeLabel.textContent = t("canvasPetSize");
   const sizeSlider = document.createElement("input");
   sizeSlider.id = "multi-pet-size";
   sizeSlider.type = "range";
@@ -71,7 +72,7 @@ export function initMultiPetComposition(): void {
   shadowToggle.id = "multi-pet-ground-shadow";
   shadowRow.append(
     shadowToggle,
-    document.createTextNode("Soft ground shadow (full-body pets)"),
+    document.createTextNode(t("canvasShadow")),
   );
 
   const frontButton = document.createElement("button");
@@ -83,7 +84,7 @@ export function initMultiPetComposition(): void {
       textContent: "▣↑",
       className: "layer-icon",
     }),
-    document.createTextNode(" Move in front"),
+    document.createTextNode(t("canvasFront")),
   );
 
   const backButton = document.createElement("button");
@@ -95,13 +96,13 @@ export function initMultiPetComposition(): void {
       textContent: "▣↓",
       className: "layer-icon",
     }),
-    document.createTextNode(" Move behind"),
+    document.createTextNode(t("canvasBehind")),
   );
 
   const resetButton = document.createElement("button");
   resetButton.type = "button";
   resetButton.className = "btn btn-text";
-  resetButton.textContent = "Reset arrangement";
+  resetButton.textContent = t("canvasResetArrangement");
 
   const status = document.createElement("p");
   status.className = "multi-pet-status";
@@ -111,13 +112,84 @@ export function initMultiPetComposition(): void {
   const pickerRow = document.createElement("div");
   pickerRow.className = "multi-pet-picker";
   pickerRow.append(pickerLabel, picker);
+  pickerRow.hidden = true;
+  const petCards = document.createElement("div");
+  petCards.className = "canvas-pet-cards";
+  petCards.setAttribute("role", "group");
+  // Keep thumbnail URLs alive across preview refreshes. Revoking a URL
+  // while an image is still loading causes ERR_FILE_NOT_FOUND in Chrome.
+  const cardUrls = new Map<File, string>();
+  function renderPetCards(): void {
+    const subjects = atelierState.portrait.subjects;
+    const activeFiles = new Set(subjects.map((subject) => subject.photo));
+    petCards.replaceChildren();
+    cardUrls.forEach((url, file) => {
+      if (!activeFiles.has(file)) {
+        URL.revokeObjectURL(url);
+        cardUrls.delete(file);
+      }
+    });
+    petCards.setAttribute("aria-label", t("canvasSelectedPet"));
+    atelierState.portrait.subjects.forEach((subject, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "canvas-pet-card";
+      button.dataset.subjectId = subject.id;
+      button.disabled = picker.disabled;
+      button.setAttribute("aria-pressed", String(subject.id === selectedId));
+      const img = document.createElement("img");
+      img.alt = "";
+      let url = cardUrls.get(subject.photo);
+      if (!url) {
+        url = URL.createObjectURL(subject.photo);
+        cardUrls.set(subject.photo, url);
+      }
+      img.src = url;
+      const name = document.createElement("span");
+      name.textContent = subject.name ||
+        t("canvasPet").replace("{count}", String(index + 1));
+      const check = document.createElement("i");
+      check.dataset.lucide = "check";
+      button.append(img, name, check);
+      button.addEventListener("click", () => setSelected(subject.id));
+      petCards.append(button);
+    });
+    initAtelierIcons();
+  }
+  function updateToolLabels(): void {
+    heading.textContent = t("canvasArrange");
+    pickerLabel.textContent = t("canvasSelectedPet");
+    sizeLabel.textContent = t("canvasPetSize");
+    shadowRow.lastChild!.textContent = t("canvasShadow");
+    for (
+      const [button, icon, label] of [
+        [backButton, "send-to-back", t("canvasBehind")],
+        [frontButton, "bring-to-front", t("canvasFront")],
+        [resetButton, "rotate-ccw", t("canvasResetArrangement")],
+      ] as const
+    ) {
+      const glyph = document.createElement("i");
+      glyph.dataset.lucide = icon;
+      button.replaceChildren(glyph, document.createTextNode(label));
+    }
+    initAtelierIcons();
+  }
+  updateToolLabels();
   const sizeRow = document.createElement("div");
   sizeRow.className = "multi-pet-slider";
   sizeRow.append(sizeLabel, sizeSlider, sizeValue);
   const actionRow = document.createElement("div");
   actionRow.className = "multi-pet-actions";
   actionRow.append(backButton, frontButton, resetButton);
-  tools.append(heading, pickerRow, sizeRow, shadowRow, actionRow, status);
+  tools.append(
+    heading,
+    pickerRow,
+    petCards,
+    sizeRow,
+    shadowRow,
+    actionRow,
+    status,
+  );
   elements.existingControls.insertAdjacentElement("afterend", tools);
 
   let stage: Konva.Stage | null = null;
@@ -130,140 +202,6 @@ export function initMultiPetComposition(): void {
     subject: PortraitSubject,
   ): Promise<HTMLCanvasElement> {
     return preparePetCutout(subject);
-  }
-  // Preview every pet in each shape card, rather than showing only
-  // the first uploaded photograph. The preview uses original photos while
-  // background removal is running and the extracted composition afterwards.
-  const shapeCards = Array.from(
-    document.querySelectorAll<HTMLButtonElement>(".shape-option[data-shape]"),
-  );
-  const fallbackUrls = new Map<string, { file: File; url: string }>();
-  const fallbackImages = new Map<string, HTMLImageElement>();
-
-  function drawShapeCards(): void {
-    const subjects = orderedSubjects();
-    const multiPet = subjects.length > 1;
-    const activeIds = new Set(subjects.map((subject) => subject.id));
-
-    for (const [id, stored] of Array.from(fallbackUrls.entries())) {
-      if (
-        !activeIds.has(id) ||
-        subjects.find((subject) => subject.id === id)?.photo !== stored.file
-      ) {
-        URL.revokeObjectURL(stored.url);
-        fallbackUrls.delete(id);
-        fallbackImages.delete(id);
-      }
-    }
-
-    for (const card of shapeCards) {
-      const illustration = card.querySelector<HTMLElement>(
-        ".shape-illustration",
-      );
-      if (!illustration) continue;
-      card.classList.toggle("has-pet-composition", multiPet);
-      illustration.querySelector(".shape-pet-preview")?.remove();
-      if (!multiPet) continue;
-      const panel = document.createElement("div");
-      panel.className = "shape-pet-preview";
-      const shape = card.dataset.shape;
-      panel.dataset.shape = shape ?? "portrait";
-      const canvas = document.createElement("canvas");
-      canvas.width = shape === "landscape"
-        ? 240
-        : shape === "square"
-        ? 200
-        : 160;
-      canvas.height = shape === "landscape"
-        ? 160
-        : shape === "square"
-        ? 200
-        : 220;
-      canvas.setAttribute("aria-hidden", "true");
-      panel.append(canvas);
-      illustration.append(panel);
-      const ctx = canvas.getContext("2d");
-      if (!ctx) continue;
-      const { width, height } = canvas;
-      ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = "#eee7dd";
-      ctx.fillRect(0, 0, width, height);
-      for (
-        const subject of subjects.slice().sort((a, b) => a.layer - b.layer)
-      ) {
-        const cutout = extracted.get(subject.id);
-        if (
-          cutout?.file !== subject.photo || !hasGroundShadow(subject.id)
-        ) continue;
-        const scale = height * BASE_HEIGHT / cutout.image.height *
-          subject.scale;
-        drawGroundShadow(
-          ctx,
-          cutout.image,
-          subject.position.x * width,
-          subject.position.y * height,
-          scale,
-        );
-      }
-      for (
-        const subject of subjects.slice().sort((a, b) => a.layer - b.layer)
-      ) {
-        const cutout = extracted.get(subject.id);
-        if (cutout?.file === subject.photo) {
-          const source = cutout.image;
-          const scale = height * BASE_HEIGHT / source.height * subject.scale;
-          ctx.save();
-          ctx.translate(
-            subject.position.x * width,
-            subject.position.y * height,
-          );
-          ctx.rotate(subject.rotation * Math.PI / 180);
-          ctx.drawImage(
-            source,
-            -source.width * scale / 2,
-            -source.height * scale / 2,
-            source.width * scale,
-            source.height * scale,
-          );
-          ctx.restore();
-          continue;
-        }
-        // Immediately show the original uploaded photograph until extraction finishes.
-        let cached = fallbackUrls.get(subject.id);
-        if (!cached || cached.file !== subject.photo) {
-          if (cached) URL.revokeObjectURL(cached.url);
-          cached = {
-            file: subject.photo,
-            url: URL.createObjectURL(subject.photo),
-          };
-          fallbackUrls.set(subject.id, cached);
-          const image = new Image();
-          fallbackImages.set(subject.id, image);
-          image.onload = () => drawShapeCards();
-          image.src = cached.url;
-        }
-        const image = fallbackImages.get(subject.id);
-        if (image?.complete && image.naturalWidth > 0) {
-          const slotWidth = width / subjects.length;
-          const index = subjects.indexOf(subject);
-          const cellHeight = height * 0.55;
-          const cellWidth = slotWidth * 0.92;
-          const fit = Math.min(
-            cellWidth / image.naturalWidth,
-            cellHeight / image.naturalHeight,
-          );
-          const w = image.naturalWidth * fit;
-          const h = image.naturalHeight * fit;
-          ctx.drawImage(
-            image,
-            (index + 0.5) * slotWidth - w / 2,
-            (height - h) / 2,
-            w,
-            h,
-          );
-        }
-      }
-    }
   }
   const shapes = new Map<string, Konva.Image>();
   const shadowShapes = new Map<string, Konva.Image>();
@@ -406,7 +344,7 @@ export function initMultiPetComposition(): void {
       savePortraitSubjects(snapshot)
     )
       .catch(() => {
-        status.textContent = "Your arrangement could not be saved.";
+        status.textContent = t("canvasSaveError");
       });
   }
 
@@ -434,6 +372,12 @@ export function initMultiPetComposition(): void {
   function setSelected(id: string): void {
     selectedId = id;
     picker.value = id;
+    petCards.querySelectorAll<HTMLButtonElement>("button").forEach((button) =>
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.subjectId === id),
+      )
+    );
     const subject = atelierState.portrait.subjects.find((item) =>
       item.id === id
     );
@@ -442,7 +386,7 @@ export function initMultiPetComposition(): void {
     shadowToggle.checked = hasGroundShadow(id);
     sizeValue.textContent = `${Math.round(subject.scale * 100)}%`;
     shapes.forEach((shape, shapeId) => {
-      shape.stroke(shapeId === id ? "#fff9eb" : "");
+      shape.stroke(shapeId === id ? "#707330" : "");
       shape.strokeWidth(shapeId === id ? 2 : 0);
       shape.dash(shapeId === id ? [5, 4] : []);
     });
@@ -480,7 +424,6 @@ export function initMultiPetComposition(): void {
     }
     layer?.batchDraw();
     drawComparison();
-    drawShapeCards();
     document.dispatchEvent(new Event("atelier:composition-changed"));
   }
 
@@ -545,7 +488,6 @@ export function initMultiPetComposition(): void {
           layer?.batchDraw();
         }
         drawComparison();
-        drawShapeCards();
         document.dispatchEvent(new Event("atelier:composition-changed"));
       });
       shape.on("dragend", () => {
@@ -566,7 +508,6 @@ export function initMultiPetComposition(): void {
     const currentRequest = ++requestId;
     const active = isActive();
     const hasSeveralPets = atelierState.portrait.subjects.length > 1;
-    drawShapeCards();
     tools.hidden = !hasSeveralPets;
     elements.preview.classList.toggle("is-multi-pet-active", active);
     elements.preview.classList.toggle(
@@ -581,16 +522,21 @@ export function initMultiPetComposition(): void {
     hideLoading();
     drawComparison();
     if (!active) {
+      if (!hasSeveralPets) renderPetCards();
       if (hasSeveralPets) {
-        status.textContent =
-          "Your pets will appear here when the preview is ready.";
+        status.textContent = t("canvasWaiting");
         picker.replaceChildren();
         atelierState.portrait.subjects.forEach((subject, index) => {
           picker.add(
-            new Option(subject.name || `Pet ${index + 1}`, subject.id),
+            new Option(
+              subject.name ||
+                t("canvasPet").replace("{count}", String(index + 1)),
+              subject.id,
+            ),
           );
         });
         picker.disabled = true;
+        renderPetCards();
         sizeSlider.disabled = true;
         frontButton.disabled = true;
         backButton.disabled = true;
@@ -601,17 +547,21 @@ export function initMultiPetComposition(): void {
     }
     // Disable editing until all pet cutouts are available.
     picker.disabled = true;
+    renderPetCards();
     sizeSlider.disabled = true;
     frontButton.disabled = true;
     backButton.disabled = true;
     resetButton.disabled = true;
     shadowToggle.disabled = true;
 
-    status.textContent = "Preparing your pets for the composition…";
+    status.textContent = t("canvasPreparing");
     const subjects = atelierState.portrait.subjects;
     picker.replaceChildren();
     subjects.forEach((subject, index) => {
-      const option = new Option(subject.name || `Pet ${index + 1}`, subject.id);
+      const option = new Option(
+        subject.name || t("canvasPet").replace("{count}", String(index + 1)),
+        subject.id,
+      );
       picker.add(option);
     });
 
@@ -637,8 +587,8 @@ export function initMultiPetComposition(): void {
     if (pending.length > 0) {
       showInstantPreview();
       setLoading(
-        "Preparing your composition",
-        "Starting background removal…",
+        t("canvasPreparingComposition"),
+        t("canvasStarting"),
         0,
       );
     }
@@ -646,12 +596,17 @@ export function initMultiPetComposition(): void {
     let completed = 0;
     for (const subject of pending) {
       if (currentRequest !== requestId) return;
-      const petName = subject.name || `Pet ${subjects.indexOf(subject) + 1}`;
+      const petName = subject.name ||
+        t("canvasPet").replace(
+          "{count}",
+          String(subjects.indexOf(subject) + 1),
+        );
       setLoading(
-        "Preparing your composition",
-        `Separating ${petName} from the background (${
-          completed + 1
-        } of ${pending.length})…`,
+        t("canvasPreparingComposition"),
+        t("canvasSeparating").replace("{name}", petName).replace(
+          "{current}",
+          String(completed + 1),
+        ).replace("{total}", String(pending.length)),
         Math.round(completed / pending.length * 100),
       );
       try {
@@ -666,18 +621,22 @@ export function initMultiPetComposition(): void {
           extracted.set(subject.id, { file, image: cropped });
         }
         if (currentRequest !== requestId) return;
-        drawShapeCards();
         completed++;
         setLoading(
-          "Preparing your composition",
-          `${completed} of ${pending.length} photographs prepared`,
+          t("canvasPreparingComposition"),
+          t("canvasPrepared").replace("{current}", String(completed)).replace(
+            "{total}",
+            String(pending.length),
+          ),
           Math.round(completed / pending.length * 100),
         );
       } catch {
         if (currentRequest !== requestId) return;
         hideLoading();
-        status.textContent =
-          `We couldn't isolate ${petName}. Try a clearer photograph.`;
+        status.textContent = t("canvasIsolationError").replace(
+          "{name}",
+          petName,
+        );
         return;
       }
     }
@@ -686,16 +645,21 @@ export function initMultiPetComposition(): void {
     buildStage();
     hideLoading();
     picker.disabled = false;
+    renderPetCards();
     sizeSlider.disabled = false;
     frontButton.disabled = false;
     backButton.disabled = false;
     resetButton.disabled = false;
     shadowToggle.disabled = false;
     status.textContent = atelierState.canvas.sizeId === null
-      ? "Arrange your pets now, then choose a canvas size on the left."
-      : "Drag a pet to move it. Select another pet to adjust its size.";
+      ? t("canvasChooseSize")
+      : "";
   }
 
+  document.addEventListener("atelier:language-changed", () => {
+    updateToolLabels();
+    renderPetCards();
+  });
   picker.addEventListener("change", () => setSelected(picker.value));
   shadowToggle.addEventListener("change", () => {
     if (!selectedId) return;
@@ -704,7 +668,6 @@ export function initMultiPetComposition(): void {
     shadow?.visible(shadowToggle.checked);
     layer?.batchDraw();
     drawComparison();
-    drawShapeCards();
     document.dispatchEvent(new Event("atelier:composition-changed"));
   });
   sizeSlider.addEventListener("input", () => {

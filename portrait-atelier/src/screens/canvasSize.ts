@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { atelierState } from "../app/atelierState";
 import { createGuidedAdvice } from "../components/guidedAdvice";
 
@@ -51,7 +52,7 @@ export function initCanvasSizeSelection(): void {
   };
 
   const guidance = createGuidedAdvice({
-    id: "canvas-guidance",
+    id: "canvas-guidance", heading: t("photoAdviceTitle"),
   });
 
   guidance.element.classList.add("canvas-guided-advice");
@@ -65,6 +66,10 @@ export function initCanvasSizeSelection(): void {
     const petCount =
       atelierState.portrait.subjects.length || atelierState.portrait.numberOfPets || 0;
 
+    if (document.documentElement.lang !== "en") {
+      guidance.update(t("canvasAdvice"));
+      return;
+    }
     if (petCount >= 3) {
       guidance.update(
         "With several pets, a larger canvas gives me more room to capture their individual expressions. " +
@@ -89,6 +94,13 @@ export function initCanvasSizeSelection(): void {
     }
   }
 
+  document.addEventListener("atelier:language-changed", () => {
+    const title = guidance.element.querySelector("h3");
+    if (title) title.textContent = t("photoAdviceTitle");
+    updateGuidedAdvice();
+    renderSizes();
+    if (atelierState.canvas.sizeId === "custom") updateCustomDimensions();
+  });
   document.addEventListener("atelier:canvas-screen-opened", updateGuidedAdvice);
   document.addEventListener("atelier:subjects-changed", updateGuidedAdvice);
 
@@ -196,7 +208,7 @@ export function initCanvasSizeSelection(): void {
       atelierState.canvas.height = null;
 
       elements.feedback.textContent =
-        "Please choose dimensions between 25 and 200 cm in 5 cm increments.";
+        t("canvasInvalid");
 
       notifySizeChanged();
       return;
@@ -205,8 +217,7 @@ export function initCanvasSizeSelection(): void {
     atelierState.canvas.width = customWidth;
     atelierState.canvas.height = customHeight;
 
-    elements.feedback.textContent =
-      `Estimated price: ${formatPrice(price)}. ` + "Final price confirmed personally.";
+    elements.feedback.textContent = "";
 
     notifySizeChanged();
   }
@@ -229,7 +240,7 @@ export function initCanvasSizeSelection(): void {
       atelierState.canvas.width = dimensions.width;
       atelierState.canvas.height = dimensions.height;
 
-      elements.feedback.textContent = `Selected: ${dimensions.width} × ${dimensions.height} cm`;
+      elements.feedback.textContent = "";
 
       notifySizeChanged();
     }
@@ -247,6 +258,7 @@ export function initCanvasSizeSelection(): void {
     button.type = "button";
     button.className = "selection-card canvas-size-option";
     button.dataset.sizeId = size.id;
+    if (size.maxPets !== undefined) button.dataset.maxPets = String(size.maxPets);
     button.setAttribute("aria-pressed", "false");
 
     const dimensions = getOrientedDimensions(size, atelierState.canvas.shape);
@@ -260,7 +272,7 @@ export function initCanvasSizeSelection(): void {
     priceLabel.className = "canvas-size-price";
 
     priceLabel.textContent = size.estimated
-      ? `Est. ${formatPrice(size.price)}`
+      ? `${t("canvasEstimate")} ${formatPrice(size.price)}`
       : formatPrice(size.price);
 
     button.append(sizeLabel, priceLabel);
@@ -305,7 +317,7 @@ export function initCanvasSizeSelection(): void {
     updateDimensionButtons();
 
     if (requested < MIN_DIMENSION && change < 0) {
-      elements.feedback.textContent = "Minimum canvas size is 25 cm.";
+      elements.feedback.textContent = t("canvasMinimum");
     }
   }
 
@@ -337,7 +349,7 @@ export function initCanvasSizeSelection(): void {
       button.classList.toggle("is-at-limit", atMinimum);
       button.setAttribute("aria-disabled", String(atMinimum || button.disabled));
       if (atMinimum) {
-        button.title = "Minimum canvas size is 25 cm";
+        button.title = t("canvasMinimum");
       } else {
         button.removeAttribute("title");
       }

@@ -1,3 +1,6 @@
+import { t } from "../i18n";
+import { calculateCustomPrice } from "../app/canvasPricing";
+import { initAtelierIcons } from "../components/atelierIcons";
 import { atelierState } from "../app/atelierState";
 
 import {
@@ -89,13 +92,27 @@ export function initCanvasSizePreview(): void {
     for (const button of buttons) {
       const dimensions = parseDimensions(button.textContent ?? "");
       if (!dimensions) continue;
-      const restricted = !isEligible(dimensions.width, dimensions.height);
+      const restricted = !isEligible(dimensions.width, dimensions.height) || (hasMultiplePets() && button.dataset.maxPets === "1");
       button.disabled = restricted;
       button.classList.toggle("is-pet-restricted", restricted);
-      button.title = restricted ? "This canvas size is suitable for one pet only." : "";
-      button.setAttribute("aria-label", restricted
-        ? `${dimensions.width} by ${dimensions.height} centimetres — one pet only`
-        : `${dimensions.width} by ${dimensions.height} centimetres`);
+      button.title = restricted ? t("canvasOneOnly") : "";
+      button.setAttribute("aria-label", `${button.textContent?.trim() ?? ""}${restricted ? ` — ${t("canvasOneOnly")}` : ""}`);
+      if (!button.querySelector(".canvas-size-indicator")) {
+        const indicator = document.createElement("span");
+        indicator.className = "canvas-size-indicator";
+        indicator.setAttribute("aria-hidden", "true");
+        const check = document.createElement("i");
+        check.dataset.lucide = "check";
+        indicator.append(check);
+        const lock = document.createElement("span");
+        lock.className = "canvas-size-lock";
+        lock.setAttribute("aria-hidden", "true");
+        const icon = document.createElement("i");
+        icon.dataset.lucide = "lock";
+        lock.append(icon);
+        button.querySelector(".canvas-size-dimensions")?.append(lock);
+        button.append(indicator);
+      }
     }
     const w = Number(customWidth?.value);
     const h = Number(customHeight?.value);
@@ -103,12 +120,9 @@ export function initCanvasSizePreview(): void {
       Number.isFinite(w) && Number.isFinite(h) && w * h < MIN_MULTI_PET_AREA;
     customSizeButton?.classList.toggle("is-pet-restricted", customRestricted);
 
-    if (sizeFeedback && hasMultiplePets()) {
-      const oldText = sizeFeedback.textContent ?? "";
-      if (!oldText || oldText.includes("one pet only") || oldText.includes("For several pets")) {
-        sizeFeedback.textContent = "For several pets, the smallest canvas sizes are unavailable so there is room for detail.";
-      }
-    }
+    const note = document.querySelector<HTMLElement>("#canvas-restriction-note");
+    if (note) note.hidden = !hasMultiplePets() || atelierState.canvas.sizeId === "custom";
+    initAtelierIcons();
   }
 
   // Start with one photograph rather than two empty canvases.
@@ -133,6 +147,12 @@ export function initCanvasSizePreview(): void {
   /**
    * Returns the actual width and height of a canvas.
    */
+  function priceText(size: CanvasSize): string {
+    const amount = size.id === "custom" ? calculateCustomPrice(size.width, size.height) : size.price;
+    if (amount === null) return t("canvasRequest");
+    const price = amount.toLocaleString("en-IE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+    return size.estimated || size.id === "custom" ? `${t("canvasEstimate")} ${price}` : price;
+  }
   function getDimensions(size: CanvasSize): { width: number; height: number } {
     if (size.id === "custom") {
       return {
@@ -216,7 +236,7 @@ export function initCanvasSizePreview(): void {
 
     const alternatives = sizes.filter((size) => {
       const d = getDimensions(size);
-      return size.id !== selected.id && isEligible(d.width, d.height);
+      return size.id !== selected.id && isEligible(d.width, d.height) && (!hasMultiplePets() || size.maxPets !== 1);
     });
 
     if (alternatives.length === 0) {
@@ -241,7 +261,7 @@ export function initCanvasSizePreview(): void {
   ): CanvasSize | null {
     const options = sizes.filter((size) => {
       const dimensions = getDimensions(size);
-      return size.id !== selected?.id && isEligible(dimensions.width, dimensions.height);
+      return size.id !== selected?.id && isEligible(dimensions.width, dimensions.height) && (!hasMultiplePets() || size.maxPets !== 1);
     });
 
     const savedComparison = options.find((size) => size.id === comparisonId);
@@ -260,7 +280,7 @@ export function initCanvasSizePreview(): void {
 
       option.value = size.id;
 
-      option.textContent = `${dimensions.width} × ${dimensions.height} cm`;
+      option.textContent = `${dimensions.width} × ${dimensions.height} cm · ${priceText(size)}`;
 
       elements.comparisonSelect.appendChild(option);
     });
@@ -296,9 +316,9 @@ export function initCanvasSizePreview(): void {
       // The Konva editor overlays this placeholder and shows every pet,
       // even before a physical canvas size has been selected.
       const message = document.createElement("span");
-      message.textContent = "Preparing your pets…";
+      message.textContent = t("canvasPreparing");
       container.appendChild(message);
-      label.textContent = "Arrange your pets · Choose a canvas size when ready";
+      label.textContent = t("canvasChooseSize");
     } else if (photo) {
       const image = document.createElement("img");
 
@@ -308,15 +328,15 @@ export function initCanvasSizePreview(): void {
 
       container.appendChild(image);
 
-      label.textContent = "Choose a size to explore your portrait";
+      label.textContent = t("canvasChooseSize");
     } else {
       const message = document.createElement("span");
 
-      message.textContent = "Choose a photograph to begin";
+      message.textContent = t("canvasChoosePhoto");
 
       container.appendChild(message);
 
-      label.textContent = "No photograph selected";
+      label.textContent = t("canvasNoPhoto");
     }
   }
 
@@ -347,13 +367,19 @@ export function initCanvasSizePreview(): void {
 
     container.style.setProperty("--canvas-height", String(dimensions.height));
 
-    label.textContent = `${dimensions.width} × ${dimensions.height} cm`;
+    const dimensionsLabel = document.createElement("span");
+    dimensionsLabel.textContent = `${dimensions.width} × ${dimensions.height} cm`;
+    const detailsLabel = document.createElement("span");
+    detailsLabel.className = "canvas-caption-details";
+    const shape = dimensions.width === dimensions.height ? "canvasSquare" : dimensions.width > dimensions.height ? "canvasLandscape" : "canvasPortrait";
+    detailsLabel.textContent = ` · ${t(shape)} · ${priceText(size)}`;
+    label.replaceChildren(dimensionsLabel, detailsLabel);
 
     if (hasMultiplePets()) {
       // The composition module will draw every pet over this canvas.
       // Don't leave the first pet's original photograph underneath it.
       const placeholder = document.createElement("span");
-      placeholder.textContent = "Preparing your pets…";
+      placeholder.textContent = t("canvasPreparing");
       container.appendChild(placeholder);
     } else if (photo) {
       const image = document.createElement("img");
@@ -366,7 +392,7 @@ export function initCanvasSizePreview(): void {
     } else {
       const placeholder = document.createElement("span");
 
-      placeholder.textContent = "Photograph preview";
+      placeholder.textContent = t("canvasPhotoPreview");
 
       container.appendChild(placeholder);
     }
@@ -385,7 +411,8 @@ export function initCanvasSizePreview(): void {
     const previews = [elements.secondPreview, elements.firstPreview];
 
     for (const preview of previews) {
-      preview.classList.toggle("is-proportional-comparison", enabled);
+      preview.classList.toggle("is-proportional-comparison", enabled && selected !== null && comparison !== null);
+      preview.closest("figure")?.style.removeProperty("--comparison-figure-width");
       preview.style.removeProperty("--comparison-pixel-width");
       preview.style.removeProperty("--comparison-pixel-height");
     }
@@ -397,15 +424,16 @@ export function initCanvasSizePreview(): void {
     const a = getDimensions(selected);
     const b = getDimensions(comparison);
 
-    // The two previews each occupy roughly half of the available row.
-    // Reserve space for the gap and padding, and cap the preview height.
-    const availableWidth = Math.max(220, elements.previewArea.clientWidth - 40);
-    const slotWidth = availableWidth / 2;
+    // Fit both canvases together at one physical scale, preserving their width ratio.
+    // Reserve the gap and cap preview height.
+    const previewStyle = getComputedStyle(elements.previewArea);
+    const padding = parseFloat(previewStyle.paddingLeft) + parseFloat(previewStyle.paddingRight);
+    const gap = parseFloat(previewStyle.columnGap) || 0;
+    const availableWidth = Math.max(1, elements.previewArea.clientWidth - padding - gap);
     const maxHeight = window.innerWidth <= 700 ? 235 : 340;
-    const maxWidthCm = Math.max(a.width, b.width);
     const maxHeightCm = Math.max(a.height, b.height);
     const pixelsPerCm = Math.min(
-      slotWidth / maxWidthCm,
+      availableWidth / (a.width + b.width),
       maxHeight / maxHeightCm,
     );
 
@@ -417,6 +445,7 @@ export function initCanvasSizePreview(): void {
         "--comparison-pixel-width",
         `${Math.max(1, dimensions.width * pixelsPerCm)}px`,
       );
+      preview.closest("figure")?.style.setProperty("--comparison-figure-width", `${Math.max(1, dimensions.width * pixelsPerCm)}px`);
       preview.style.setProperty(
         "--comparison-pixel-height",
         `${Math.max(1, dimensions.height * pixelsPerCm)}px`,
@@ -428,7 +457,7 @@ export function initCanvasSizePreview(): void {
   const scaleNote = document.createElement("p");
   scaleNote.className = "canvas-comparison-scale-note";
   scaleNote.textContent =
-    "Both canvases are scaled to fit. Their relative physical sizes are preserved.";
+    t("canvasScale");
   scaleNote.hidden = true;
   elements.previewArea.insertAdjacentElement("afterend", scaleNote);
 
@@ -448,12 +477,12 @@ export function initCanvasSizePreview(): void {
     let selected = getSelectedSize(sizes);
     let selectedSizeIsRestricted = false;
     if (atelierState.canvas.sizeId === "custom" && selected === null && sizeFeedback) {
-      sizeFeedback.textContent = "Custom canvas dimensions must be at least 25 cm on each side.";
+      sizeFeedback.textContent = t("canvasInvalid");
     }
 
     if (selected) {
       const dimensions = getDimensions(selected);
-      if (!isEligible(dimensions.width, dimensions.height)) {
+      if (!isEligible(dimensions.width, dimensions.height) || (hasMultiplePets() && selected.maxPets === 1)) {
         // Keep state and the underlying size module in sync by using the
         // existing size button rather than assigning canvas fields directly.
         const next = sizeOptions?.querySelector<HTMLButtonElement>("button:not(:disabled)");
@@ -467,9 +496,26 @@ export function initCanvasSizePreview(): void {
         selectedSizeIsRestricted = true;
         if (sizeFeedback) {
           sizeFeedback.textContent =
-            "This custom size is too small for several pets. Please increase the dimensions.";
+            t("canvasSmallCustom");
         }
       }
+    }
+
+    // Keep the estimate separate from validation feedback.
+    const priceSummary = document.querySelector<HTMLElement>("#custom-price-summary");
+    const priceValue = document.querySelector<HTMLOutputElement>("#custom-price-value");
+    const customPrice = selected?.id === "custom" && !selectedSizeIsRestricted
+      ? calculateCustomPrice(selected.width, selected.height)
+      : null;
+    if (priceSummary && priceValue) {
+      priceSummary.hidden = customPrice === null;
+      priceValue.value = customPrice === null ? "" : customPrice.toLocaleString("en-IE", {
+        style: "currency", currency: "EUR", maximumFractionDigits: 0,
+      });
+    }
+    if (customPrice !== null && sizeFeedback &&
+      (sizeFeedback.textContent === t("canvasSmallCustom") || sizeFeedback.textContent === t("canvasInvalid"))) {
+      sizeFeedback.textContent = "";
     }
 
     const comparison = updateComparisonOptions(selected, sizes);
@@ -484,7 +530,7 @@ export function initCanvasSizePreview(): void {
 
     const multiPet = atelierState.portrait.subjects.length > 1;
     // An invalid custom size should not collapse the comparison view.
-    const showComparison = compareMode;
+    const showComparison = compareMode && selected !== null && comparison !== null;
 
     elements.comparisonFigure.hidden = !showComparison;
 
@@ -497,20 +543,36 @@ export function initCanvasSizePreview(): void {
     elements.compareButton.hidden = false;
     elements.singleButton.hidden = false;
     elements.previewArea.classList.toggle("has-multi-pets", multiPet);
-    elements.compareButton.disabled = false;
+    elements.compareButton.disabled = selected === null || comparison === null;
     const continueButton = document.querySelector<HTMLButtonElement>("#canvas-continue");
-    if (continueButton && hasMultiplePets()) {
-      continueButton.disabled = selected === null || selectedSizeIsRestricted;
+    if (continueButton) {
+      continueButton.disabled = hasMultiplePets() && (selected === null || selectedSizeIsRestricted);
     }
 
     elements.compareButton.setAttribute("aria-pressed", String(showComparison));
 
     elements.singleButton.setAttribute("aria-pressed", String(!showComparison));
 
-    if (multiPet && selected) {
-      const dimensions = getDimensions(selected);
-      elements.secondLabel.textContent = `${dimensions.width} × ${dimensions.height} cm · Arrange your pets`;
+    const viewLabel = document.querySelector<HTMLElement>("#canvas-view-label");
+    if (viewLabel) {
+      viewLabel.dataset.i18n = showComparison ? "canvasCompare" : "canvasSingle";
+      viewLabel.textContent = t(showComparison ? "canvasCompare" : "canvasSingle");
     }
+    if (!showComparison && atelierState.portrait.subjects.length > 0) {
+      const caption = document.createElement("span");
+      caption.className = "canvas-caption-copy";
+      caption.append(...Array.from(elements.secondLabel.childNodes));
+      const instruction = document.createElement("span");
+      instruction.className = "canvas-preview-instruction";
+      const icon = document.createElement("i");
+      icon.dataset.lucide = "move";
+      icon.setAttribute("aria-hidden", "true");
+      instruction.append(icon, document.createTextNode(t(multiPet ? "canvasDragPet" : "canvasDragPhoto")));
+      elements.secondLabel.append(caption, instruction);
+      initAtelierIcons();
+    }
+    scaleNote.textContent = t("canvasScale");
+    elements.secondPreview.dataset.editingLabel = t("canvasEditing");
 
     // IMPORTANT:
     // Let the composition module know that the
@@ -578,7 +640,7 @@ export function initCanvasSizePreview(): void {
   // The canvas-size module may rebuild its buttons after a shape change.
   // Watch only child changes to avoid an attribute update loop.
   if (sizeOptions) {
-    new MutationObserver(updateSizeEligibility).observe(sizeOptions, { childList: true, subtree: true });
+    new MutationObserver(updateSizeEligibility).observe(sizeOptions, { childList: true });
   }
   if (customWidth) customWidth.min = "25";
   if (customHeight) customHeight.min = "25";
@@ -587,6 +649,7 @@ export function initCanvasSizePreview(): void {
   // Also refresh while users type (or adjust a custom size interactively).
   customWidth?.addEventListener("input", () => requestAnimationFrame(updatePreviews));
   customHeight?.addEventListener("input", () => requestAnimationFrame(updatePreviews));
+  document.addEventListener("atelier:language-changed", updatePreviews);
   window.addEventListener("resize", updatePreviews);
   document.querySelector("#custom-size-fields")?.addEventListener("click", () => {
     queueMicrotask(updatePreviews);

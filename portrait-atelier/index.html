@@ -19,215 +19,34 @@
            ========================================== -->
 
       <header class="atelier-header atelier-container">
-        <a
-          class="atelier-brand"
-          href="https://pet-art.net/"
-          data-site-link="home"
-          data-i18n-label="home"
-          aria-label="Pet Art with Heart homepage"
-        >
+        <a class="atelier-brand" href="https://pet-art.net/" data-site-link="home" data-i18n-label="home" aria-label="Pet Art with Heart homepage">
           <span class="atelier-brand-name">Portrait Atelier</span>
           <span class="atelier-brand-subtitle">BY PET ART WITH HEART</span>
         </a>
-        <div class="atelier-header-actions">
-          <div
-            class="atelier-languages"
-            role="group"
-            data-i18n-label="language"
-            aria-label="Language"
-          >
-            <button
-              type="button"
-              data-language="en"
-              lang="en"
-              aria-label="English"
-              aria-pressed="true"
-            >
-              EN</button
-            ><span aria-hidden="true">/</span
-            ><button
-              type="button"
-              data-language="sv"
-              lang="sv"
-              aria-label="Svenska"
-              aria-pressed="false"
-            >
-              SV</button
-            ><span aria-hidden="true">/</span
-            ><button
-              type="button"
-              data-language="sl"
-              lang="sl"
-              aria-label="Slovenščina"
-              aria-pressed="false"
-            >
-              SL
-            </button>
-          </div>
-          <a
-            class="atelier-exit"
-            data-site-link="home"
-            data-i18n-label="exitFull"
-            aria-label="Exit Atelier"
-            href="https://pet-art.net/"
-            ><span
-              ><span data-i18n="exit">Exit</span
-              ><span class="exit-desktop" data-i18n="exitSuffix"> Atelier</span></span
-            ><i data-lucide="x" aria-hidden="true"></i
-          ></a>
-        </div>
+        <div class="atelier-header-actions"><div class="atelier-languages" role="group" data-i18n-label="language" aria-label="Language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-language="sv" lang="sv" aria-label="Svenska" aria-pressed="false">SV</button><span aria-hidden="true">/</span><button type="button" data-language="sl" lang="sl" aria-label="Slovenščina" aria-pressed="false">SL</button></div><a class="atelier-exit" data-site-link="home" data-i18n-label="exitFull" aria-label="Exit Atelier" href="https://pet-art.net/"><span><span data-i18n="exit">Exit</span><span class="exit-desktop" data-i18n="exitSuffix"> Atelier</span></span><i data-lucide="x" aria-hidden="true"></i></a></div>
       </header>
-      <nav
-        class="atelier-progress atelier-container"
-        data-i18n-label="progress"
-        aria-label="Atelier progress"
-      >
+      <nav class="atelier-progress atelier-container" data-i18n-label="progress" aria-label="Atelier progress">
         <div class="atelier-progress-heading">
-          <div>
-            <span id="atelier-progress-status" aria-live="polite">Step 1 of 7</span
-            ><span id="atelier-current-label">Welcome</span>
-          </div>
-          <button
-            type="button"
-            id="atelier-menu-toggle"
-            aria-label="Show journey stages"
-            aria-expanded="false"
-            aria-controls="atelier-stage-menu"
-          >
-            <i data-lucide="chevron-down" aria-hidden="true"></i>
-          </button>
+          <div><span id="atelier-progress-status" aria-live="polite">Step 1 of 7</span><span id="atelier-current-label">Welcome</span></div>
+          <button type="button" id="atelier-menu-toggle" aria-label="Show journey stages" aria-expanded="false" aria-controls="atelier-stage-menu"><i data-lucide="chevron-down" aria-hidden="true"></i></button>
         </div>
         <ol class="atelier-progress-steps">
-          <li>
-            <button
-              type="button"
-              class="atelier-progress-step is-current"
-              data-step="1"
-              data-i18n-label="stage1"
-              aria-label="Welcome"
-              aria-current="step"
-            >
-              <i data-lucide="heart" aria-hidden="true"></i
-              ><span class="progress-label" data-i18n="stage1">Welcome</span>
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              class="atelier-progress-step"
-              data-step="2"
-              data-i18n-label="stage2"
-              aria-label="Photographs"
-              disabled
-            >
-              <i data-lucide="images" aria-hidden="true"></i
-              ><span class="progress-label" data-i18n="stage2">Photographs</span>
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              class="atelier-progress-step"
-              data-step="3"
-              data-i18n-label="stage3"
-              aria-label="Canvas"
-              disabled
-            >
-              <i data-lucide="scaling" aria-hidden="true"></i
-              ><span class="progress-label" data-i18n="stage3">Canvas</span>
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              class="atelier-progress-step"
-              data-step="4"
-              data-i18n-label="stage4"
-              aria-label="Background"
-              disabled
-            >
-              <i data-lucide="palette" aria-hidden="true"></i
-              ><span class="progress-label" data-i18n="stage4">Background</span>
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              class="atelier-progress-step"
-              data-step="5"
-              data-i18n-label="stage5"
-              aria-label="Frames"
-              disabled
-            >
-              <i data-lucide="frame" aria-hidden="true"></i
-              ><span class="progress-label" data-i18n="stage5">Frames</span>
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              class="atelier-progress-step"
-              data-step="6"
-              data-i18n-label="stage6"
-              aria-label="Room"
-              disabled
-            >
-              <i data-lucide="armchair" aria-hidden="true"></i
-              ><span class="progress-label" data-i18n="stage6">Room</span>
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              class="atelier-progress-step"
-              data-step="7"
-              data-i18n-label="stage7"
-              aria-label="Review"
-              disabled
-            >
-              <i data-lucide="clipboard-check" aria-hidden="true"></i
-              ><span class="progress-label" data-i18n="stage7">Review</span>
-            </button>
-          </li>
+          <li><button type="button" class="atelier-progress-step is-current" data-step="1" data-i18n-label="stage1" aria-label="Welcome" aria-current="step"><i data-lucide="heart" aria-hidden="true"></i><span class="progress-label" data-i18n="stage1">Welcome</span></button></li>
+          <li><button type="button" class="atelier-progress-step" data-step="2" data-i18n-label="stage2" aria-label="Photographs" disabled><i data-lucide="images" aria-hidden="true"></i><span class="progress-label" data-i18n="stage2">Photographs</span></button></li>
+          <li><button type="button" class="atelier-progress-step" data-step="3" data-i18n-label="stage3" aria-label="Canvas" disabled><i data-lucide="scaling" aria-hidden="true"></i><span class="progress-label" data-i18n="stage3">Canvas</span></button></li>
+          <li><button type="button" class="atelier-progress-step" data-step="4" data-i18n-label="stage4" aria-label="Background" disabled><i data-lucide="palette" aria-hidden="true"></i><span class="progress-label" data-i18n="stage4">Background</span></button></li>
+          <li><button type="button" class="atelier-progress-step" data-step="5" data-i18n-label="stage5" aria-label="Frames" disabled><i data-lucide="frame" aria-hidden="true"></i><span class="progress-label" data-i18n="stage5">Frames</span></button></li>
+          <li><button type="button" class="atelier-progress-step" data-step="6" data-i18n-label="stage6" aria-label="Room" disabled><i data-lucide="armchair" aria-hidden="true"></i><span class="progress-label" data-i18n="stage6">Room</span></button></li>
+          <li><button type="button" class="atelier-progress-step" data-step="7" data-i18n-label="stage7" aria-label="Review" disabled><i data-lucide="clipboard-check" aria-hidden="true"></i><span class="progress-label" data-i18n="stage7">Review</span></button></li>
         </ol>
         <ol id="atelier-stage-menu" class="atelier-stage-menu" hidden>
-          <li>
-            <button type="button" class="atelier-menu-step" data-menu-step="1" aria-current="step">
-              <span data-i18n="stage1">Welcome</span><i data-lucide="check" aria-hidden="true"></i>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="atelier-menu-step" data-menu-step="2" disabled>
-              <span data-i18n="stage2">Photographs</span
-              ><i data-lucide="check" aria-hidden="true"></i>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="atelier-menu-step" data-menu-step="3" disabled>
-              <span data-i18n="stage3">Canvas</span><i data-lucide="check" aria-hidden="true"></i>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="atelier-menu-step" data-menu-step="4" disabled>
-              <span data-i18n="stage4">Background</span
-              ><i data-lucide="check" aria-hidden="true"></i>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="atelier-menu-step" data-menu-step="5" disabled>
-              <span data-i18n="stage5">Frames</span><i data-lucide="check" aria-hidden="true"></i>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="atelier-menu-step" data-menu-step="6" disabled>
-              <span data-i18n="stage6">Room</span><i data-lucide="check" aria-hidden="true"></i>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="atelier-menu-step" data-menu-step="7" disabled>
-              <span data-i18n="stage7">Review</span><i data-lucide="check" aria-hidden="true"></i>
-            </button>
-          </li>
+          <li><button type="button" class="atelier-menu-step" data-menu-step="1" aria-current="step"><span data-i18n="stage1">Welcome</span><i data-lucide="check" aria-hidden="true"></i></button></li>
+          <li><button type="button" class="atelier-menu-step" data-menu-step="2" disabled><span data-i18n="stage2">Photographs</span><i data-lucide="check" aria-hidden="true"></i></button></li>
+          <li><button type="button" class="atelier-menu-step" data-menu-step="3" disabled><span data-i18n="stage3">Canvas</span><i data-lucide="check" aria-hidden="true"></i></button></li>
+          <li><button type="button" class="atelier-menu-step" data-menu-step="4" disabled><span data-i18n="stage4">Background</span><i data-lucide="check" aria-hidden="true"></i></button></li>
+          <li><button type="button" class="atelier-menu-step" data-menu-step="5" disabled><span data-i18n="stage5">Frames</span><i data-lucide="check" aria-hidden="true"></i></button></li>
+          <li><button type="button" class="atelier-menu-step" data-menu-step="6" disabled><span data-i18n="stage6">Room</span><i data-lucide="check" aria-hidden="true"></i></button></li>
+          <li><button type="button" class="atelier-menu-step" data-menu-step="7" disabled><span data-i18n="stage7">Review</span><i data-lucide="check" aria-hidden="true"></i></button></li>
         </ol>
       </nav>
 
@@ -240,68 +59,25 @@
           <div class="welcome-content">
             <p class="welcome-eyebrow" data-i18n="eyebrow">A personal portrait experience</p>
             <h1 id="welcome-heading" data-i18n="heading">Every portrait begins with a story.</h1>
-            <p class="welcome-description">
-              <span data-i18n="intro">Imagine your companion in a hand-painted portrait.</span>
-              <span class="welcome-description-mobile" data-i18n="introMobile"
-                >Explore your ideas and share your vision with me.</span
-              ><span class="welcome-description-desktop" data-i18n="introDesktop"
-                >Explore sizes, compositions and frames before sharing your ideas with me.</span
-              >
-            </p>
+            <p class="welcome-description"><span data-i18n="intro">Imagine your companion in a hand-painted portrait.</span> <span class="welcome-description-mobile" data-i18n="introMobile">Explore your ideas and share your vision with me.</span><span class="welcome-description-desktop" data-i18n="introDesktop">Explore sizes, compositions and frames before sharing your ideas with me.</span></p>
             <div class="welcome-choices">
-              <button
-                class="welcome-choice welcome-choice-primary"
-                type="button"
-                data-choice="guided"
-              >
+              <button class="welcome-choice welcome-choice-primary" type="button" data-choice="guided">
                 <i data-lucide="heart-handshake" aria-hidden="true"></i>
-                <span class="choice-content"
-                  ><span class="choice-title" data-i18n="guided">Guide me</span
-                  ><span class="choice-description" data-i18n="guidedDesc"
-                    >A little help at each step.</span
-                  ></span
-                >
+                <span class="choice-content"><span class="choice-title" data-i18n="guided">Guide me</span><span class="choice-description" data-i18n="guidedDesc">A little help at each step.</span></span>
                 <i data-lucide="arrow-right" aria-hidden="true"></i>
               </button>
               <button class="welcome-choice" type="button" data-choice="create">
                 <i data-lucide="compass" aria-hidden="true"></i>
-                <span class="choice-content"
-                  ><span class="choice-title" data-i18n="explore">Explore on my own</span
-                  ><span class="choice-description" data-i18n="exploreDesc"
-                    >Try your ideas at your own pace.</span
-                  ></span
-                >
+                <span class="choice-content"><span class="choice-title" data-i18n="explore">Explore on my own</span><span class="choice-description" data-i18n="exploreDesc">Try your ideas at your own pace.</span></span>
                 <i data-lucide="arrow-right" aria-hidden="true"></i>
               </button>
             </div>
             <p class="welcome-note" data-i18n="note">No payment or commitment.</p>
-            <a
-              class="welcome-contact"
-              href="https://pet-art.net/html/contact-pet-portrait-artist.html"
-              data-site-link="contact"
-              data-i18n="contact"
-              >Prefer to contact me directly?</a
-            >
+            <a class="welcome-contact" href="https://pet-art.net/html/contact-pet-portrait-artist.html" data-site-link="contact" data-i18n="contact">Prefer to contact me directly?</a>
           </div>
           <figure class="welcome-artwork">
-            <img
-              src="%BASE_URL%images/welcome-maggie-1200.webp"
-              srcset="
-                %BASE_URL%images/welcome-maggie-640.webp   640w,
-                %BASE_URL%images/welcome-maggie-1200.webp 1200w,
-                %BASE_URL%images/welcome-maggie-1600.webp 1600w
-              "
-              sizes="(min-width: 900px) min(48vw, 678px), calc(100vw - 48px)"
-              width="1200"
-              height="800"
-              data-i18n-alt="alt"
-              alt="Close-up of Maggie's oil portrait in progress, with the artist's brush touching her fur"
-              fetchpriority="high"
-            />
-            <figcaption>
-              <span class="welcome-artwork-name">Maggie</span
-              ><span data-i18n="caption">Oil portrait in progress by Katja Turnsek</span>
-            </figcaption>
+            <img src="%BASE_URL%images/welcome-maggie-1200.webp" srcset="%BASE_URL%images/welcome-maggie-640.webp 640w, %BASE_URL%images/welcome-maggie-1200.webp 1200w, %BASE_URL%images/welcome-maggie-1600.webp 1600w" sizes="(min-width: 900px) min(48vw, 678px), calc(100vw - 48px)" width="1200" height="800" data-i18n-alt="alt" alt="Close-up of Maggie's oil portrait in progress, with the artist's brush touching her fur" fetchpriority="high" />
+            <figcaption><span class="welcome-artwork-name">Maggie</span><span data-i18n="caption">Oil portrait in progress by Katja Turnsek</span></figcaption>
           </figure>
         </section>
 
@@ -318,47 +94,18 @@
           <div class="photo-layout">
             <div class="photo-options">
               <h1 id="photo-heading" data-i18n="photoHeading">Who will be in your portrait?</h1>
-              <p class="photo-intro" data-i18n="photoIntro">
-                Start with one pet, or bring several together from different photographs.
-              </p>
+              <p class="photo-intro" data-i18n="photoIntro">Start with one pet, or bring several together from different photographs.</p>
               <div id="photo-guidance" class="guided-advice" hidden>
                 <h2 data-i18n="photoAdviceTitle">A little advice from your artist</h2>
-                <p data-i18n="photoAdvice">
-                  Don't worry about finding the perfect photograph. Look for one that captures your
-                  pet's personality, expression, or a moment you love.
-                </p>
-                <p data-i18n="photoAdviceMore">
-                  Not sure which photograph would work best? You can share your favourites, and I'll
-                  help you choose.
-                </p>
+                <p data-i18n="photoAdvice">Don't worry about finding the perfect photograph. Look for one that captures your pet's personality, expression, or a moment you love.</p>
+                <p data-i18n="photoAdviceMore">Not sure which photograph would work best? You can share your favourites, and I'll help you choose.</p>
               </div>
               <p id="pet-count-heading" data-i18n="photoHowMany">How many pets?</p>
               <div class="pet-count-options" role="group" aria-labelledby="pet-count-heading">
-                <button
-                  type="button"
-                  class="pet-count-option is-selected"
-                  data-pet-count="one"
-                  aria-pressed="true"
-                >
-                  <i data-lucide="image" aria-hidden="true"></i
-                  ><span data-i18n="photoOne">One pet</span>
-                </button>
-                <button
-                  type="button"
-                  class="pet-count-option"
-                  data-pet-count="several"
-                  aria-pressed="false"
-                >
-                  <i data-lucide="images" aria-hidden="true"></i
-                  ><span data-i18n="photoSeveral">Several pets</span>
-                </button>
+                <button type="button" class="pet-count-option is-selected" data-pet-count="one" aria-pressed="true"><i data-lucide="image" aria-hidden="true"></i><span data-i18n="photoOne">One pet</span></button>
+                <button type="button" class="pet-count-option" data-pet-count="several" aria-pressed="false"><i data-lucide="images" aria-hidden="true"></i><span data-i18n="photoSeveral">Several pets</span></button>
               </div>
-              <p
-                id="pet-count-feedback"
-                class="pet-count-feedback"
-                role="status"
-                aria-live="polite"
-              ></p>
+              <p id="pet-count-feedback" class="pet-count-feedback" role="status" aria-live="polite"></p>
             </div>
             <div class="photo-workspace">
               <div class="photo-upload">
@@ -366,89 +113,35 @@
                   <h2 data-i18n="photoYour">Your photographs</h2>
                   <span id="photo-count-status"></span>
                 </div>
-                <div
-                  id="pet-photo-list"
-                  class="pet-photo-list"
-                  aria-label="Selected pet photographs"
-                  data-i18n-label="photoSelected"
-                  hidden
-                ></div>
+                <div id="pet-photo-list" class="pet-photo-list" aria-label="Selected pet photographs" data-i18n-label="photoSelected" hidden></div>
                 <label for="pet-photo" class="photo-upload-label">
-                  <i
-                    class="upload-icon photo-icon-empty"
-                    data-lucide="image-plus"
-                    aria-hidden="true"
-                  ></i>
+                  <i class="upload-icon photo-icon-empty" data-lucide="image-plus" aria-hidden="true"></i>
                   <i class="upload-icon photo-icon-add" data-lucide="plus" aria-hidden="true"></i>
                   <strong id="photo-upload-title">Choose a photograph</strong>
                   <span class="photo-upload-instructions">
                     <span id="photo-upload-description">Select a photo from your device</span>
                     <span class="photo-drag-note" data-i18n="photoDrag">or drag it here</span>
                   </span>
-                  <span class="photo-choose btn btn-primary" data-i18n="photoChoose"
-                    >Choose photo</span
-                  >
-                  <span id="photo-format-note" class="photo-formats" data-i18n="photoFormats"
-                    >JPG, PNG or WebP · Max. 15 MB</span
-                  >
+                  <span class="photo-choose btn btn-primary" data-i18n="photoChoose">Choose photo</span>
+                  <span id="photo-format-note" class="photo-formats" data-i18n="photoFormats">JPG, PNG or WebP · Max. 15 MB</span>
                   <span class="photo-slots" id="photo-slots"></span>
                 </label>
-                <input
-                  type="file"
-                  id="pet-photo"
-                  name="pet-photo"
-                  accept="image/jpeg,image/png,image/webp"
-                  class="visually-hidden"
-                  aria-labelledby="photo-upload-title"
-                  aria-describedby="photo-format-note upload-feedback"
-                />
-                <p
-                  id="photo-formats-added"
-                  class="photo-formats photo-formats-added"
-                  hidden
-                  data-i18n="photoFormatsEach"
-                >
-                  JPG, PNG or WebP · Max. 15 MB per photo
-                </p>
-                <p
-                  class="upload-feedback"
-                  id="upload-feedback"
-                  role="status"
-                  aria-live="polite"
-                ></p>
+                <input type="file" id="pet-photo" name="pet-photo" accept="image/jpeg,image/png,image/webp" class="visually-hidden" aria-labelledby="photo-upload-title" aria-describedby="photo-format-note upload-feedback" />
+                <p id="photo-formats-added" class="photo-formats photo-formats-added" hidden data-i18n="photoFormatsEach">JPG, PNG or WebP · Max. 15 MB per photo</p>
+                <p class="upload-feedback" id="upload-feedback" role="status" aria-live="polite"></p>
               </div>
-              <p
-                class="photo-assistance-note"
-                id="photo-assistance-note"
-                hidden
-                data-i18n="photoAssistance"
-              >
-                Add one photograph per pet. In the next step, choose a canvas size to arrange them
-                together.
-              </p>
+              <p class="photo-assistance-note" id="photo-assistance-note" hidden data-i18n="photoAssistance">Add one photograph per pet. In the next step, choose a canvas size to arrange them together.</p>
               <div class="photo-alternative">
                 <div class="photo-or"><span data-i18n="photoOr">or</span></div>
                 <p data-i18n="photoNoPhoto">Don't have a photograph ready?</p>
-                <button class="btn btn-secondary" type="button" id="use-example">
-                  <i data-lucide="images" aria-hidden="true"></i
-                  ><span data-i18n="photoExample">Try an example</span
-                  ><i data-lucide="arrow-right" aria-hidden="true"></i>
-                </button>
-                <p class="photo-example-note" data-i18n="photoExampleNote">
-                  Explore the Atelier using a sample photograph.
-                </p>
+                <button class="btn btn-secondary" type="button" id="use-example"><i data-lucide="images" aria-hidden="true"></i><span data-i18n="photoExample">Try an example</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+                <p class="photo-example-note" data-i18n="photoExampleNote">Explore the Atelier using a sample photograph.</p>
               </div>
             </div>
           </div>
           <nav class="step-navigation" aria-label="Step navigation" data-i18n-label="photoNav">
-            <button class="btn btn-secondary" type="button" id="photo-back">
-              <i data-lucide="arrow-left" aria-hidden="true"></i
-              ><span data-i18n="photoBack">Back</span>
-            </button>
-            <button class="btn btn-primary" type="button" id="photo-continue">
-              <span data-i18n="photoContinue">Continue</span
-              ><i data-lucide="arrow-right" aria-hidden="true"></i>
-            </button>
+            <button class="btn btn-secondary" type="button" id="photo-back"><i data-lucide="arrow-left" aria-hidden="true"></i><span data-i18n="photoBack">Back</span></button>
+            <button class="btn btn-primary" type="button" id="photo-continue"><span data-i18n="photoContinue">Continue</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>
           </nav>
         </section>
 
@@ -456,343 +149,214 @@
              SCREEN 03 — CANVAS SHAPE AND SIZE
              ========================================== -->
 
-        <section
-          id="canvas-screen"
-          class="atelier-container canvas-screen"
-          aria-labelledby="canvas-heading"
-          hidden
-        >
-          <div class="step-header">
-            <span class="step-number">Step 3</span>
-
-            <h1 id="canvas-heading">Choose your canvas</h1>
-
-            <p>
-              Explore different shapes and sizes to find the right composition for your portrait.
-            </p>
+<section aria-labelledby="canvas-heading" class="atelier-container canvas-screen" hidden="" id="canvas-screen">
+         <div class="canvas-editor-layout">
+          <div class="canvas-intro">
+           <h1 data-i18n="canvasHeading" id="canvas-heading">
+            Choose your canvas
+           </h1>
+           <p data-i18n="canvasIntro">
+            Find the shape and size that feels right.
+           </p>
           </div>
-
-          <!-- ==========================================
-               CANVAS SHAPE SELECTION
-               ========================================== -->
-
-          <div class="shape-options" role="group" aria-label="Choose a canvas shape">
+          <div class="canvas-shape-block">
+           <h2 data-i18n="canvasShape" id="canvas-shape-heading">
+            Canvas shape
+           </h2>
+           <div aria-labelledby="canvas-shape-heading" class="shape-options" role="group">
             <!-- Portrait -->
-
-            <button
-              type="button"
-              class="selection-card shape-option is-selected"
-              data-shape="portrait"
-              aria-pressed="true"
-            >
-              <span class="shape-check" aria-hidden="true"> ✓ </span>
-
-              <span class="shape-illustration">
-                <span class="canvas-outline canvas-outline--portrait"></span>
+            <button aria-pressed="true" class="selection-card shape-option is-selected" data-shape="portrait" type="button">
+             <span class="shape-illustration">
+              <span class="canvas-outline canvas-outline--portrait">
               </span>
-
-              <strong class="shape-name">Portrait</strong>
-
-              <span class="shape-description"> A taller format for classic portraits. </span>
+             </span>
+             <strong class="shape-name" data-i18n="canvasPortrait">
+              Portrait
+             </strong>
             </button>
-
             <!-- Landscape -->
-
-            <button
-              type="button"
-              class="selection-card shape-option"
-              data-shape="landscape"
-              aria-pressed="false"
-            >
-              <span class="shape-check" aria-hidden="true"> ✓ </span>
-
-              <span class="shape-illustration">
-                <span class="canvas-outline canvas-outline--landscape"></span>
+            <button aria-pressed="false" class="selection-card shape-option" data-shape="landscape" type="button">
+             <span class="shape-illustration">
+              <span class="canvas-outline canvas-outline--landscape">
               </span>
-
-              <strong class="shape-name">Landscape</strong>
-
-              <span class="shape-description"> A wider format for relaxed compositions. </span>
+             </span>
+             <strong class="shape-name" data-i18n="canvasLandscape">
+              Landscape
+             </strong>
             </button>
-
             <!-- Square -->
-
-            <button
-              type="button"
-              class="selection-card shape-option"
-              data-shape="square"
-              aria-pressed="false"
-            >
-              <span class="shape-check" aria-hidden="true"> ✓ </span>
-
-              <span class="shape-illustration">
-                <span class="canvas-outline canvas-outline--square"></span>
+            <button aria-pressed="false" class="selection-card shape-option" data-shape="square" type="button">
+             <span class="shape-illustration">
+              <span class="canvas-outline canvas-outline--square">
               </span>
-
-              <strong class="shape-name">Square</strong>
-
-              <span class="shape-description"> A balanced format with a timeless feel. </span>
+             </span>
+             <strong class="shape-name" data-i18n="canvasSquare">
+              Square
+             </strong>
             </button>
+           </div>
           </div>
-
-          <!-- ==========================================
-               CANVAS SIZE SELECTION AND PREVIEW
-               ========================================== -->
-
-          <section class="canvas-size-selection" aria-labelledby="canvas-size-heading">
-            <div class="canvas-size-header">
-              <h2 id="canvas-size-heading">Find the perfect canvas size</h2>
-
-              <p>
-                Explore different dimensions, see how your portrait looks, and compare sizes side by
-                side.
-              </p>
-            </div>
-
-            <div class="canvas-size-layout">
-              <!-- ==========================================
-                   LEFT — SIZE SELECTION
-                   ========================================== -->
-
-              <div class="canvas-size-sidebar">
-                <h3>Choose a size</h3>
-
-                <div
-                  id="canvas-size-options"
-                  class="canvas-size-options"
-                  role="group"
-                  aria-label="Choose a canvas size"
-                >
-                  <!-- Standard sizes generated by TypeScript -->
-                </div>
-
-                <!-- Bespoke size option -->
-
-                <div class="custom-size-option">
-                  <button
-                    type="button"
-                    class="selection-card canvas-size-option custom-size-button"
-                    id="custom-size"
-                    aria-pressed="false"
-                    aria-controls="custom-size-fields"
-                  >
-                    <strong class="canvas-size-dimensions"> Custom size </strong>
-
-                    <span class="canvas-size-price"> On request </span>
-                  </button>
-                </div>
-
-                <!-- ==========================================
-                     CUSTOM DIMENSION CONTROLS
-                     ========================================== -->
-
-                <div id="custom-size-fields" class="custom-size-fields" hidden>
-                  <p class="custom-size-intro">Have a particular size in mind?</p>
-
-                  <div class="custom-size-inputs">
-                    <!-- Width -->
-
-                    <div class="custom-size-field">
-                      <label for="custom-width"> Width (cm) </label>
-
-                      <div class="dimension-control">
-                        <button
-                          type="button"
-                          class="dimension-button"
-                          data-dimension="width"
-                          data-action="decrease"
-                          aria-label="Decrease width by 5 centimetres"
-                        >
-                          −
-                        </button>
-
-                        <input
-                          type="number"
-                          id="custom-width"
-                          name="custom-width"
-                          min="25"
-                          max="200"
-                          step="5"
-                          value="50"
-                          readonly
-                        />
-
-                        <button
-                          type="button"
-                          class="dimension-button"
-                          data-dimension="width"
-                          data-action="increase"
-                          aria-label="Increase width by 5 centimetres"
-                        >
-                          +
-                        </button>
-                      </div>
-                    </div>
-
-                    <!-- Height -->
-
-                    <div class="custom-size-field">
-                      <label for="custom-height"> Height (cm) </label>
-
-                      <div class="dimension-control">
-                        <button
-                          type="button"
-                          class="dimension-button"
-                          data-dimension="height"
-                          data-action="decrease"
-                          aria-label="Decrease height by 5 centimetres"
-                        >
-                          −
-                        </button>
-
-                        <input
-                          type="number"
-                          id="custom-height"
-                          name="custom-height"
-                          min="25"
-                          max="200"
-                          step="5"
-                          value="40"
-                          readonly
-                        />
-
-                        <button
-                          type="button"
-                          class="dimension-button"
-                          data-dimension="height"
-                          data-action="increase"
-                          aria-label="Increase height by 5 centimetres"
-                        >
-                          +
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <p class="custom-size-note">
-                    Use + and − to adjust your canvas in 5 cm increments. I'll confirm the final
-                    dimensions and price personally.
-                  </p>
-                </div>
-
-                <p id="canvas-size-feedback" class="canvas-size-feedback" role="status"></p>
-              </div>
-
-              <!-- ==========================================
-     RIGHT — VISUAL CANVAS COMPARISON
-     ========================================== -->
-
-              <div class="canvas-size-preview">
-                <div class="size-preview-canvases">
-                  <!-- LEFT: Customer's selected canvas -->
-                  <figure class="size-preview-item">
-                    <div class="size-preview-artwork" id="size-preview-second">
-                      <span>Canvas preview</span>
-                    </div>
-
-                    <figcaption id="size-preview-second-label">Selected size</figcaption>
-                  </figure>
-
-                  <!-- RIGHT: Comparison canvas -->
-                  <figure class="size-preview-item">
-                    <div class="size-preview-artwork" id="size-preview-first">
-                      <span>Canvas preview</span>
-                    </div>
-
-                    <figcaption id="size-preview-first-label">Comparison size</figcaption>
-                  </figure>
-                </div>
-
-                <!-- Photograph composition controls -->
-                <div class="canvas-composition-controls" id="canvas-composition-controls" hidden>
-                  <p class="composition-instruction">
-                    Drag your photograph to adjust its position.
-                  </p>
-
-                  <div class="composition-zoom">
-                    <label for="composition-zoom"> Zoom </label>
-
-                    <input
-                      type="range"
-                      id="composition-zoom"
-                      min="1"
-                      max="3"
-                      step="0.1"
-                      value="1"
-                    />
-
-                    <output id="composition-zoom-value" for="composition-zoom"> 100% </output>
-
-                    <button type="button" class="btn btn-text" id="composition-reset">Reset</button>
-                  </div>
-                </div>
-
-                <!-- Preview controls -->
-                <div class="size-preview-toolbar">
-                  <button
-                    type="button"
-                    class="btn btn-secondary"
-                    id="view-single-size"
-                    aria-pressed="false"
-                  >
-                    View single size
-                  </button>
-
-                  <div class="comparison-controls">
-                    <button
-                      type="button"
-                      class="btn btn-secondary"
-                      id="compare-sizes"
-                      aria-pressed="true"
-                    >
-                      Compare sizes
-                    </button>
-
-                    <div class="comparison-size-selector" id="comparison-size-selector">
-                      <label for="comparison-size" class="visually-hidden">
-                        Compare with canvas size
-                      </label>
-
-                      <select
-                        id="comparison-size"
-                        name="comparison-size"
-                        aria-label="Compare with canvas size"
-                      >
-                        <!-- Options generated by TypeScript -->
-                      </select>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- ==========================================
-                 SIZE GUIDANCE
-                 ========================================== -->
-
-            <aside class="size-help" aria-labelledby="size-help-heading">
-              <div>
-                <h3 id="size-help-heading">A small difference can make a big impact</h3>
-
-                <p>Compare different canvas sizes to see which composition feels right.</p>
-              </div>
-
-              <p>Not sure? I'll be happy to help you choose the ideal size.</p>
-            </aside>
-          </section>
-
-          <!-- ==========================================
-               STEP NAVIGATION
-               ========================================== -->
-
-          <nav class="step-navigation" aria-label="Step navigation">
-            <button class="btn btn-secondary" type="button" id="canvas-back">Back</button>
-
-            <button class="btn btn-primary" type="button" id="canvas-continue">
-              Continue
-              <span aria-hidden="true">→</span>
+          <div class="canvas-size-preview">
+           <div class="canvas-preview-heading">
+            <h2 data-i18n="canvasComposition">
+             Your composition
+            </h2>
+            <span data-i18n="canvasSingle" id="canvas-view-label">
+             Single view
+            </span>
+           </div>
+           <div class="size-preview-canvases">
+            <!-- LEFT: Customer's selected canvas -->
+            <figure class="size-preview-item">
+             <div class="size-preview-artwork" id="size-preview-second">
+              <span>
+               Canvas preview
+              </span>
+             </div>
+             <figcaption id="size-preview-second-label">
+              Selected size
+             </figcaption>
+            </figure>
+            <!-- RIGHT: Comparison canvas -->
+            <figure class="size-preview-item" hidden="">
+             <div class="size-preview-artwork" id="size-preview-first">
+              <span>
+               Canvas preview
+              </span>
+             </div>
+             <figcaption id="size-preview-first-label">
+              Comparison size
+             </figcaption>
+            </figure>
+           </div>
+           <!-- Photograph composition controls -->
+           <!-- Preview controls -->
+           <div class="size-preview-toolbar">
+            <button aria-pressed="true" class="btn btn-secondary" id="view-single-size" type="button">
+             <i aria-hidden="true" data-lucide="square">
+             </i>
+             <span data-i18n="canvasSingle">
+              Single view
+             </span>
             </button>
-          </nav>
+            <button aria-pressed="false" class="btn btn-secondary" id="compare-sizes" type="button">
+             <i aria-hidden="true" data-lucide="columns-2">
+             </i>
+             <span data-i18n="canvasCompare">
+              Compare sizes
+             </span>
+            </button>
+           </div>
+           <div class="comparison-size-selector" hidden="" id="comparison-size-selector">
+            <label data-i18n="canvasCompareWith" for="comparison-size">
+             Compare with
+            </label>
+            <select aria-label="Compare with canvas size" data-i18n-label="canvasCompareWith" id="comparison-size" name="comparison-size">
+             <!-- Options generated by TypeScript -->
+            </select>
+           </div>
+          </div>
+          <div class="canvas-size-sidebar">
+           <h3 data-i18n="canvasSize">
+            Canvas size
+           </h3>
+           <div aria-label="Choose a canvas size" class="canvas-size-options" data-i18n-label="canvasSize" id="canvas-size-options" role="group">
+            <!-- Standard sizes generated by TypeScript -->
+           </div>
+           <!-- Bespoke size option -->
+           <div class="custom-size-option">
+            <button aria-controls="custom-size-fields" aria-pressed="false" class="selection-card canvas-size-option custom-size-button" id="custom-size" type="button">
+             <strong class="canvas-size-dimensions" data-i18n="canvasCustom">
+              Custom size
+             </strong>
+             <span class="canvas-size-price" data-i18n="canvasRequest">
+              On request
+             </span>
+            </button>
+           </div>
+           <!-- ==========================================
+                             CUSTOM DIMENSION CONTROLS
+                             ========================================== -->
+           <div class="custom-size-fields" hidden="" id="custom-size-fields">
+            <div class="custom-size-inputs">
+             <!-- Width -->
+             <div class="custom-size-field">
+              <label data-i18n="canvasWidth" for="custom-width">
+               Width (cm)
+              </label>
+              <div class="dimension-control">
+               <button aria-label="Decrease width by 5 centimetres" class="dimension-button" data-action="decrease" data-dimension="width" data-i18n-label="canvasdecreasewidth" type="button">
+                −
+               </button>
+               <input id="custom-width" max="200" min="25" name="custom-width" readonly="" step="5" type="number" value="50"/>
+               <button aria-label="Increase width by 5 centimetres" class="dimension-button" data-action="increase" data-dimension="width" data-i18n-label="canvasincreasewidth" type="button">
+                +
+               </button>
+              </div>
+             </div>
+             <!-- Height -->
+             <div class="custom-size-field">
+              <label data-i18n="canvasHeight" for="custom-height">
+               Height (cm)
+              </label>
+              <div class="dimension-control">
+               <button aria-label="Decrease height by 5 centimetres" class="dimension-button" data-action="decrease" data-dimension="height" data-i18n-label="canvasdecreaseheight" type="button">
+                −
+               </button>
+               <input id="custom-height" max="200" min="25" name="custom-height" readonly="" step="5" type="number" value="40"/>
+               <button aria-label="Increase height by 5 centimetres" class="dimension-button" data-action="increase" data-dimension="height" data-i18n-label="canvasincreaseheight" type="button">
+                +
+               </button>
+              </div>
+             </div>
+            </div>
+            <div id="custom-price-summary" class="custom-price-summary" hidden>
+             <div class="custom-price-row">
+              <span data-i18n="canvasCustomPriceLabel">Estimated price</span>
+              <output id="custom-price-value" for="custom-width custom-height"></output>
+             </div>
+             <p class="custom-size-note" data-i18n="canvasCustomNote">Final price confirmed personally.</p>
+            </div>
+           </div>
+           <p class="canvas-size-feedback" id="canvas-size-feedback" role="status">
+           </p>
+           <p class="canvas-restriction-note" data-i18n="canvasRestricted" hidden="" id="canvas-restriction-note">
+            Smaller sizes are unavailable for several pets.
+           </p>
+          </div>
+          <div class="canvas-arrangement">
+           <div class="canvas-composition-controls" hidden="" id="canvas-composition-controls">
+            <div class="composition-zoom">
+             <label data-i18n="canvasZoom" for="composition-zoom">
+              Zoom
+             </label>
+             <input id="composition-zoom" max="3" min="1" step="0.1" type="range" value="1"/>
+             <output for="composition-zoom" id="composition-zoom-value">
+              100%
+             </output>
+             <button class="btn btn-text" data-i18n="canvasReset" id="composition-reset" type="button">
+              Reset
+             </button>
+            </div>
+           </div>
+          </div>
+         </div>
+         <nav aria-label="Step navigation" class="step-navigation" data-i18n-label="photoNav">
+          <button class="btn btn-secondary" id="canvas-back" type="button">
+           <i aria-hidden="true" data-lucide="arrow-left">
+           </i>
+           <span data-i18n="photoBack">
+            Back
+           </span>
+          </button>
+          <button class="btn btn-primary" id="canvas-continue" type="button">
+           <span data-i18n="photoContinue">
+            Continue
+           </span>
+           <i aria-hidden="true" data-lucide="arrow-right">
+           </i>
+          </button>
+         </nav>
         </section>
 
         <!-- ==========================================
@@ -1533,16 +1097,7 @@
         </section>
       </main>
       <footer class="atelier-footer atelier-container">
-        <a
-          href="https://pet-art.net/"
-          data-site-link="home"
-          data-i18n-label="home"
-          aria-label="Pet Art with Heart homepage"
-          ><img
-            src="%BASE_URL%images/petart-with-heart-logotype.svg"
-            alt="Pet Art with Heart"
-            width="128"
-        /></a>
+        <a href="https://pet-art.net/" data-site-link="home" data-i18n-label="home" aria-label="Pet Art with Heart homepage"><img src="%BASE_URL%images/petart-with-heart-logotype.svg" alt="Pet Art with Heart" width="128" /></a>
         <p data-i18n="footer">A personal consultation with the artist</p>
       </footer>
     </div>
