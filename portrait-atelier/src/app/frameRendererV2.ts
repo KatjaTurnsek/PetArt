@@ -4,6 +4,7 @@
  * The inner opening is exactly the size of the visible painting; nothing is cropped.
  * No modification of supplied PNG assets is required.
  */
+import { paintFrameContactShadow } from "./frameContactShadow";
 import { FRAME_DEFINITIONS } from "./frameDefinitions";
 import { drawPictureFrame as drawLegacyFrame, type FrameStyle } from "./frameRenderer";
 export type { FrameStyle };
@@ -83,6 +84,7 @@ function rasterizeFrame(
   ctx.clearRect(0, 0, width, height);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
+  paintFrameContactShadow(ctx, width, height, thickness);
 
   // A 360px corner with a 278px profile, for example, is drawn at
   // thickness * (360 / 278). That matches the straight rail's depth.

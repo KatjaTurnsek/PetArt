@@ -5,6 +5,8 @@
  * Pet cutouts are never reprocessed.
  */
 
+import { paintFrameContactShadow } from "./frameContactShadow";
+
 export type FrameStyle = "none" | "rustic" | "antique-gold" | "natural-wood" | "soft-white" | "dark-walnut" | "classic-black";
 
 type DecoratedStyle = Exclude<FrameStyle, "none">;
@@ -132,6 +134,7 @@ function paintFrame(
 
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
+  paintFrameContactShadow(ctx, logicalWidth, logicalHeight, thickness);
 
   /*
    * Use the edge profile to calculate the rail thickness.
