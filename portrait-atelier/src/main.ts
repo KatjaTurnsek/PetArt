@@ -647,6 +647,32 @@ async function startAtelier(): Promise<void> {
     : initialStep;
 
   goToStep(initialStep);
+
+  // Reveal the restored screen and progress navigation together.
+  document.querySelectorAll<HTMLElement>("[data-atelier-initialising]")
+    .forEach((element) => {
+      element.removeAttribute("data-atelier-initialising");
+      element.inert = false;
+    });
 }
 
-void startAtelier();
+void startAtelier().catch((error: unknown) => {
+  // Never expose a partially initialised workspace.
+  console.error("Atelier initialisation failed", error);
+  document.querySelectorAll<HTMLElement>("[data-atelier-initialising]")
+    .forEach((element) => {
+      element.hidden = true;
+      element.style.display = "none";
+    });
+
+  const feedback = document.querySelector<HTMLElement>("#atelier-startup-error");
+  if (feedback) {
+    const language = document.documentElement.lang;
+    feedback.textContent = language === "sv"
+      ? "Porträttateljén kunde inte starta. Ladda om sidan för att försöka igen."
+      : language === "sl"
+        ? "Portretnega ateljeja ni bilo mogoče zagnati. Osvežite stran in poskusite znova."
+        : "Portrait Atelier could not start. Refresh the page to try again.";
+    feedback.hidden = false;
+  }
+});

@@ -10,6 +10,11 @@
     />
 
     <title>Portrait Atelier | Pet Art with Heart</title>
+    <style>
+      [data-atelier-initialising] {
+        visibility: hidden;
+      }
+    </style>
   </head>
 
   <body>
@@ -25,7 +30,7 @@
         </a>
         <div class="atelier-header-actions"><div class="atelier-languages" role="group" data-i18n-label="language" aria-label="Language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-language="sv" lang="sv" aria-label="Svenska" aria-pressed="false">SV</button><span aria-hidden="true">/</span><button type="button" data-language="sl" lang="sl" aria-label="Slovenščina" aria-pressed="false">SL</button></div><a class="atelier-exit" data-site-link="home" data-i18n-label="exitFull" aria-label="Exit Atelier" href="https://pet-art.net/"><span><span data-i18n="exit">Exit</span><span class="exit-desktop" data-i18n="exitSuffix"> Atelier</span></span><i data-lucide="x" aria-hidden="true"></i></a></div>
       </header>
-      <nav class="atelier-progress atelier-container" data-i18n-label="progress" aria-label="Atelier progress">
+      <nav data-atelier-initialising inert class="atelier-progress atelier-container" data-i18n-label="progress" aria-label="Atelier progress">
         <div class="atelier-progress-heading">
           <div><span id="atelier-progress-status" aria-live="polite">Step 1 of 7</span><span id="atelier-current-label">Welcome</span></div>
           <button type="button" id="atelier-menu-toggle" aria-label="Show journey stages" aria-expanded="false" aria-controls="atelier-stage-menu"><i data-lucide="chevron-down" aria-hidden="true"></i></button>
@@ -50,7 +55,7 @@
         </ol>
       </nav>
 
-      <main id="atelier-main">
+      <main id="atelier-main" data-atelier-initialising inert>
         <!-- ==========================================
              SCREEN 01 — WELCOME
              ========================================== -->
@@ -362,340 +367,304 @@
         <!-- ==========================================
              SCREEN 04 — BACKGROUND VISUALISER
              ========================================== -->
-        <section
-          id="background-screen"
-          class="atelier-container background-screen"
-          aria-labelledby="background-heading"
-          hidden
-        >
-          <div class="step-header">
-            <span class="step-number">Step 4</span>
-            <h1 id="background-heading">Choose a background</h1>
-            <p>
-              Set the atmosphere for your portrait. Keep the original, soften it, or try something
-              new.
-            </p>
-          </div>
-
-          <div class="background-studio">
-            <!-- LEFT: LIVE PREVIEW -->
-            <section class="background-studio-preview" aria-labelledby="background-preview-title">
-              <h2 id="background-preview-title" class="visually-hidden">Background preview</h2>
-              <div class="background-preview-frame">
-                <div
-                  id="background-live-preview"
-                  class="background-preview-canvas"
-                  data-mode="original"
-                  data-display="original"
-                  data-tone="ivory"
-                >
-                  <div id="background-scene" class="background-scene">
-                    <img id="background-scene-image" alt="" hidden />
-                  </div>
-                  <img
-                    id="background-subject-image"
-                    class="background-subject-image"
-                    alt=""
-                    hidden
-                  />
-                  <p id="background-empty-message" class="background-empty-message">
-                    Your background preview will appear here.
-                  </p>
-                </div>
-              </div>
-              <p
-                id="background-preview-feedback"
-                class="background-preview-feedback"
-                role="status"
-                aria-live="polite"
-              ></p>
-              <!-- Contextual controls stay next to the image they affect. -->
-              <div class="background-preview-adjustments" aria-label="Background adjustments">
-                <div
-                  id="background-swatches"
-                  class="background-option-panel background-swatches"
-                  hidden
-                >
-                  <p>Choose a colour</p>
-                  <div
-                    class="background-swatch-list"
-                    role="group"
-                    aria-label="Mottled background colours"
-                  >
-                    <button
-                      type="button"
-                      class="background-swatch is-selected"
-                      data-tone="ivory"
-                      aria-pressed="true"
-                      aria-label="Warm linen"
-                      title="Warm linen"
-                    >
-                      <span class="swatch-colour swatch-ivory" aria-hidden="true"></span>
-                    </button>
-                    <button
-                      type="button"
-                      class="background-swatch"
-                      data-tone="stone"
-                      aria-pressed="false"
-                      aria-label="Soft taupe"
-                      title="Soft taupe"
-                    >
-                      <span class="swatch-colour swatch-stone" aria-hidden="true"></span>
-                    </button>
-                    <button
-                      type="button"
-                      class="background-swatch"
-                      data-tone="sage"
-                      aria-pressed="false"
-                      aria-label="Olive green"
-                      title="Olive green"
-                    >
-                      <span class="swatch-colour swatch-sage" aria-hidden="true"></span>
-                    </button>
-                    <button
-                      type="button"
-                      class="background-swatch"
-                      data-tone="umber"
-                      aria-pressed="false"
-                      aria-label="Deep umber"
-                      title="Deep umber"
-                    >
-                      <span class="swatch-colour swatch-umber" aria-hidden="true"></span>
-                    </button>
-                    <button
-                      type="button"
-                      class="background-swatch"
-                      data-tone="blue"
-                      aria-pressed="false"
-                      aria-label="Smoky blue"
-                      title="Smoky blue"
-                    >
-                      <span class="swatch-colour swatch-blue" aria-hidden="true"></span>
-                    </button>
-                  </div>
-                </div>
-                <div
-                  id="background-reference"
-                  class="background-option-panel background-reference"
-                  hidden
-                >
-                  <div class="background-reference-upload-row">
-                    <label for="background-photo" class="background-upload-label">
-                      <span aria-hidden="true">↑</span>
-                      <span>Choose scenery photo</span>
-                    </label>
-                    <input
-                      type="file"
-                      id="background-photo"
-                      name="background-photo"
-                      accept="image/jpeg,image/png,image/webp"
-                      class="visually-hidden"
-                      aria-describedby="background-upload-feedback"
-                    />
-                    <div id="background-photo-preview" class="background-photo-preview" hidden>
-                      <img id="background-preview-image" alt="Uploaded background reference" />
-                      <button type="button" id="remove-background-photo" class="btn btn-text">
-                        Remove
-                      </button>
-                    </div>
-                  </div>
-                  <p id="background-upload-feedback" role="status" aria-live="polite"></p>
-                  <details class="background-notes-details">
-                    <summary>Add a background note (optional)</summary>
-                    <label for="background-notes" class="visually-hidden"
-                      >Describe your background idea</label
-                    >
-                    <textarea
-                      id="background-notes"
-                      name="background-notes"
-                      rows="2"
-                      maxlength="1000"
-                      placeholder="For example: our garden in summer."
-                    ></textarea>
-                  </details>
-                </div>
-
-                <details class="background-finetune" id="background-finetune" hidden>
-                  <summary>Fine-tune background</summary>
-                  <div class="background-finetune-controls">
-                    <div class="background-control-group">
-                      <span class="background-control-heading">Background softness</span>
-                      <div class="background-blur-presets" role="group" aria-label="Blur strength">
-                        <button
-                          type="button"
-                          class="background-blur-preset"
-                          data-blur-strength="soft"
-                          aria-pressed="false"
-                        >
-                          Soft
-                        </button>
-                        <button
-                          type="button"
-                          class="background-blur-preset is-selected"
-                          data-blur-strength="natural"
-                          aria-pressed="true"
-                        >
-                          Natural
-                        </button>
-                        <button
-                          type="button"
-                          class="background-blur-preset"
-                          data-blur-strength="dreamy"
-                          aria-pressed="false"
-                        >
-                          Dreamy
-                        </button>
-                      </div>
-                    </div>
-                    <div class="background-control-group">
-                      <label class="background-control-heading" for="background-blur-fade">
-                        <span>Blur near the ground</span>
-                        <output id="background-blur-fade-value" for="background-blur-fade"
-                          >55%</output
-                        >
-                      </label>
-                      <input
-                        id="background-blur-fade"
-                        type="range"
-                        min="0"
-                        max="100"
-                        step="5"
-                        value="55"
-                      />
-                      <div class="background-range-ends">
-                        <span>Ground stays sharp</span><span>Blur reaches ground</span>
-                      </div>
-                    </div>
-                    <div
-                      class="background-personal-position background-control-group"
-                      id="background-personal-position"
-                      hidden
-                    >
-                      <label class="background-control-heading" for="background-zoom">
-                        <span>Background zoom</span
-                        ><output id="background-zoom-value" for="background-zoom">100%</output>
-                      </label>
-                      <input
-                        id="background-zoom"
-                        type="range"
-                        min="100"
-                        max="160"
-                        step="5"
-                        value="100"
-                      />
-                      <p class="background-finetune-help">
-                        Drag the scenery in the preview to reposition it. Your pets stay in place.
-                      </p>
-                    </div>
-                    <p class="background-finetune-help">
-                      These adjustments are for visualisation. The final painting is composed
+        <section aria-labelledby="background-heading" class="atelier-container background-screen" hidden="" id="background-screen">
+ <div class="background-studio">
+  <div class="background-intro">
+   <h1 data-i18n="bgHeading" id="background-heading">
+    Choose a background
+   </h1>
+   <p data-i18n="bgIntro">
+    Set the atmosphere for your portrait.
+   </p>
+  </div>
+  <!-- LEFT: LIVE PREVIEW -->
+  <section aria-labelledby="background-preview-title" class="background-studio-preview">
+   <h2 class="background-preview-title" data-i18n="canvasComposition" id="background-preview-title">
+    Your composition
+   </h2>
+   <div class="background-preview-frame">
+    <div class="background-preview-canvas" data-display="original" data-mode="original" data-tone="ivory" id="background-live-preview">
+     <div class="background-scene" id="background-scene">
+      <img alt="" hidden="" id="background-scene-image"/>
+     </div>
+     <img alt="" class="background-subject-image" hidden="" id="background-subject-image"/>
+     <p class="background-empty-message" data-i18n="bgEmpty" id="background-empty-message">
+      Your background preview will appear here.
+     </p>
+    </div>
+    <div class="background-preview-caption">
+     <span id="background-canvas-caption">
+     </span>
+     <span hidden="" id="background-drag-hint">
+      <i data-lucide="move">
+      </i>
+      <span data-i18n="bgDrag">
+       Drag to reposition the background.
+      </span>
+     </span>
+    </div>
+   </div>
+   <p aria-live="polite" class="background-preview-feedback" id="background-preview-feedback" role="status">
+   </p>
+   <!-- Contextual controls stay next to the image they affect. -->
+  </section>
+  <!-- RIGHT: OPTIONS WITH EXPANDING CONTROLS -->
+  <section aria-labelledby="background-options-title" class="background-options">
+   <h2 class="visually-hidden" data-i18n="bgOptions" id="background-options-title">
+    Background options
+   </h2>
+   <article class="background-option-card">
+    <button aria-pressed="true" class="background-option is-selected" data-background="original" type="button">
+     <span aria-hidden="true" class="background-option-thumbnail thumbnail-original">
+     </span>
+     <span class="background-option-copy">
+      <strong data-i18n="bgKeep">
+       Keep my background
+      </strong>
+      <span data-i18n="bgKeepDesc">
+       Use the photograph as it is.
+      </span>
+     </span>
+     <span aria-hidden="true" class="background-option-check">
+      <i data-lucide="check">
+      </i>
+     </span>
+     <span aria-hidden="true" class="background-option-lock">
+      <i data-lucide="lock">
+      </i>
+     </span>
+    </button>
+   </article>
+   <article class="background-option-card">
+    <button aria-pressed="false" class="background-option" data-background="softened" type="button">
+     <span aria-hidden="true" class="background-option-thumbnail thumbnail-softened">
+     </span>
+     <span class="background-option-copy">
+      <strong data-i18n="bgSoften">
+       Soften the background
+      </strong>
+      <span data-i18n="bgSoftenDesc">
+       A gentle blur behind your pet.
+      </span>
+     </span>
+     <span aria-hidden="true" class="background-option-check">
+      <i data-lucide="check">
+      </i>
+     </span>
+     <span aria-hidden="true" class="background-option-lock">
+      <i data-lucide="lock">
+      </i>
+     </span>
+    </button>
+   </article>
+   <article class="background-option-card">
+    <button aria-controls="background-swatches" aria-pressed="false" class="background-option" data-background="neutral" type="button">
+     <span aria-hidden="true" class="background-option-thumbnail thumbnail-neutral">
+     </span>
+     <span class="background-option-copy">
+      <strong data-i18n="bgMottled">
+       Mottled background
+      </strong>
+      <span data-i18n="bgMottledDesc">
+       A soft, painterly atmosphere.
+      </span>
+     </span>
+     <span aria-hidden="true" class="background-option-check">
+      <i data-lucide="check">
+      </i>
+     </span>
+     <span aria-hidden="true" class="background-option-lock">
+      <i data-lucide="lock">
+      </i>
+     </span>
+    </button>
+   <div class="background-option-panel background-swatches" hidden="" id="background-swatches">
+    <p data-i18n="bgColour">
+     Choose a colour
+    </p>
+    <div aria-label="Mottled background colours" class="background-swatch-list" data-i18n-label="bgColour" role="group">
+     <button aria-label="Warm linen" aria-pressed="true" class="background-swatch is-selected" data-i18n-label="bgLinen" data-tone="ivory" type="button">
+      <span aria-hidden="true" class="swatch-colour swatch-ivory">
+      </span>
+     </button>
+     <button aria-label="Soft taupe" aria-pressed="false" class="background-swatch" data-i18n-label="bgTaupe" data-tone="stone" type="button">
+      <span aria-hidden="true" class="swatch-colour swatch-stone">
+      </span>
+     </button>
+     <button aria-label="Olive green" aria-pressed="false" class="background-swatch" data-i18n-label="bgOlive" data-tone="sage" type="button">
+      <span aria-hidden="true" class="swatch-colour swatch-sage">
+      </span>
+     </button>
+     <button aria-label="Deep umber" aria-pressed="false" class="background-swatch" data-i18n-label="bgUmber" data-tone="umber" type="button">
+      <span aria-hidden="true" class="swatch-colour swatch-umber">
+      </span>
+     </button>
+     <button aria-label="Smoky blue" aria-pressed="false" class="background-swatch" data-i18n-label="bgBlue" data-tone="blue" type="button">
+      <span aria-hidden="true" class="swatch-colour swatch-blue">
+      </span>
+     </button>
+    </div>
+   </div>
+   </article>
+   <article class="background-option-card">
+    <button aria-controls="background-reference" aria-pressed="false" class="background-option" data-background="personal" type="button">
+     <span aria-hidden="true" class="background-option-thumbnail thumbnail-personal">
+     </span>
+     <span class="background-option-copy">
+      <strong data-i18n="bgPersonal">
+       Use my own background
+      </strong>
+      <span data-i18n="bgPersonalDesc">
+       A favourite place or special scenery.
+      </span>
+     </span>
+     <span aria-hidden="true" class="background-option-check">
+      <i data-lucide="check">
+      </i>
+     </span>
+     <span aria-hidden="true" class="background-option-lock">
+      <i data-lucide="lock">
+      </i>
+     </span>
+    </button>
+   <div class="background-option-panel background-reference" hidden="" id="background-reference">
+    <h3 data-i18n="bgScenery">
+     Your scenery photograph
+    </h3>
+    <div class="background-reference-upload-row">
+     <button class="background-upload-label" id="background-choose-photo" type="button">
+      <i data-lucide="image-plus">
+      </i>
+      <span data-i18n="bgChoose">
+       Upload your scenery photo
+      </span>
+     </button>
+     <input accept="image/jpeg,image/png,image/webp" aria-describedby="background-upload-feedback" aria-hidden="true" class="visually-hidden" id="background-photo" name="background-photo" tabindex="-1" type="file"/>
+     <div class="background-photo-preview" hidden="" id="background-photo-preview">
+      <img alt="Uploaded background reference" data-i18n-alt="bgImageAlt" id="background-preview-image"/>
+      <div class="background-upload-copy">
+       <span data-i18n="bgAdded">
+        Scenery photo added
+       </span>
+       <button class="background-replace" data-i18n="bgReplace" id="background-replace-photo" type="button">
+        Replace photograph
+       </button>
+      </div>
+      <button aria-label="Remove scenery photo" class="background-remove" data-i18n-label="bgRemove" id="remove-background-photo" type="button">
+       <i data-lucide="trash-2">
+       </i>
+      </button>
+     </div>
+    </div>
+    <p aria-live="polite" id="background-upload-feedback" role="status">
+    </p>
+    <div class="background-notes">
+     <label data-i18n="bgNote" for="background-notes">
+      Background note (optional)
+     </label>
+     <textarea id="background-notes" maxlength="1000" name="background-notes" rows="2"></textarea>
+    </div>
+   </div>
+   </article>
+   <p data-i18n="bgRestriction" hidden="" id="background-multi-restriction">
+    Original backgrounds are unavailable for several pets.
+   </p>
+  </section>
+  <div class="background-adjustments-area">
+   <div aria-label="Background adjustments" class="background-preview-adjustments">
+    <details class="background-finetune" hidden="" id="background-finetune">
+     <summary>
+      <span data-i18n="bgFine">
+       Fine-tune background
+      </span>
+      <i data-lucide="chevron-down">
+      </i>
+     </summary>
+     <div class="background-finetune-controls">
+      <div class="background-control-group">
+       <span class="background-control-heading" data-i18n="bgSoftness">
+        Background softness
+       </span>
+       <div aria-label="Blur strength" class="background-blur-presets" data-i18n-label="bgSoftness" role="group">
+        <button aria-pressed="false" class="background-blur-preset" data-blur-strength="soft" data-i18n="bgSoft" type="button">
+         Soft
+        </button>
+        <button aria-pressed="true" class="background-blur-preset is-selected" data-blur-strength="natural" data-i18n="bgNatural" type="button">
+         Natural
+        </button>
+        <button aria-pressed="false" class="background-blur-preset" data-blur-strength="dreamy" data-i18n="bgDreamy" type="button">
+         Dreamy
+        </button>
+       </div>
+      </div>
+      <div class="background-control-group">
+       <label class="background-control-heading" for="background-blur-fade">
+        <span data-i18n="bgGround">
+         Blur near the ground
+        </span>
+        <output for="background-blur-fade" id="background-blur-fade-value">
+         55%
+        </output>
+       </label>
+       <input id="background-blur-fade" max="100" min="0" step="5" type="range" value="55"/>
+       <div class="background-range-ends">
+        <span data-i18n="bgSharp">
+         Ground stays sharp
+        </span>
+        <span data-i18n="bgBlurGround">
+         Blur reaches ground
+        </span>
+       </div>
+      </div>
+      <div class="background-personal-position background-control-group" hidden="" id="background-personal-position">
+       <label class="background-control-heading" for="background-zoom">
+        <span data-i18n="bgZoom">
+         Background zoom
+        </span>
+        <output for="background-zoom" id="background-zoom-value">
+         100%
+        </output>
+       </label>
+       <input id="background-zoom" max="160" min="100" step="5" type="range" value="100"/>
+      </div>
+      <p class="background-finetune-help" data-i18n="bgFineHelp">
+       These adjustments are for visualisation. The final painting is composed
                       personally.
-                    </p>
-                    <button
-                      id="background-reset-adjustments"
-                      class="btn btn-text background-finetune-reset"
-                      type="button"
-                    >
-                      Reset adjustments
-                    </button>
-                  </div>
-                </details>
-              </div>
-              <p class="background-preview-disclaimer">
-                A visual idea to explore. Your finished portrait will be individually composed and
+      </p>
+      <button class="btn btn-text background-finetune-reset" id="background-reset-adjustments" type="button">
+       <i data-lucide="rotate-ccw">
+       </i>
+       <span data-i18n="bgReset">
+        Reset adjustments
+       </span>
+      </button>
+      <button class="btn btn-primary background-finetune-done" id="background-finetune-done" data-i18n="bgDone" type="button">Done</button>
+     </div>
+    </details>
+   </div>
+   <p class="background-preview-disclaimer" data-i18n="bgDisclaimer">
+    A visual idea to explore. Your finished portrait will be individually composed and
                 hand-painted.
-              </p>
-            </section>
-
-            <!-- RIGHT: OPTIONS WITH EXPANDING CONTROLS -->
-            <section class="background-options" aria-labelledby="background-options-title">
-              <h2 id="background-options-title" class="visually-hidden">Background options</h2>
-
-              <article class="background-option-card">
-                <button
-                  type="button"
-                  class="background-option is-selected"
-                  data-background="original"
-                  aria-pressed="true"
-                >
-                  <span class="background-option-thumbnail thumbnail-original" aria-hidden="true"
-                    ><span class="thumbnail-symbol">▧</span></span
-                  >
-                  <span class="background-option-copy"
-                    ><strong>Keep my background</strong
-                    ><span>Use the photograph as it is.</span></span
-                  >
-                  <span class="background-option-check" aria-hidden="true">✓</span>
-                </button>
-              </article>
-
-              <article class="background-option-card">
-                <button
-                  type="button"
-                  class="background-option"
-                  data-background="softened"
-                  aria-pressed="false"
-                >
-                  <span class="background-option-thumbnail thumbnail-softened" aria-hidden="true"
-                    ><span class="thumbnail-symbol">◌</span></span
-                  >
-                  <span class="background-option-copy"
-                    ><strong>Soften the background</strong
-                    ><span>A gentle blur that keeps the focus on your pet.</span></span
-                  >
-                  <span class="background-option-check" aria-hidden="true">✓</span>
-                </button>
-              </article>
-
-              <article class="background-option-card">
-                <button
-                  type="button"
-                  class="background-option"
-                  data-background="neutral"
-                  aria-pressed="false"
-                  aria-controls="background-swatches"
-                >
-                  <span class="background-option-thumbnail thumbnail-neutral" aria-hidden="true"
-                    ><span class="thumbnail-symbol">✦</span></span
-                  >
-                  <span class="background-option-copy"
-                    ><strong>Try a mottled background</strong
-                    ><span
-                      >A soft, painterly background that brings out your pet’s character.</span
-                    ></span
-                  >
-                  <span class="background-option-check" aria-hidden="true">✓</span>
-                </button>
-              </article>
-
-              <article class="background-option-card">
-                <button
-                  type="button"
-                  class="background-option"
-                  data-background="personal"
-                  aria-pressed="false"
-                  aria-controls="background-reference"
-                >
-                  <span class="background-option-thumbnail thumbnail-personal" aria-hidden="true"
-                    ><span class="thumbnail-symbol">＋</span></span
-                  >
-                  <span class="background-option-copy"
-                    ><strong>Use my own background</strong
-                    ><span>Try a garden, favourite place or special scenery.</span></span
-                  >
-                  <span class="background-option-check" aria-hidden="true">✓</span>
-                </button>
-              </article>
-            </section>
-          </div>
-
-          <nav class="step-navigation" aria-label="Step navigation">
-            <button type="button" class="btn btn-secondary" id="background-back">Back</button>
-            <button type="button" class="btn btn-primary" id="background-continue">
-              Continue <span aria-hidden="true">→</span>
-            </button>
-          </nav>
-        </section>
+   </p>
+  </div>
+ </div>
+ <nav aria-label="Step navigation" class="step-navigation" data-i18n-label="photoNav">
+  <button class="btn btn-secondary" id="background-back" type="button">
+   <i data-lucide="arrow-left">
+   </i>
+   <span data-i18n="photoBack">
+    Back
+   </span>
+  </button>
+  <button class="btn btn-primary" id="background-continue" type="button">
+   <span data-i18n="photoContinue">
+    Continue
+   </span>
+   <i data-lucide="arrow-right">
+   </i>
+  </button>
+ </nav>
+</section>
 
         <!-- SCREEN 05 — FRAME PREVIEW -->
         <section
@@ -1096,6 +1065,8 @@
           </section>
         </section>
       </main>
+      <p id="atelier-startup-error" class="atelier-container" role="alert" hidden></p>
+      <noscript><p class="atelier-container">Portrait Atelier requires JavaScript. / Portrait Atelier kräver JavaScript. / Portrait Atelier zahteva JavaScript.</p></noscript>
       <footer class="atelier-footer atelier-container">
         <a href="https://pet-art.net/" data-site-link="home" data-i18n-label="home" aria-label="Pet Art with Heart homepage"><img src="%BASE_URL%images/petart-with-heart-logotype.svg" alt="Pet Art with Heart" width="128" /></a>
         <p data-i18n="footer">A personal consultation with the artist</p>

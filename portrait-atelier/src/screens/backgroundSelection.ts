@@ -1,3 +1,6 @@
+import { t } from "../i18n";
+import { canvasSizes, squareCanvasSizes } from "../app/canvasSizes";
+import { calculateCustomPrice } from "../app/canvasPricing";
 import { getPetCutoutBlob } from "../app/petCutoutCache";
 import { atelierState } from "../app/atelierState";
 import { createGuidedAdvice } from "../components/guidedAdvice";
@@ -146,7 +149,7 @@ export function initBackgroundSelection(): void {
   const notesInput = document.querySelector<HTMLTextAreaElement>(
     "#background-notes",
   );
-  const fineTune = document.querySelector<HTMLElement>("#background-finetune");
+  const fineTune = document.querySelector<HTMLDetailsElement>("#background-finetune");
   const blurStrengthButtons = Array.from(
     document.querySelectorAll<HTMLButtonElement>("[data-blur-strength]"),
   );
@@ -197,6 +200,38 @@ export function initBackgroundSelection(): void {
     throw new Error("Background visualiser elements not found");
   }
 
+  const studioPreview = document.querySelector<HTMLElement>(".background-studio-preview");
+  const adjustmentsArea = document.querySelector<HTMLElement>(".background-adjustments-area");
+  const fineTuneDone = document.querySelector<HTMLButtonElement>("#background-finetune-done");
+  const mobileAdjustment = window.matchMedia("(max-width: 899px)");
+  const previewAnchor = document.createComment("Background preview position");
+  studioPreview?.before(previewAnchor);
+
+  /** Reuse the live preview, keeping it visible beside mobile fine-tuning controls. */
+  function syncAdjustmentLayout(scrollToControls = false): void {
+    if (!studioPreview || !adjustmentsArea || !fineTune) return;
+    const compact = mobileAdjustment.matches && fineTune.open && !fineTune.hidden;
+    const wasCompact = adjustmentsArea.classList.contains("is-adjusting");
+    if (compact === wasCompact) return;
+    adjustmentsArea.classList.toggle("is-adjusting", compact);
+    if (compact) {
+      adjustmentsArea.prepend(studioPreview);
+      if (scrollToControls) adjustmentsArea.scrollIntoView({ block: "start" });
+    } else {
+      previewAnchor.after(studioPreview);
+      if (scrollToControls && mobileAdjustment.matches) {
+        fineTune.scrollIntoView({ block: "nearest" });
+      }
+    }
+  }
+
+  fineTune.addEventListener("toggle", () => syncAdjustmentLayout(true));
+  mobileAdjustment.addEventListener("change", () => syncAdjustmentLayout());
+  fineTuneDone?.addEventListener("click", () => {
+    fineTune.open = false;
+    fineTune.querySelector("summary")?.focus({ preventScroll: true });
+  });
+
   // The existing personal-background card doubles as an example-meadow card.
   // Reuse all its existing fine-tuning controls instead of introducing a second editor.
   const personalOption = Array.from(options).find(
@@ -208,10 +243,6 @@ export function initBackgroundSelection(): void {
   const personalOptionDescription = personalOption?.querySelector<HTMLElement>(
     ".background-option-copy span",
   );
-  const personalOptionSymbol = personalOption?.querySelector<HTMLElement>(
-    ".thumbnail-symbol",
-  );
-
   const meadowCredit = document.createElement("p");
   meadowCredit.className = "example-photo-credits";
   meadowCredit.hidden = true;
@@ -303,16 +334,13 @@ export function initBackgroundSelection(): void {
     const example = isUsingExamplePhotos();
     if (personalOptionTitle) {
       personalOptionTitle.textContent = example
-        ? "Try the example meadow"
-        : "Use my own background";
+        ? t("bgExample")
+        : t("bgPersonal");
     }
     if (personalOptionDescription) {
       personalOptionDescription.textContent = example
-        ? "Explore a meadow setting and make it your own with adjustments."
-        : "Try a garden, favourite place or special scenery.";
-    }
-    if (personalOptionSymbol) {
-      personalOptionSymbol.textContent = example ? "✿" : "＋";
+        ? t("bgExampleDesc")
+        : t("bgPersonalDesc");
     }
     if (personalOption) {
       personalOption.setAttribute(
@@ -503,8 +531,13 @@ export function initBackgroundSelection(): void {
 
   function syncFineTune(): void {
     const mode = backgroundSelection.preference;
-    const available = mode === "softened" || mode === "personal";
+    const available =
+      mode === "personal" &&
+      Boolean(backgroundSelection.photo) &&
+      !isUsingExamplePhotos();
     elements.fineTune.hidden = !available;
+    if (!available) fineTune!.open = false;
+    syncAdjustmentLayout();
     elements.personalPosition.hidden = mode !== "personal";
     blurStrengthButtons.forEach((button) => {
       const selected =
@@ -523,6 +556,8 @@ export function initBackgroundSelection(): void {
       "is-background-draggable",
       mode === "personal" && Boolean(backgroundSelection.photo),
     );
+    const hint = document.getElementById("background-drag-hint");
+    if (hint) hint.hidden = !(mode === "personal" && Boolean(backgroundSelection.photo));
     applyBlurFade();
   }
 
@@ -597,9 +632,7 @@ export function initBackgroundSelection(): void {
         button.dataset.background === "softened";
       button.disabled = unavailable;
       button.setAttribute("aria-disabled", String(unavailable));
-      button.title = unavailable
-        ? "With several pets from different photos, choose a new shared background."
-        : "";
+      button.title = unavailable ? t("bgRestriction") : "";
     });
 
     if (
@@ -664,10 +697,10 @@ export function initBackgroundSelection(): void {
     if (composite || !multiImage.hidden) {
       elements.previewFeedback.textContent =
         backgroundSelection.preference === "personal" && !sceneryUrl
-          ? "Add your scenery photo to see your pets against it."
-          : "Your arrangement from Step 3 is preserved.";
+          ? t("bgAddPhoto")
+          : "";
     } else {
-      elements.previewFeedback.textContent = "Preparing your pets…";
+      elements.previewFeedback.textContent = t("bgPreparingPets");
       if (!multiProcessing) {
         const version = ++multiRequest;
         void prepareMultiPets(version);
@@ -773,6 +806,17 @@ export function initBackgroundSelection(): void {
     }
 
     elements.preview.style.aspectRatio = String(aspectRatio);
+    elements.preview.style.setProperty("--background-aspect", String(aspectRatio));
+    const caption = document.getElementById("background-canvas-caption");
+    if (caption) {
+      const actualShape = width && height ? (width === height ? "square" : width > height ? "landscape" : "portrait") : shape;
+      const shapeLabel = t(actualShape === "square" ? "canvasSquare" : actualShape === "landscape" ? "canvasLandscape" : "canvasPortrait");
+      const sizeId = atelierState.canvas.sizeId;
+      const size = [...canvasSizes, ...squareCanvasSizes].find((item) => item.id === sizeId);
+      const amount = sizeId === "custom" && width && height ? calculateCustomPrice(width, height) : size?.price;
+      const price = amount == null ? t("canvasRequest") : `${sizeId === "custom" || size?.estimated ? `${t("canvasEstimate")} ` : ""}${amount.toLocaleString("en-IE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 })}`;
+      caption.textContent = width && height ? `${width} × ${height} cm · ${shapeLabel} · ${price}` : shapeLabel;
+    }
   }
 
   /**
@@ -932,7 +976,7 @@ export function initBackgroundSelection(): void {
 
     processingFile = file;
 
-    elements.previewFeedback.textContent = "Preparing your background preview…";
+    elements.previewFeedback.textContent = t("bgPreparing");
 
     try {
       // Calls src/services/backgroundRemoval.ts
@@ -1025,6 +1069,7 @@ export function initBackgroundSelection(): void {
       button.classList.toggle("is-selected", selected);
 
       button.setAttribute("aria-pressed", String(selected));
+      button.closest(".background-option-card")?.classList.toggle("is-selected", selected);
     });
 
     swatches.forEach((button) => {
@@ -1040,6 +1085,8 @@ export function initBackgroundSelection(): void {
     elements.referencePanel.hidden = isUsingExamplePhotos() ||
       backgroundSelection.preference !== "personal";
 
+    const restriction = document.getElementById("background-multi-restriction");
+    if (restriction) restriction.hidden = atelierState.portrait.subjects.length <= 1;
     elements.preview.dataset.tone = backgroundSelection.tone;
     updateGuidedAdvice();
   }
@@ -1048,6 +1095,8 @@ export function initBackgroundSelection(): void {
    * Display the uploaded scenery thumbnail.
    */
   function renderSceneryUpload(): void {
+    const choose = document.getElementById("background-choose-photo");
+    if (choose) choose.hidden = Boolean(sceneryUrl);
     if (!sceneryUrl) {
       elements.uploadPreview.hidden = true;
 
@@ -1189,7 +1238,7 @@ export function initBackgroundSelection(): void {
           blurredImage.hidden = true;
           if (file && !reconstructionFailed.has(file)) {
             elements.previewFeedback.textContent =
-              "Preparing the softened background…";
+              t("bgPreparingSoft");
           }
         }
         break;
@@ -1215,11 +1264,11 @@ export function initBackgroundSelection(): void {
       !reconstructedScenes.has(file) &&
       !reconstructionFailed.has(file);
     elements.previewFeedback.textContent = waitingForScene
-      ? "Preparing the softened background…"
+      ? t("bgPreparingSoft")
       : mode === "softened" && file && reconstructionFailed.has(file)
       ? "We couldn't rebuild the scenery for this photograph. Showing the original."
       : mode === "personal" && !sceneryUrl
-      ? "Add a scenery photograph to preview your background."
+      ? t("bgAddPhoto")
       : "";
 
     updateComposition();
@@ -1262,6 +1311,8 @@ export function initBackgroundSelection(): void {
   /**
    * Validate and store the uploaded scenery.
    */
+  document.getElementById("background-choose-photo")?.addEventListener("click", () => elements.photoInput.click());
+  document.getElementById("background-replace-photo")?.addEventListener("click", () => elements.photoInput.click());
   elements.photoInput.addEventListener("change", () => {
     if (isUsingExamplePhotos()) {
       elements.photoInput.value = "";
@@ -1275,7 +1326,7 @@ export function initBackgroundSelection(): void {
 
     if (!ACCEPTED_IMAGE_TYPES.has(file.type)) {
       elements.uploadFeedback.textContent =
-        "Please choose a JPG, PNG or WebP photograph.";
+        t("bgTypeError");
 
       elements.photoInput.value = "";
       return;
@@ -1283,7 +1334,7 @@ export function initBackgroundSelection(): void {
 
     if (file.size > MAX_IMAGE_SIZE) {
       elements.uploadFeedback.textContent =
-        "The photograph must be 15 MB or smaller.";
+        t("bgSizeError");
 
       elements.photoInput.value = "";
       return;
@@ -1292,7 +1343,7 @@ export function initBackgroundSelection(): void {
     backgroundSelection.photo = file;
     persistBackground();
 
-    elements.uploadFeedback.textContent = "Background photograph added.";
+    elements.uploadFeedback.textContent = "";
 
     render();
   });
@@ -1461,18 +1512,16 @@ export function initBackgroundSelection(): void {
           ? backgroundSelection.backgroundY
           : 0;
       elements.notesInput.value = backgroundSelection.notes;
-      const notesDetails = elements.notesInput.closest<HTMLDetailsElement>(
-        ".background-notes-details",
-      );
-      if (notesDetails && backgroundSelection.notes.trim()) {
-        notesDetails.open = true;
-      }
       render();
     } catch {
       elements.uploadFeedback.textContent =
         "We couldn't restore your previous background selection.";
     }
   })();
+
+  document.addEventListener("atelier:language-changed", () => {
+    if (!document.getElementById("background-screen")?.hidden) render();
+  });
 
   // Initialise with the current photograph.
   render();
