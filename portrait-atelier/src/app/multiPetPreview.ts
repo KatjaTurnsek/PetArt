@@ -292,7 +292,7 @@ export function drawMultiPetComposition(width: number, height: number): HTMLCanv
     const image = cutout.image;
     const scale = canvas.height * BASE_HEIGHT / image.height * subject.scale;
     drawGroundShadow(ctx, image, subject.position.x * canvas.width,
-      subject.position.y * canvas.height, scale);
+      subject.position.y * canvas.height, scale, subject.id);
   }
   for (const subject of ordered) {
     const cutout = cache.get(subject.id);

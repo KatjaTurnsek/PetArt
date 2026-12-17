@@ -203,32 +203,32 @@ export function initBackgroundSelection(): void {
   const studioPreview = document.querySelector<HTMLElement>(".background-studio-preview");
   const adjustmentsArea = document.querySelector<HTMLElement>(".background-adjustments-area");
   const fineTuneDone = document.querySelector<HTMLButtonElement>("#background-finetune-done");
-  const mobileAdjustment = window.matchMedia("(max-width: 899px)");
   const previewAnchor = document.createComment("Background preview position");
   studioPreview?.before(previewAnchor);
 
-  /** Reuse the live preview, keeping it visible beside mobile fine-tuning controls. */
+  /** Reuse the live preview, keeping it visible during fine-tuning at every viewport. */
   function syncAdjustmentLayout(scrollToControls = false): void {
     if (!studioPreview || !adjustmentsArea || !fineTune) return;
-    const compact = mobileAdjustment.matches && fineTune.open && !fineTune.hidden;
+    const compact = fineTune.open && !fineTune.hidden;
     const wasCompact = adjustmentsArea.classList.contains("is-adjusting");
     if (compact === wasCompact) return;
     adjustmentsArea.classList.toggle("is-adjusting", compact);
     if (compact) {
-      adjustmentsArea.prepend(studioPreview);
-      if (scrollToControls) adjustmentsArea.scrollIntoView({ block: "start" });
+      const controls = fineTune.querySelector(".background-finetune-controls");
+      if (controls) controls.before(studioPreview);
+      if (scrollToControls) fineTune.scrollIntoView({ block: "start" });
     } else {
       previewAnchor.after(studioPreview);
-      if (scrollToControls && mobileAdjustment.matches) {
+      if (scrollToControls) {
         fineTune.scrollIntoView({ block: "nearest" });
       }
     }
   }
 
   fineTune.addEventListener("toggle", () => syncAdjustmentLayout(true));
-  mobileAdjustment.addEventListener("change", () => syncAdjustmentLayout());
   fineTuneDone?.addEventListener("click", () => {
     fineTune.open = false;
+    syncAdjustmentLayout();
     fineTune.querySelector("summary")?.focus({ preventScroll: true });
   });
 

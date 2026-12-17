@@ -1,8 +1,8 @@
 import { atelierState } from "./atelierState";
 import { backgroundSelection } from "../screens/backgroundSelection";
-import { hasGroundShadow } from "./groundShadow";
+import { hasGroundShadow, getGroundShadowSettings } from "./groundShadow";
 
-const COMPOSITION_PREVIEW_VERSION = 2;
+const COMPOSITION_PREVIEW_VERSION = 3;
 
 /**
  * Identifies the choices used to generate a portrait preview.
@@ -53,6 +53,7 @@ export function getCompositionPreviewSignature(): string {
             rotation: subject.rotation,
             layer: subject.layer,
             groundShadow: hasGroundShadow(subject.id),
+            shadowSettings: getGroundShadowSettings(subject.id),
         })),
 
         background: {

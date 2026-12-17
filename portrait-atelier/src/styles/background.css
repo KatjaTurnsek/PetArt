@@ -829,3 +829,52 @@
     row-gap: 12px;
   }
 }
+
+/* Shared compact adjustment behaviour, matching Canvas on desktop and mobile. */
+.background-screen .background-adjustments-area.is-adjusting > .background-studio-preview { position:sticky; top:0; z-index:5; background:var(--paper); padding:8px 0 12px; }
+.background-screen .is-adjusting .background-preview-frame { padding:8px; }
+.background-screen .is-adjusting .background-preview-canvas { width:min(100%, calc(25vh * var(--background-aspect,.8))); width:min(100%, calc(25svh * var(--background-aspect,.8))); }
+.background-screen .is-adjusting .background-preview-caption { padding-top:8px; gap:4px; font-size:12px; }
+.background-screen .is-adjusting .background-finetune-done { display:flex; justify-content:center; min-height:44px; width:100%; }
+.background-screen .is-adjusting .background-finetune-controls { gap:10px; padding-block:10px; }
+.background-screen .is-adjusting .background-control-group:has(> input[type="range"]) { grid-template-columns:minmax(0,1fr) minmax(64px,1.5fr); align-items:center; gap:4px 10px; }
+.background-screen .is-adjusting .background-control-group:has(> input[type="range"]) > label { flex-wrap:wrap; font-size:13px; }
+.background-screen .is-adjusting .background-control-group > input[type="range"] { width:100%; min-width:0; min-height:44px; }
+.background-screen .is-adjusting .background-range-ends { grid-column:1/-1; }
+.background-screen .is-adjusting .background-finetune-controls :is(button,input):focus { scroll-margin-top:38vh; }
+@media (min-width:900px) {
+  .background-screen .background-studio:has(.is-adjusting) { grid-template-areas:"adjustments intro" "adjustments options"; grid-template-rows:auto 1fr; }
+  .background-screen .is-adjusting .background-preview-canvas { width:min(100%, calc(30svh * var(--background-aspect,.8))); }
+  .background-screen .is-adjusting .background-preview-title { margin-bottom:8px; }
+}
+
+/* Focused background editing: the live preview never overlays the controls. */
+.background-screen .background-studio:has(.is-adjusting) {
+  grid-template-areas: "adjustments intro" "adjustments options";
+  grid-template-rows: auto 1fr;
+  row-gap: 12px;
+}
+.background-screen:has(.is-adjusting) > .step-navigation { display: none !important; }
+.background-screen .is-adjusting .background-finetune > .background-studio-preview {
+  position: static;
+  margin: 0 14px 8px;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0;
+  background: transparent;
+}
+.background-screen .is-adjusting .background-preview-title { display: none; }
+.background-screen .is-adjusting .background-finetune-controls {
+  max-height: max(160px, calc(65vh - 120px));
+  max-height: max(160px, calc(65svh - 120px));
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding-inline: 3px;
+}
+.background-screen .is-adjusting .background-finetune-controls :is(button,input):focus { scroll-margin-top: 8px; }
+@media (max-width: 899px) {
+  .background-screen .background-studio:has(.is-adjusting) { grid-template-areas: "adjustments"; grid-template-rows: auto; row-gap: 0; }
+  .background-screen .background-studio:has(.is-adjusting) > :not(.background-adjustments-area) { display: none !important; }
+}

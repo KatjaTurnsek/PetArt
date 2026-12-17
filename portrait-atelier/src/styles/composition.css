@@ -748,3 +748,65 @@
   .canvas-screen .size-preview-canvases.is-single-view .size-preview-item figcaption { flex-direction: column; align-items: center; gap: 8px; }
   .canvas-screen .canvas-preview-instruction { margin: 0; }
 }
+
+/* Optional per-pet shadow adjustments: keep the normal arrangement UI compact. */
+.canvas-screen .multi-pet-shadow-details { border:1px solid var(--line); border-radius:3px; padding:0 12px; margin:0 0 12px; color:var(--ink); font-size:14px; }
+.canvas-screen .multi-pet-shadow-details[hidden] { display:none; }
+.canvas-screen .multi-pet-shadow-details summary { cursor:pointer; min-height:44px; padding:12px 0; box-sizing:border-box; font-weight:400; }
+.canvas-screen .multi-pet-shadow-details input[type="range"] { min-height:24px; }
+.canvas-screen .multi-pet-shadow-details button { margin:12px 0 4px; min-height:44px; }
+
+/* Shadow fine-tuning: compact controls and the existing live composition. */
+.canvas-screen .multi-pet-shadow-details { overflow: visible; }
+.canvas-screen .multi-pet-shadow-details summary { display:flex; align-items:center; justify-content:space-between; list-style:none; }
+.canvas-screen .multi-pet-shadow-details summary::-webkit-details-marker { display:none; }
+.canvas-screen .multi-pet-shadow-details summary::after { content:""; width:8px; height:8px; border-right:1px solid currentColor; border-bottom:1px solid currentColor; transform:rotate(45deg); margin-right:4px; }
+.canvas-screen .multi-pet-shadow-details[open] summary::after { transform:rotate(225deg); }
+.canvas-screen .multi-pet-shadow-details .multi-pet-slider { margin-top:8px; gap:0 6px; }
+.canvas-screen .multi-pet-shadow-details .multi-pet-slider input { margin-block:0; }
+.canvas-screen .shadow-adjustment-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.canvas-screen .shadow-adjustment-actions .btn { flex:1 1 120px; margin:0; min-height:44px; padding:8px 12px; font-size:14px; font-weight:600; }
+.canvas-screen .shadow-adjustment-done { background:var(--olive); border:1px solid var(--olive); color:var(--white,#fff); }
+.canvas-screen .shadow-adjustment-done:hover { filter:brightness(.92); }
+/* Keep the selected pet's controls and live preview together at every viewport. */
+.canvas-screen .multi-pet-shadow-details[open] { background:var(--field-paper,#fffdf9); scroll-margin-top:12px; }
+.canvas-screen .multi-pet-shadow-details[open] > .size-preview-canvases { position:static; background:var(--field-paper,#fffdf9); padding:8px; margin:0 0 8px; }
+.canvas-screen .multi-pet-shadow-details[open] > .size-preview-canvases .size-preview-item:has(#size-preview-first) { display:none; }
+.canvas-screen .multi-pet-shadow-details[open] > .size-preview-canvases .size-preview-item:has(#size-preview-second) { width:100%; flex:1 1 100%; align-items:center; }
+.canvas-screen .multi-pet-shadow-details[open] #size-preview-second { width:min(100%, calc(25vh * var(--canvas-width,4) / var(--canvas-height,5))) !important; width:min(100%, calc(25svh * var(--canvas-width,4) / var(--canvas-height,5))) !important; height:auto !important; aspect-ratio:var(--canvas-width,4) / var(--canvas-height,5) !important; min-height:0 !important; max-height:none !important; max-width:100% !important; margin-inline:auto; }
+.canvas-screen .multi-pet-shadow-details[open] #size-preview-second::after { display:none; }
+.canvas-screen .multi-pet-shadow-details[open] figcaption { font-size:12px; gap:4px; text-align:center; }
+.canvas-screen .multi-pet-shadow-details[open] .canvas-preview-instruction { display:none; }
+
+.canvas-screen .multi-pet-shadow-details .multi-pet-slider { grid-template-columns:minmax(0, 1fr) minmax(64px, 1.5fr) 44px; align-items:center; gap:8px; min-height:44px; margin:0; }
+.canvas-screen .multi-pet-shadow-details .multi-pet-slider label { grid-column:1; grid-row:1; overflow-wrap:anywhere; }
+.canvas-screen .multi-pet-shadow-details .multi-pet-slider input { grid-column:2; grid-row:1; min-width:0; min-height:44px; }
+.canvas-screen .multi-pet-shadow-details .multi-pet-slider output { grid-column:3; grid-row:1; }
+.canvas-screen .is-shadow-adjusting .canvas-preview-heading { display:none; }
+@media (min-width:900px) {
+  .canvas-screen .multi-pet-shadow-details[open] #size-preview-second { width:min(100%, calc(30svh * var(--canvas-width,4) / var(--canvas-height,5))) !important; }
+}
+
+/* Focused shadow editing: keep the preview in normal flow above a scrollable control region. */
+.canvas-screen .canvas-editor-layout.is-shadow-adjusting {
+  grid-template-areas: "arrange intro" "arrange shape" "arrange sizes";
+  grid-template-rows: auto auto 1fr;
+  row-gap: 20px;
+}
+.canvas-screen .is-shadow-adjusting > .canvas-size-preview,
+.canvas-screen .is-shadow-adjusting .canvas-arrangement > :not(.multi-pet-tools),
+.canvas-screen .is-shadow-adjusting .multi-pet-tools > :not(.multi-pet-shadow-details),
+.canvas-screen:has(.is-shadow-adjusting) > .step-navigation { display: none !important; }
+.canvas-screen .is-shadow-adjusting .multi-pet-shadow-details { margin: 0; }
+.canvas-screen .is-shadow-adjusting .multi-pet-shadow-details > fieldset {
+  max-height: max(160px, calc(65vh - 120px));
+  max-height: max(160px, calc(65svh - 120px));
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: 2px 3px 4px !important;
+}
+.canvas-screen .is-shadow-adjusting .multi-pet-shadow-details > fieldset > .canvas-pet-cards { margin-bottom: 8px; }
+@media (max-width: 899px) {
+  .canvas-screen .canvas-editor-layout.is-shadow-adjusting { grid-template-areas: "arrange"; grid-template-rows: auto; row-gap: 0; }
+  .canvas-screen .is-shadow-adjusting > :not(.canvas-arrangement) { display: none !important; }
+}
