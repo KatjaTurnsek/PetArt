@@ -13,8 +13,6 @@
 .summary-note { color:var(--muted); font-size:13px; line-height:1.7; margin:22px 0 0; }
 .summary-next { margin-top:24px; font-size:14px; line-height:1.7; }
 .summary-screen .step-navigation { margin-top:32px; }
-/* Progress is now seven steps. Keep other navigation styles and mobile rules. */
-.atelier-progress-steps { grid-template-columns:repeat(7,minmax(0,1fr)); }
 @media(max-width:900px) { .summary-layout { grid-template-columns:1fr; } }
 @media(max-width:540px) { .summary-preview-card, .summary-detail-card { padding:16px; } .summary-artwork-preview { padding:20px; } }
 

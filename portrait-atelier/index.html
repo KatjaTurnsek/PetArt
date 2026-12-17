@@ -19,77 +19,213 @@
            ========================================== -->
 
       <header class="atelier-header atelier-container">
-        <a class="atelier-brand" href="/" aria-label="Pet Art with Heart homepage">
-          <span class="atelier-brand-name">Pet Art with Heart</span>
-          <span class="atelier-brand-subtitle">PORTRAIT ATELIER</span>
+        <a
+          class="atelier-brand"
+          href="https://pet-art.net/"
+          data-site-link="home"
+          data-i18n-label="home"
+          aria-label="Pet Art with Heart homepage"
+        >
+          <span class="atelier-brand-name">Portrait Atelier</span>
+          <span class="atelier-brand-subtitle">BY PET ART WITH HEART</span>
         </a>
-
-        <a class="atelier-exit" href="/"> Exit Atelier <span aria-hidden="true">×</span> </a>
+        <div class="atelier-header-actions">
+          <div
+            class="atelier-languages"
+            role="group"
+            data-i18n-label="language"
+            aria-label="Language"
+          >
+            <button
+              type="button"
+              data-language="en"
+              lang="en"
+              aria-label="English"
+              aria-pressed="true"
+            >
+              EN</button
+            ><span aria-hidden="true">/</span
+            ><button
+              type="button"
+              data-language="sv"
+              lang="sv"
+              aria-label="Svenska"
+              aria-pressed="false"
+            >
+              SV</button
+            ><span aria-hidden="true">/</span
+            ><button
+              type="button"
+              data-language="sl"
+              lang="sl"
+              aria-label="Slovenščina"
+              aria-pressed="false"
+            >
+              SL
+            </button>
+          </div>
+          <a
+            class="atelier-exit"
+            data-site-link="home"
+            data-i18n-label="exitFull"
+            aria-label="Exit Atelier"
+            href="https://pet-art.net/"
+            ><span
+              ><span data-i18n="exit">Exit</span
+              ><span class="exit-desktop" data-i18n="exitSuffix"> Atelier</span></span
+            ><i data-lucide="x" aria-hidden="true"></i
+          ></a>
+        </div>
       </header>
-
-      <!-- ==========================================
-     ATELIER PROGRESS NAVIGATION
-     ========================================== -->
-
-      <nav class="atelier-progress atelier-container" aria-label="Atelier progress">
+      <nav
+        class="atelier-progress atelier-container"
+        data-i18n-label="progress"
+        aria-label="Atelier progress"
+      >
         <div class="atelier-progress-heading">
-          <span>Your portrait journey</span>
-          <span id="atelier-progress-status" aria-live="polite"> Step 1 of 7 </span>
+          <div>
+            <span id="atelier-progress-status" aria-live="polite">Step 1 of 7</span
+            ><span id="atelier-current-label">Welcome</span>
+          </div>
+          <button
+            type="button"
+            id="atelier-menu-toggle"
+            aria-label="Show journey stages"
+            aria-expanded="false"
+            aria-controls="atelier-stage-menu"
+          >
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </button>
         </div>
-
-        <div class="atelier-progress-track" aria-hidden="true">
-          <div class="atelier-progress-fill" id="atelier-progress-fill"></div>
-        </div>
-
         <ol class="atelier-progress-steps">
           <li>
             <button
               type="button"
               class="atelier-progress-step is-current"
               data-step="1"
+              data-i18n-label="stage1"
+              aria-label="Welcome"
               aria-current="step"
             >
-              <span class="progress-number">1</span>
-              <span class="progress-label">Welcome</span>
-            </button>
-          </li>
-
-          <li>
-            <button type="button" class="atelier-progress-step" data-step="2">
-              <span class="progress-number">2</span>
-              <span class="progress-label">Photographs</span>
-            </button>
-          </li>
-
-          <li>
-            <button type="button" class="atelier-progress-step" data-step="3">
-              <span class="progress-number">3</span>
-              <span class="progress-label">Canvas</span>
-            </button>
-          </li>
-
-          <li>
-            <button type="button" class="atelier-progress-step" data-step="4">
-              <span class="progress-number">4</span>
-              <span class="progress-label">Background</span>
+              <i data-lucide="heart" aria-hidden="true"></i
+              ><span class="progress-label" data-i18n="stage1">Welcome</span>
             </button>
           </li>
           <li>
-            <button type="button" class="atelier-progress-step" data-step="5">
-              <span class="progress-number">5</span>
-              <span class="progress-label">Frames</span>
+            <button
+              type="button"
+              class="atelier-progress-step"
+              data-step="2"
+              data-i18n-label="stage2"
+              aria-label="Photographs"
+              disabled
+            >
+              <i data-lucide="images" aria-hidden="true"></i
+              ><span class="progress-label" data-i18n="stage2">Photographs</span>
             </button>
           </li>
           <li>
-            <button type="button" class="atelier-progress-step" data-step="6">
-              <span class="progress-number">6</span>
-              <span class="progress-label">Room</span>
+            <button
+              type="button"
+              class="atelier-progress-step"
+              data-step="3"
+              data-i18n-label="stage3"
+              aria-label="Canvas"
+              disabled
+            >
+              <i data-lucide="scaling" aria-hidden="true"></i
+              ><span class="progress-label" data-i18n="stage3">Canvas</span>
             </button>
           </li>
           <li>
-            <button type="button" class="atelier-progress-step" data-step="7">
-              <span class="progress-number">7</span>
-              <span class="progress-label">Review</span>
+            <button
+              type="button"
+              class="atelier-progress-step"
+              data-step="4"
+              data-i18n-label="stage4"
+              aria-label="Background"
+              disabled
+            >
+              <i data-lucide="palette" aria-hidden="true"></i
+              ><span class="progress-label" data-i18n="stage4">Background</span>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="atelier-progress-step"
+              data-step="5"
+              data-i18n-label="stage5"
+              aria-label="Frames"
+              disabled
+            >
+              <i data-lucide="frame" aria-hidden="true"></i
+              ><span class="progress-label" data-i18n="stage5">Frames</span>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="atelier-progress-step"
+              data-step="6"
+              data-i18n-label="stage6"
+              aria-label="Room"
+              disabled
+            >
+              <i data-lucide="armchair" aria-hidden="true"></i
+              ><span class="progress-label" data-i18n="stage6">Room</span>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="atelier-progress-step"
+              data-step="7"
+              data-i18n-label="stage7"
+              aria-label="Review"
+              disabled
+            >
+              <i data-lucide="clipboard-check" aria-hidden="true"></i
+              ><span class="progress-label" data-i18n="stage7">Review</span>
+            </button>
+          </li>
+        </ol>
+        <ol id="atelier-stage-menu" class="atelier-stage-menu" hidden>
+          <li>
+            <button type="button" class="atelier-menu-step" data-menu-step="1" aria-current="step">
+              <span data-i18n="stage1">Welcome</span><i data-lucide="check" aria-hidden="true"></i>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="atelier-menu-step" data-menu-step="2" disabled>
+              <span data-i18n="stage2">Photographs</span
+              ><i data-lucide="check" aria-hidden="true"></i>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="atelier-menu-step" data-menu-step="3" disabled>
+              <span data-i18n="stage3">Canvas</span><i data-lucide="check" aria-hidden="true"></i>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="atelier-menu-step" data-menu-step="4" disabled>
+              <span data-i18n="stage4">Background</span
+              ><i data-lucide="check" aria-hidden="true"></i>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="atelier-menu-step" data-menu-step="5" disabled>
+              <span data-i18n="stage5">Frames</span><i data-lucide="check" aria-hidden="true"></i>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="atelier-menu-step" data-menu-step="6" disabled>
+              <span data-i18n="stage6">Room</span><i data-lucide="check" aria-hidden="true"></i>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="atelier-menu-step" data-menu-step="7" disabled>
+              <span data-i18n="stage7">Review</span><i data-lucide="check" aria-hidden="true"></i>
             </button>
           </li>
         </ol>
@@ -100,55 +236,73 @@
              SCREEN 01 — WELCOME
              ========================================== -->
 
-        <section class="atelier-welcome atelier-container">
+        <section class="atelier-welcome atelier-container" aria-labelledby="welcome-heading">
           <div class="welcome-content">
-            <p class="welcome-eyebrow">A PERSONAL PORTRAIT EXPERIENCE</p>
-
-            <h1>Every portrait begins with a story.</h1>
-
+            <p class="welcome-eyebrow" data-i18n="eyebrow">A personal portrait experience</p>
+            <h1 id="welcome-heading" data-i18n="heading">Every portrait begins with a story.</h1>
             <p class="welcome-description">
-              Let's imagine a beautiful portrait of your companion. Explore your ideas, try
-              different possibilities, and share your vision with me.
+              <span data-i18n="intro">Imagine your companion in a hand-painted portrait.</span>
+              <span class="welcome-description-mobile" data-i18n="introMobile"
+                >Explore your ideas and share your vision with me.</span
+              ><span class="welcome-description-desktop" data-i18n="introDesktop"
+                >Explore sizes, compositions and frames before sharing your ideas with me.</span
+              >
             </p>
-
             <div class="welcome-choices">
-              <button class="selection-card welcome-choice" type="button" data-choice="guided">
-                <span class="choice-icon" aria-hidden="true">♡</span>
-
-                <span class="choice-content">
-                  <strong>Guide me</strong>
-                  <span>I'd love a little help along the way.</span>
-                </span>
-
-                <span class="choice-arrow" aria-hidden="true">→</span>
+              <button
+                class="welcome-choice welcome-choice-primary"
+                type="button"
+                data-choice="guided"
+              >
+                <i data-lucide="heart-handshake" aria-hidden="true"></i>
+                <span class="choice-content"
+                  ><span class="choice-title" data-i18n="guided">Guide me</span
+                  ><span class="choice-description" data-i18n="guidedDesc"
+                    >A little help at each step.</span
+                  ></span
+                >
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
               </button>
-
-              <button class="selection-card welcome-choice" type="button" data-choice="create">
-                <span class="choice-icon" aria-hidden="true">▧</span>
-
-                <span class="choice-content">
-                  <strong>I'll explore on my own</strong>
-                  <span>I have some ideas I'd like to try.</span>
-                </span>
-
-                <span class="choice-arrow" aria-hidden="true">→</span>
+              <button class="welcome-choice" type="button" data-choice="create">
+                <i data-lucide="compass" aria-hidden="true"></i>
+                <span class="choice-content"
+                  ><span class="choice-title" data-i18n="explore">Explore on my own</span
+                  ><span class="choice-description" data-i18n="exploreDesc"
+                    >Try your ideas at your own pace.</span
+                  ></span
+                >
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
               </button>
             </div>
-
-            <p class="welcome-note">
-              No commitment, no payment — just a little creative exploration.
-            </p>
-
-            <a class="welcome-contact" href="/html/contact.html">
-              Prefer to contact me directly?
-            </a>
+            <p class="welcome-note" data-i18n="note">No payment or commitment.</p>
+            <a
+              class="welcome-contact"
+              href="https://pet-art.net/html/contact-pet-portrait-artist.html"
+              data-site-link="contact"
+              data-i18n="contact"
+              >Prefer to contact me directly?</a
+            >
           </div>
-
-          <div class="welcome-artwork" aria-hidden="true">
-            <div class="artwork-placeholder">
-              <span>Your artwork image</span>
-            </div>
-          </div>
+          <figure class="welcome-artwork">
+            <img
+              src="%BASE_URL%images/welcome-maggie-1200.webp"
+              srcset="
+                %BASE_URL%images/welcome-maggie-640.webp   640w,
+                %BASE_URL%images/welcome-maggie-1200.webp 1200w,
+                %BASE_URL%images/welcome-maggie-1600.webp 1600w
+              "
+              sizes="(min-width: 900px) min(48vw, 678px), calc(100vw - 48px)"
+              width="1200"
+              height="800"
+              data-i18n-alt="alt"
+              alt="Close-up of Maggie's oil portrait in progress, with the artist's brush touching her fur"
+              fetchpriority="high"
+            />
+            <figcaption>
+              <span class="welcome-artwork-name">Maggie</span
+              ><span data-i18n="caption">Oil portrait in progress by Katja Turnsek</span>
+            </figcaption>
+          </figure>
         </section>
 
         <!-- ==========================================
@@ -161,91 +315,140 @@
           aria-labelledby="photo-heading"
           hidden
         >
-          <div class="step-header">
-            <span class="step-number">Step 2</span>
-            <h1 id="photo-heading">Who will be in your portrait?</h1>
-            <p>Start with one pet, or bring several together from different photographs.</p>
-
-            <div id="photo-guidance" class="guided-advice" hidden>
-              <h2>A little advice from your artist</h2>
-              <p>
-                Don't worry about finding the perfect photograph. Look for one that captures your
-                pet's personality, expression, or a moment you love.
+          <div class="photo-layout">
+            <div class="photo-options">
+              <h1 id="photo-heading" data-i18n="photoHeading">Who will be in your portrait?</h1>
+              <p class="photo-intro" data-i18n="photoIntro">
+                Start with one pet, or bring several together from different photographs.
               </p>
-              <p>
-                Not sure which photograph would work best? You can share your favourites, and I'll
-                help you choose.
+              <div id="photo-guidance" class="guided-advice" hidden>
+                <h2 data-i18n="photoAdviceTitle">A little advice from your artist</h2>
+                <p data-i18n="photoAdvice">
+                  Don't worry about finding the perfect photograph. Look for one that captures your
+                  pet's personality, expression, or a moment you love.
+                </p>
+                <p data-i18n="photoAdviceMore">
+                  Not sure which photograph would work best? You can share your favourites, and I'll
+                  help you choose.
+                </p>
+              </div>
+              <p id="pet-count-heading" data-i18n="photoHowMany">How many pets?</p>
+              <div class="pet-count-options" role="group" aria-labelledby="pet-count-heading">
+                <button
+                  type="button"
+                  class="pet-count-option is-selected"
+                  data-pet-count="one"
+                  aria-pressed="true"
+                >
+                  <i data-lucide="image" aria-hidden="true"></i
+                  ><span data-i18n="photoOne">One pet</span>
+                </button>
+                <button
+                  type="button"
+                  class="pet-count-option"
+                  data-pet-count="several"
+                  aria-pressed="false"
+                >
+                  <i data-lucide="images" aria-hidden="true"></i
+                  ><span data-i18n="photoSeveral">Several pets</span>
+                </button>
+              </div>
+              <p
+                id="pet-count-feedback"
+                class="pet-count-feedback"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </div>
+            <div class="photo-workspace">
+              <div class="photo-upload">
+                <div class="photo-list-heading" hidden>
+                  <h2 data-i18n="photoYour">Your photographs</h2>
+                  <span id="photo-count-status"></span>
+                </div>
+                <div
+                  id="pet-photo-list"
+                  class="pet-photo-list"
+                  aria-label="Selected pet photographs"
+                  data-i18n-label="photoSelected"
+                  hidden
+                ></div>
+                <label for="pet-photo" class="photo-upload-label">
+                  <i
+                    class="upload-icon photo-icon-empty"
+                    data-lucide="image-plus"
+                    aria-hidden="true"
+                  ></i>
+                  <i class="upload-icon photo-icon-add" data-lucide="plus" aria-hidden="true"></i>
+                  <strong id="photo-upload-title">Choose a photograph</strong>
+                  <span class="photo-upload-instructions">
+                    <span id="photo-upload-description">Select a photo from your device</span>
+                    <span class="photo-drag-note" data-i18n="photoDrag">or drag it here</span>
+                  </span>
+                  <span class="photo-choose btn btn-primary" data-i18n="photoChoose"
+                    >Choose photo</span
+                  >
+                  <span id="photo-format-note" class="photo-formats" data-i18n="photoFormats"
+                    >JPG, PNG or WebP · Max. 15 MB</span
+                  >
+                  <span class="photo-slots" id="photo-slots"></span>
+                </label>
+                <input
+                  type="file"
+                  id="pet-photo"
+                  name="pet-photo"
+                  accept="image/jpeg,image/png,image/webp"
+                  class="visually-hidden"
+                  aria-labelledby="photo-upload-title"
+                  aria-describedby="photo-format-note upload-feedback"
+                />
+                <p
+                  id="photo-formats-added"
+                  class="photo-formats photo-formats-added"
+                  hidden
+                  data-i18n="photoFormatsEach"
+                >
+                  JPG, PNG or WebP · Max. 15 MB per photo
+                </p>
+                <p
+                  class="upload-feedback"
+                  id="upload-feedback"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </div>
+              <p
+                class="photo-assistance-note"
+                id="photo-assistance-note"
+                hidden
+                data-i18n="photoAssistance"
+              >
+                Add one photograph per pet. In the next step, choose a canvas size to arrange them
+                together.
               </p>
+              <div class="photo-alternative">
+                <div class="photo-or"><span data-i18n="photoOr">or</span></div>
+                <p data-i18n="photoNoPhoto">Don't have a photograph ready?</p>
+                <button class="btn btn-secondary" type="button" id="use-example">
+                  <i data-lucide="images" aria-hidden="true"></i
+                  ><span data-i18n="photoExample">Try an example</span
+                  ><i data-lucide="arrow-right" aria-hidden="true"></i>
+                </button>
+                <p class="photo-example-note" data-i18n="photoExampleNote">
+                  Explore the Atelier using a sample photograph.
+                </p>
+              </div>
             </div>
           </div>
-
-          <div class="pet-count-options" role="group" aria-label="Number of pets">
-            <button
-              type="button"
-              class="pet-count-option is-selected"
-              data-pet-count="one"
-              aria-pressed="true"
-            >
-              <strong>One pet</strong>
-              <span>A favourite companion</span>
+          <nav class="step-navigation" aria-label="Step navigation" data-i18n-label="photoNav">
+            <button class="btn btn-secondary" type="button" id="photo-back">
+              <i data-lucide="arrow-left" aria-hidden="true"></i
+              ><span data-i18n="photoBack">Back</span>
             </button>
-            <button
-              type="button"
-              class="pet-count-option"
-              data-pet-count="several"
-              aria-pressed="false"
-            >
-              <strong>Several pets</strong>
-              <span>Bring them together</span>
+            <button class="btn btn-primary" type="button" id="photo-continue">
+              <span data-i18n="photoContinue">Continue</span
+              ><i data-lucide="arrow-right" aria-hidden="true"></i>
             </button>
-          </div>
-
-          <div class="photo-upload">
-            <label for="pet-photo" class="photo-upload-label">
-              <span class="upload-icon" aria-hidden="true">+</span>
-              <strong id="photo-upload-title">Choose a photograph</strong>
-              <span id="photo-upload-description">Tap here to select a photo from your device</span>
-              <span>JPG, PNG or WebP · Maximum 15 MB per photograph</span>
-            </label>
-            <input
-              type="file"
-              id="pet-photo"
-              name="pet-photo"
-              accept="image/jpeg,image/png,image/webp"
-              class="visually-hidden"
-              aria-describedby="upload-feedback"
-            />
-
-            <!-- Kept for compatibility with the original single-photo preview. -->
-            <div class="photo-preview" id="photo-preview" hidden>
-              <img id="photo-preview-image" alt="Your selected pet photograph" />
-              <button type="button" class="btn btn-secondary" id="change-photo">
-                Change photograph
-              </button>
-            </div>
-
-            <div
-              id="pet-photo-list"
-              class="pet-photo-list"
-              aria-label="Selected pet photographs"
-              hidden
-            ></div>
-            <p class="upload-feedback" id="upload-feedback" role="status" aria-live="polite"></p>
-          </div>
-
-          <p class="photo-assistance-note" id="photo-assistance-note" hidden>
-            Add one photograph per pet. In the next step, choose a canvas size to arrange them
-            together.
-          </p>
-
-          <div class="photo-alternative">
-            <p>Don't have a photograph ready?</p>
-            <button class="btn btn-secondary" type="button" id="use-example">Try an example</button>
-          </div>
-
-          <nav class="step-navigation" aria-label="Step navigation">
-            <button class="btn btn-secondary" type="button" id="photo-back">Back</button>
-            <button class="btn btn-primary" type="button" id="photo-continue">Continue</button>
           </nav>
         </section>
 
@@ -1329,6 +1532,19 @@
           </section>
         </section>
       </main>
+      <footer class="atelier-footer atelier-container">
+        <a
+          href="https://pet-art.net/"
+          data-site-link="home"
+          data-i18n-label="home"
+          aria-label="Pet Art with Heart homepage"
+          ><img
+            src="%BASE_URL%images/petart-with-heart-logotype.svg"
+            alt="Pet Art with Heart"
+            width="128"
+        /></a>
+        <p data-i18n="footer">A personal consultation with the artist</p>
+      </footer>
     </div>
 
     <script type="module" src="/src/main.ts"></script>

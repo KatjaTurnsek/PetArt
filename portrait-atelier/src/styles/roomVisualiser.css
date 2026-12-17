@@ -1,5 +1,5 @@
 /* Step 6 — room visualiser. Frame assets are never altered. */
-.atelier-progress-steps {grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+
 .room-screen {padding-bottom:64px}
 .room-layout {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);align-items:start;gap:26px;margin-top:30px}
 .room-view-column,.room-settings {min-width:0}
@@ -34,4 +34,4 @@
 .room-action-row .btn {min-height:42px;padding:8px 12px;font-size:13px}
 .room-perspective-help {font-size:12px;line-height:1.5;margin-top:12px}
 @media(max-width:900px) {.room-layout {grid-template-columns:1fr}.room-settings {order:0}.room-view-column {order:1}.room-choices {grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:650px) {.atelier-progress-steps .progress-label {display:none}.atelier-progress-step {min-height:42px}.room-choices {grid-template-columns:repeat(2,minmax(0,1fr))}.room-layout {gap:16px}.room-action-row .btn {flex:1}}
+@media(max-width:650px) {.room-choices {grid-template-columns:repeat(2,minmax(0,1fr))}.room-layout {gap:16px}.room-action-row .btn {flex:1}}

@@ -1,17 +1,8 @@
-/* ==========================================
-   PHOTOGRAPH UPLOAD — STEP 2
-   ========================================== */
-
-.photo-screen {
-  width: min(100% - 40px, 680px);
-  margin: 60px auto;
-}
-
+/* Shared step layout — also used by the remaining existing screens. */
 .step-header {
   margin-bottom: 32px;
   text-align: center;
 }
-
 .step-number {
   display: block;
   margin-bottom: 12px;
@@ -19,126 +10,15 @@
   font-size: 13px;
   font-weight: 600;
 }
-
 .step-header h1 {
   margin-bottom: 12px;
 }
-
-/* Choose the number of pets before uploading. */
-.pet-count-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 22px;
-}
-
-.pet-count-option {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 7px;
-  min-height: 94px;
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: var(--border-radius);
-  background: var(--white);
-  color: var(--ink);
-  text-align: left;
-  cursor: pointer;
-}
-
-.pet-count-option strong {
-  font-size: 16px;
-}
-.pet-count-option span {
-  color: var(--muted);
-  font-size: 13px;
-}
-.pet-count-option:hover {
-  border-color: var(--olive);
-}
-.pet-count-option.is-selected {
-  border-color: var(--olive);
-  background: var(--field-paper);
-  box-shadow: inset 0 0 0 1px var(--olive);
-}
-
-.photo-upload-label {
-  display: flex;
-  min-height: 220px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 32px;
-  border: 2px dashed var(--line);
-  border-radius: var(--border-radius);
-  background: var(--field-paper);
-  text-align: center;
-  cursor: pointer;
-  transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease;
-}
-
-.photo-upload-label:hover {
-  border-color: var(--olive);
-  background: var(--faq-paper);
-}
-
-.upload-icon {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: var(--wash);
-  color: var(--olive);
-  font-size: 36px;
-}
-
-.photo-upload-label strong {
-  font-size: 17px;
-  font-weight: 600;
-}
-.photo-upload-label > span:last-child {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.upload-feedback {
-  margin-top: 12px;
-  font-size: 14px;
-  text-align: center;
-}
-
-.photo-alternative {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  margin-top: 36px;
-}
-.photo-alternative p {
-  font-size: 14px;
-}
-
 .step-navigation {
   display: flex;
   justify-content: space-between;
   gap: 16px;
   margin-top: 48px;
 }
-
-.photo-upload:focus-within .photo-upload-label,
-.pet-count-option:focus-visible,
-.pet-photo-remove:focus-visible,
-.pet-photo-details input:focus-visible {
-  outline: 3px solid var(--olive);
-  outline-offset: 3px;
-}
-
-/* Keep file inputs accessible without displaying browser-native chrome. */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -150,85 +30,89 @@
   white-space: nowrap;
   border: 0;
 }
+@media (max-width: 480px) {
+  .step-navigation .btn {
+    flex: 1;
+  }
+}
 
-.photo-preview {
+/* Photograph upload and preview primitives. */
+.photo-screen [hidden] {
+  display: none !important;
+}
+.photo-screen .pet-count-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.photo-screen .pet-count-option {
+  display: flex;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: var(--border-radius);
+  color: var(--ink);
+  text-align: left;
+}
+.photo-screen .pet-count-option:hover {
+  border-color: var(--olive);
+}
+.photo-screen .photo-upload-label {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  border-radius: var(--border-radius);
 }
-
-.photo-preview img {
+.photo-screen .photo-upload-label:hover,
+.photo-screen .photo-upload-label.is-dragging {
+  border-color: var(--olive);
+  background: var(--wash);
+}
+.photo-screen .photo-upload:has(#pet-photo:focus-visible) .photo-upload-label {
+  outline: 3px solid var(--olive);
+  outline-offset: 3px;
+}
+.photo-screen .photo-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.photo-screen .photo-preview img {
   display: block;
   max-width: 100%;
   max-height: 450px;
   width: auto;
   height: auto;
   object-fit: contain;
-  border: 1px solid var(--line);
 }
-
-.photo-upload-label.is-dragging {
-  border-color: var(--olive);
-  background: var(--wash);
-}
-
-/* Several pets: clear, compact photo cards. */
-.pet-photo-list {
+.photo-screen .pet-photo-list {
   display: grid;
-  gap: 12px;
-  margin-top: 16px;
 }
-
-.pet-photo-card {
+.photo-screen .pet-photo-card {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
   align-items: start;
-  gap: 16px;
-  padding: 12px;
   border: 1px solid var(--line);
   border-radius: var(--border-radius);
-  background: var(--white);
 }
-
-.pet-photo-card > img {
-  display: block;
-  width: 112px;
-  height: 112px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  object-fit: cover;
-}
-
-.pet-photo-details {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
+.photo-screen .pet-photo-details {
   min-width: 0;
 }
-.pet-photo-details label {
-  font-size: 13px;
-  font-weight: 600;
-}
-.pet-photo-details input {
+.photo-screen .pet-photo-details input {
   width: 100%;
   min-width: 0;
-  padding: 10px 12px;
   border: 1px solid var(--line);
-  border-radius: 5px;
-  background: var(--white);
   color: var(--ink);
   font: inherit;
   font-size: 14px;
 }
-.pet-photo-filename {
+.photo-screen .pet-photo-filename {
   max-width: 100%;
   overflow-wrap: anywhere;
   color: var(--muted);
-  font-size: 12px;
 }
-.pet-photo-remove {
+.photo-screen .pet-photo-remove {
   padding: 0;
   border: 0;
   background: transparent;
@@ -239,91 +123,43 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.photo-assistance-note {
+.photo-screen .photo-assistance-note {
   margin: 14px 0 0;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.6;
 }
-
-/* The hidden attribute must win over layout display rules. */
-.photo-screen [hidden] {
-  display: none !important;
+.photo-screen .photo-alternative {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.photo-screen .upload-feedback {
+  font-size: 14px;
 }
 
-@media (max-width: 480px) {
-  .photo-screen {
-    margin-block: 40px;
-  }
-  .photo-upload-label {
-    min-height: 190px;
-    padding: 24px 18px;
-  }
-  .pet-count-option {
-    min-height: 84px;
-    padding: 12px;
-  }
-  .pet-count-option strong {
-    font-size: 15px;
-  }
-  .pet-count-option span {
-    font-size: 12px;
-  }
-  .pet-photo-card {
-    grid-template-columns: 86px minmax(0, 1fr);
-    gap: 12px;
-  }
-  .pet-photo-card > img {
-    width: 86px;
-    height: 86px;
-  }
-  .step-navigation .btn {
-    flex: 1;
-  }
-}
-
-/* ==========================================
-   PHOTO PREPARATION — PER-PET FEEDBACK
-   ========================================== */
+/* Per-pet preparation status; background processing never blocks another upload. */
 .pet-photo-image-frame,
 .single-photo-image-frame {
   position: relative;
   min-width: 0;
 }
-
-.pet-photo-image-frame > img {
-  display: block;
-  width: 112px;
-  height: 112px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  object-fit: cover;
-}
-
 .single-photo-image-frame {
   display: inline-block;
   max-width: 100%;
 }
-
 .photo-preparation-badge {
   position: absolute;
-  bottom: 7px;
-  left: 7px;
-  right: 7px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 5px 7px;
-  border-radius: 4px;
-  background: rgb(35 35 30 / 82%);
+  padding: 6px;
   color: #fff;
-  font-size: 11px;
   line-height: 1.35;
   text-align: center;
   pointer-events: none;
 }
-
 .photo-preparation-badge[data-status="preparing"]::before {
   content: "";
   width: 10px;
@@ -334,58 +170,457 @@
   border-radius: 50%;
   animation: photo-preparation-spin 0.8s linear infinite;
 }
-
-.photo-preparation-badge[data-status="ready"] {
-  background: rgb(48 72 45 / 88%);
-}
-
-.photo-preparation-badge[data-status="error"] {
-  background: rgb(118 55 39 / 90%);
-}
-
 @keyframes photo-preparation-spin {
   to {
     transform: rotate(360deg);
   }
 }
-
-@media (max-width: 480px) {
-  .pet-photo-image-frame > img {
-    width: 86px;
-    height: 86px;
-  }
-  .pet-photo-image-frame .photo-preparation-badge {
-    font-size: 10px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .photo-preparation-badge::before {
-    animation: none !important;
+    animation: none;
   }
 }
-
-/* Example photograph credits */
-
 .example-photo-credits {
-  margin: 1rem auto 0;
-  max-width: 42rem;
-  color: #766b63;
-  font-size: 0.8rem;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 12px;
   line-height: 1.6;
   text-align: center;
 }
-
 .example-photo-credits a {
   color: inherit;
-  text-decoration: none;
-  border-bottom: 1px solid currentColor;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-
 .example-photo-credits a:hover {
-  color: #a45c3f;
+  color: var(--accent);
 }
 
-.example-photo-credits[hidden] {
+/* Photographs — responsive Atelier workspace, based on the approved Figma frames. */
+.photo-screen {
+  width: min(calc(100% - var(--mobile-padding) * 2), var(--content-width));
+  margin: 0 auto;
+  padding-block: 56px 20px;
+}
+.photo-layout {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+.photo-options h1 {
+  font-size: clamp(30px, 8.5vw, 36px);
+  letter-spacing: -0.025em;
+  margin: 0 0 10px;
+}
+.photo-intro {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+  max-width: 440px;
+}
+#pet-count-heading {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.photo-screen .pet-count-options {
+  gap: 12px;
+  margin: 0;
+}
+.photo-screen .pet-count-option {
+  min-height: 64px;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: transparent;
+  border-color: var(--muted);
+  font-size: 14px;
+}
+.photo-screen .pet-count-option span {
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.photo-screen .pet-count-option svg {
+  width: 23px;
+  height: 23px;
+  flex: none;
+  color: var(--muted);
+  stroke-width: 1;
+}
+.photo-screen .pet-count-option.is-selected {
+  border-color: var(--olive);
+  background: var(--field-paper);
+  box-shadow: inset 0 0 0 1px var(--olive);
+  font-weight: 600;
+}
+.photo-screen .pet-count-option.is-selected svg {
+  color: var(--olive);
+}
+.photo-workspace,
+.photo-options {
+  min-width: 0;
+}
+.photo-screen .photo-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.photo-screen .photo-list-heading {
+  order: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.photo-list-heading h2 {
+  font: 600 18px/1.4 var(--sans);
+}
+#photo-count-status,
+.photo-slots {
+  font-size: 12px;
+  color: var(--muted);
+}
+.photo-screen .photo-upload-label {
+  order: 3;
+  min-height: 230px;
+  gap: 7px;
+  padding: 24px 12px;
+  background: var(--field-paper);
+  border: 2px dashed #aa9d92;
+}
+.photo-screen .upload-icon {
+  width: 30px;
+  height: 30px;
+  background: none;
+  color: var(--olive);
+  border-radius: 0;
+  stroke-width: 1;
+}
+.photo-screen .photo-upload-label strong {
+  font-size: 18px;
+}
+#photo-upload-description {
+  font-size: 14px;
+  color: var(--muted);
+}
+.photo-screen .photo-choose {
+  min-height: 46px;
+  min-width: min(192px, 100%);
+  font-size: 14px;
+  font-weight: 400;
+  margin: 7px 0 3px;
+}
+.photo-screen .photo-formats {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.photo-screen .photo-slots {
+  display: none;
+}
+.photo-screen .photo-upload-label.is-compact {
+  min-height: 66px;
+  flex-direction: row;
+  justify-content: flex-start;
+  padding: 12px 14px;
+  gap: 12px;
+  text-align: left;
+}
+.photo-screen .is-compact .upload-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--muted);
+}
+.photo-screen .is-compact strong {
+  font-size: 15px;
+  font-weight: 400;
+}
+.photo-screen .is-compact .photo-upload-instructions,
+.photo-screen .is-compact .photo-choose,
+.photo-screen .is-compact .photo-formats {
+  display: none;
+}
+.photo-screen .is-compact .photo-slots {
+  display: block;
+  margin-inline-start: auto;
+  text-align: right;
+}
+.photo-screen .pet-photo-list {
+  order: 1;
+  margin: 0;
+  gap: 18px;
+}
+.photo-screen .pet-photo-card {
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 11px;
+  background: var(--field-paper);
+}
+.photo-screen .pet-photo-image-frame > img {
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+.photo-screen .photo-preparation-badge {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-radius: 0;
+  font-size: 12px;
+  background: rgb(53 27 23 / 87%);
+}
+.photo-screen .pet-photo-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px;
+  gap: 4px 12px;
+  align-items: center;
+}
+.photo-screen .pet-photo-details label {
+  grid-column: 1/-1;
+  font-size: 12px;
+  font-weight: 400;
+}
+.photo-screen .pet-photo-details input {
+  grid-column: 1;
+  grid-row: 2;
+  height: 42px;
+  padding: 8px 10px;
+  border-radius: 3px;
+  background: var(--paper);
+}
+.photo-screen .pet-photo-filename {
+  grid-column: 1/-1;
+  font-size: 12px;
+}
+.photo-screen .pet-photo-details .pet-photo-remove {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 42px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+}
+.photo-screen .pet-photo-remove svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1;
+}
+.photo-screen .photo-preview {
+  order: 1;
+}
+.photo-screen .photo-formats-added {
+  order: 4;
+}
+.photo-screen .upload-feedback {
+  order: 5;
+  text-align: left;
+  margin: 0;
+}
+.photo-screen .upload-feedback:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.photo-screen .photo-alternative {
+  margin-top: 22px;
+  gap: 10px;
+}
+.photo-screen .photo-or {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.photo-or::before,
+.photo-or::after {
+  content: "";
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+}
+.photo-screen .photo-alternative p {
+  font-size: 13px;
+  text-align: center;
+}
+.photo-screen .photo-alternative .photo-example-note {
+  font-size: 12px;
+}
+.photo-screen .photo-alternative .btn {
+  border-color: var(--ink);
+  min-height: 46px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.photo-screen .btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  stroke-width: 1;
+}
+.photo-screen .step-navigation {
+  margin-top: 60px;
+}
+.photo-screen .step-navigation .btn {
+  flex: 0 1 auto;
+  min-height: 42px;
+  font-weight: 400;
+  font-size: 14px;
+  padding: 10px 20px;
+}
+.photo-screen #photo-back {
+  background: var(--wash);
+  border-color: transparent;
+}
+.photo-screen .guided-advice {
+  margin: 0 0 24px;
+}
+@media (min-width: 900px) {
+  .photo-screen {
+    padding-block: 62px 20px;
+  }
+  .photo-layout {
+    grid-template-columns: minmax(0, 678fr) minmax(0, 504fr);
+    gap: clamp(40px, 6.8vw, 98px);
+  }
+  .photo-workspace {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .photo-options {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .photo-options h1 {
+    font-size: clamp(36px, 3.8vw, 52px);
+    max-width: 440px;
+  }
+  .photo-intro {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+  .photo-screen .photo-upload-label {
+    min-height: 268px;
+  }
+  .photo-screen .photo-upload-label.is-compact {
+    min-height: 66px;
+  }
+  .photo-screen .pet-photo-card {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+  .photo-screen .pet-photo-details {
+    grid-template-columns: minmax(0, 1fr) 40px;
+  }
+  .photo-screen .step-navigation {
+    margin-top: 52px;
+  }
+}
+@media (max-width: 360px) {
+  .photo-screen .pet-count-option {
+    padding: 8px;
+    gap: 6px;
+  }
+  .photo-screen .pet-photo-card {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .photo-screen .pet-photo-details {
+    gap: 4px 6px;
+  }
+}
+
+.photo-screen .photo-upload-instructions {
+  display: flex;
+  flex-direction: column;
+  color: var(--muted);
+  font-size: 14px;
+}
+.photo-screen .photo-drag-note {
+  display: none;
+}
+.photo-screen .photo-icon-add,
+.photo-screen .is-compact .photo-icon-empty {
+  display: none;
+}
+.photo-screen .is-compact .photo-icon-add {
+  display: block;
+}
+.photo-screen .photo-preparation-badge[data-status="error"] {
+  background: #763727;
+}
+.photo-screen .photo-preview .btn {
+  min-height: 44px;
+}
+.photo-screen .photo-preview .pet-photo-remove {
+  min-height: 44px;
+}
+.photo-screen .pet-photo-details .pet-photo-remove {
+  width: 44px;
+  min-height: 44px;
+}
+.photo-screen .pet-photo-details {
+  grid-template-columns: minmax(0, 1fr) 44px;
+}
+.photo-screen .step-navigation .btn {
+  min-height: 44px;
+}
+@media (min-width: 900px) and (hover: hover) {
+  .photo-screen .photo-drag-note {
+    display: block;
+  }
+}
+
+/* Shared uploaded-photograph card, including single-pet replacement. */
+.photo-screen .pet-photo-change {
+  grid-column: 1/-1;
+  justify-self: start;
+  padding: 8px 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.photo-screen .pet-photo-image-frame > img {
+  display: block;
+}
+.photo-screen .pet-photo-remove:focus-visible,
+.photo-screen .pet-photo-change:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+}
+@media (max-width: 480px) {
+  .photo-screen .photo-preparation-badge {
+    font-size: 10px;
+    padding: 4px 2px;
+  }
+}
+
+/* Pet count selection feedback */
+.pet-count-feedback {
+  margin: 8px 0 0;
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--muted, #75665e);
+}
+
+.pet-count-feedback:empty {
   display: none;
 }

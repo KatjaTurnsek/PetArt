@@ -147,40 +147,6 @@
   }
 }
 
-/* ===== Step 5 layout correction (five-step progress + fully visible artwork) ===== */
-/* The old progress stylesheet allowed a fifth item to wrap. */
-.atelier-progress-steps {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 8px;
-  width: 100%;
-  padding: 0;
-  margin: 16px 0 0;
-  list-style: none;
-}
-.atelier-progress-steps > li {
-  min-width: 0;
-  width: auto;
-  max-width: none;
-  margin: 0;
-}
-.atelier-progress-steps .atelier-progress-step {
-  width: 100%;
-  min-width: 0;
-  max-width: none;
-  height: 100%;
-  padding: 8px 6px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 7px;
-  white-space: nowrap;
-}
-.atelier-progress-steps .progress-label {
-  min-width: 0;
-}
-
 /* Limit by screen height as well as width: a tall portrait must not
    fill the entire viewport and hide its bottom behind the browser edge. */
 /* Reserve outside-frame clearance for EVERY option, including No frame.
@@ -231,26 +197,7 @@
   font-size: 11px;
 }
 
-@media (max-width: 720px) {
-  .atelier-progress-steps {
-    gap: 4px;
-  }
-  .atelier-progress-steps .atelier-progress-step {
-    gap: 4px;
-    padding: 8px 3px;
-  }
-  .atelier-progress-steps .progress-label {
-    font-size: 11px;
-  }
-}
 @media (max-width: 540px) {
-  /* Five circles remain on a single row, with the active step named above. */
-  .atelier-progress-steps .progress-label {
-    display: none;
-  }
-  .atelier-progress-steps .atelier-progress-step {
-    min-height: 42px;
-  }
   .frame-stage {
     width: min(100%, 410px, calc(44dvh * var(--frame-artwork-ratio, 0.8)));
   }

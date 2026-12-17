@@ -93,7 +93,7 @@ async function canvasFromBlob(blob: Blob): Promise<HTMLCanvasElement> {
     const canvas = document.createElement("canvas");
     canvas.width = bitmap.width;
     canvas.height = bitmap.height;
-    const context = canvas.getContext("2d");
+    const context = canvas.getContext("2d", { willReadFrequently: true });
     if (!context) throw new Error("Canvas is unavailable.");
     context.drawImage(bitmap, 0, 0);
     return canvas;
@@ -124,7 +124,7 @@ async function cropCutout(blob: Blob): Promise<HTMLCanvasElement> {
   const cropped = document.createElement("canvas");
   cropped.width = right - left + 1;
   cropped.height = bottom - top + 1;
-  const croppedCtx = cropped.getContext("2d");
+  const croppedCtx = cropped.getContext("2d", { willReadFrequently: true });
   if (!croppedCtx) throw new Error("Canvas is unavailable.");
   croppedCtx.drawImage(
     source, left, top, cropped.width, cropped.height,

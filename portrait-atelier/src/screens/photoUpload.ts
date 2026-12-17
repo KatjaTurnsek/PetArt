@@ -1,7 +1,9 @@
+import { t, type TranslationKey } from "../i18n";
+import { initAtelierIcons } from "../components/atelierIcons";
 import {
-  preloadPetCutouts,
   getPetCutoutStatus,
   type PetCutoutStatus,
+  preloadPetCutouts,
 } from "../app/multiPetPreview";
 import { atelierState, createPortraitSubject } from "../app/atelierState";
 import type { PortraitSubject } from "../app/atelierState";
@@ -18,7 +20,10 @@ const MAX_FILE_SIZE = 15 * 1024 * 1024;
 const MAX_PETS = 3;
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const EXAMPLE_STORAGE_KEY = "atelier-example-photos-v1";
-const EXAMPLE_FILENAMES = new Set(["atelier-example-dog.webp", "atelier-example-cat.webp"]);
+const EXAMPLE_FILENAMES = new Set([
+  "atelier-example-dog.webp",
+  "atelier-example-cat.webp",
+]);
 
 /** Identifies a demonstration session for the future enquiry flow. */
 export function isUsingExamplePhotos(): boolean {
@@ -26,7 +31,9 @@ export function isUsingExamplePhotos(): boolean {
     return (
       localStorage.getItem(EXAMPLE_STORAGE_KEY) === "true" &&
       atelierState.portrait.subjects.length > 0 &&
-      atelierState.portrait.subjects.every((subject) => EXAMPLE_FILENAMES.has(subject.photo.name))
+      atelierState.portrait.subjects.every((subject) =>
+        EXAMPLE_FILENAMES.has(subject.photo.name)
+      )
     );
   } catch {
     return false;
@@ -42,26 +49,32 @@ type UploadMode = "one" | "several";
  */
 export function initPhotoUpload(): void {
   const photoInput = document.querySelector<HTMLInputElement>("#pet-photo");
-  const uploadLabel = document.querySelector<HTMLElement>(".photo-upload-label");
-  const uploadTitle = document.querySelector<HTMLElement>("#photo-upload-title");
-  const uploadDescription = document.querySelector<HTMLElement>("#photo-upload-description");
-  const preview = document.querySelector<HTMLElement>("#photo-preview");
-  const previewImage = document.querySelector<HTMLImageElement>("#photo-preview-image");
-  const changeButton = document.querySelector<HTMLButtonElement>("#change-photo");
+  const uploadLabel = document.querySelector<HTMLElement>(
+    ".photo-upload-label",
+  );
+  const uploadTitle = document.querySelector<HTMLElement>(
+    "#photo-upload-title",
+  );
+  const uploadDescription = document.querySelector<HTMLElement>(
+    "#photo-upload-description",
+  );
   const list = document.querySelector<HTMLElement>("#pet-photo-list");
   const feedback = document.querySelector<HTMLElement>("#upload-feedback");
-  const assistance = document.querySelector<HTMLElement>("#photo-assistance-note");
-  const modeButtons = document.querySelectorAll<HTMLButtonElement>("[data-pet-count]");
-  const exampleButton = document.querySelector<HTMLButtonElement>("#use-example");
+  const assistance = document.querySelector<HTMLElement>(
+    "#photo-assistance-note",
+  );
+  const modeButtons = document.querySelectorAll<HTMLButtonElement>(
+    "[data-pet-count]",
+  );
+  const exampleButton = document.querySelector<HTMLButtonElement>(
+    "#use-example",
+  );
 
   if (
     !photoInput ||
     !uploadLabel ||
     !uploadTitle ||
     !uploadDescription ||
-    !preview ||
-    !previewImage ||
-    !changeButton ||
     !list ||
     !feedback ||
     !assistance ||
@@ -76,9 +89,6 @@ export function initPhotoUpload(): void {
     uploadLabel,
     uploadTitle,
     uploadDescription,
-    preview,
-    previewImage,
-    changeButton,
     list,
     feedback,
     assistance,
@@ -92,18 +102,12 @@ export function initPhotoUpload(): void {
   let exampleFilesPromise: Promise<{ dog: File; cat: File }> | null = null;
 
   // The example prompt and button belong together in the existing markup.
-  const exampleChoice = exampleButton.closest<HTMLElement>(".photo-alternative");
+  const exampleChoice = exampleButton.closest<HTMLElement>(
+    ".photo-alternative",
+  );
   if (!exampleChoice) {
     throw new Error("Example photograph choice container not found");
   }
-
-  // Single-pet previews have a Change button but no Remove action.
-  const removeSingleExample = document.createElement("button");
-  removeSingleExample.type = "button";
-  removeSingleExample.className = "pet-photo-remove";
-  removeSingleExample.textContent = "Remove example pet";
-  removeSingleExample.hidden = true;
-  elements.changeButton.insertAdjacentElement("afterend", removeSingleExample);
 
   /** Keep example status separate from customer-uploaded photographs. */
   function setExampleMode(active: boolean): void {
@@ -121,19 +125,22 @@ export function initPhotoUpload(): void {
   credits.hidden = true;
   credits.append("Example photos: dog by ");
   const dogCredit = document.createElement("a");
-  dogCredit.href = "https://unsplash.com/photos/a-small-dog-wearing-a-green-bandana-_hoAqzp39tk";
+  dogCredit.href =
+    "https://unsplash.com/photos/a-small-dog-wearing-a-green-bandana-_hoAqzp39tk";
   dogCredit.textContent = "Karsten Winegeart";
   dogCredit.target = "_blank";
   dogCredit.rel = "noopener noreferrer";
   credits.append(dogCredit, " and cat by ");
   const catCredit = document.createElement("a");
-  catCredit.href = "https://unsplash.com/photos/orange-and-white-tabby-cat-ng9yenZfeuI";
+  catCredit.href =
+    "https://unsplash.com/photos/orange-and-white-tabby-cat-ng9yenZfeuI";
   catCredit.textContent = "Kabo";
   catCredit.target = "_blank";
   catCredit.rel = "noopener noreferrer";
   credits.append(catCredit, ", and scenery by ");
   const sceneryCredit = document.createElement("a");
-  sceneryCredit.href = "https://unsplash.com/photos/field-of-green-trees--F5ik109zfU";
+  sceneryCredit.href =
+    "https://unsplash.com/photos/field-of-green-trees--F5ik109zfU";
   sceneryCredit.textContent = "Madeleine Wilson";
   sceneryCredit.target = "_blank";
   sceneryCredit.rel = "noopener noreferrer";
@@ -154,66 +161,30 @@ export function initPhotoUpload(): void {
   function updatePreparationBadges(): void {
     const subjects = atelierState.portrait.subjects;
     const labels: Record<PetCutoutStatus, string> = {
-      idle: "Preparing soon…",
-      preparing: "Preparing portrait…",
-      ready: "Ready for your canvas",
-      error: "Preview preparation failed",
+      idle: t("photoIdle"),
+      preparing: t("photoPreparing"),
+      ready: t("photoReady"),
+      error: t("photoError"),
     };
-    for (const badge of Array.from(
-      document.querySelectorAll<HTMLElement>(".photo-preparation-badge")
-    )) {
-      const subject = subjects.find((item) => item.id === badge.dataset.subjectId);
+    for (
+      const badge of Array.from(
+        document.querySelectorAll<HTMLElement>(".photo-preparation-badge"),
+      )
+    ) {
+      const subject = subjects.find((item) =>
+        item.id === badge.dataset.subjectId
+      );
       if (!subject) continue;
       const state = getPetCutoutStatus(subject);
       badge.dataset.status = state;
-      badge.textContent = labels[state];
+      if (badge.textContent !== labels[state]) {
+        badge.textContent = labels[state];
+      }
     }
   }
 
-  /** Update the dashed upload area while one or more pets are processing. */
-  function updateUploadAreaStatus(): void {
-    const subjects = atelierState.portrait.subjects;
-    const activeCount = subjects.filter((subject) => {
-      const status = getPetCutoutStatus(subject);
-      return status === "preparing" || status === "idle";
-    }).length;
-
-    const isVisible = !elements.uploadLabel.hidden && activeCount > 0;
-    uploadAreaStatus.hidden = !isVisible;
-    elements.uploadLabel.classList.toggle("is-preparing-photos", isVisible);
-
-    if (isVisible) {
-      uploadAreaMessage.textContent =
-        activeCount === 1 ? "Preparing your photograph…" : `Preparing ${activeCount} photographs…`;
-    }
-  }
-
-  // Overlay is added to the existing dashed upload area, without changing its markup.
-  const uploadAreaStatus = document.createElement("span");
-  uploadAreaStatus.className = "photo-upload-area-status";
-  uploadAreaStatus.hidden = true;
-  uploadAreaStatus.setAttribute("role", "status");
-  uploadAreaStatus.setAttribute("aria-live", "polite");
-
-  const uploadAreaSpinner = document.createElement("span");
-  uploadAreaSpinner.className = "photo-upload-area-spinner";
-  uploadAreaSpinner.setAttribute("aria-hidden", "true");
-
-  const uploadAreaMessage = document.createElement("span");
-  uploadAreaMessage.className = "photo-upload-area-message";
-
-  const uploadAreaHint = document.createElement("span");
-  uploadAreaHint.className = "photo-upload-area-hint";
-  uploadAreaHint.textContent = "You can continue while we prepare your pets.";
-
-  uploadAreaStatus.append(uploadAreaSpinner, uploadAreaMessage, uploadAreaHint);
-  elements.uploadLabel.append(uploadAreaStatus);
-
-  // Status changes are dispatched by the shared cutout preparation service.
-  document.addEventListener("atelier:cutout-status", () => {
-    updatePreparationBadges();
-    updateUploadAreaStatus();
-  });
+  // Keep the add control available while existing pets are being prepared.
+  document.addEventListener("atelier:cutout-status", updatePreparationBadges);
 
   function clearPreviewUrls(): void {
     for (const url of previewUrls) URL.revokeObjectURL(url);
@@ -250,16 +221,34 @@ export function initPhotoUpload(): void {
         }
       })
       .catch(() => {
-        elements.feedback.textContent =
-          "Your photos are available now, but they couldn't be saved for a future visit.";
+        announce("photoSaveError");
       });
   }
 
-  function announce(message: string): void {
-    elements.feedback.textContent = message;
+  let lastFeedback: { key: TranslationKey; count?: number } | null = null;
+  function announce(key: TranslationKey | "", count?: number): void {
+    lastFeedback = key ? { key, count } : null;
+
+    const petCountFeedback = document.querySelector<HTMLElement>(
+      "#pet-count-feedback",
+    );
+
+    const message = key ? t(key).replace("{count}", String(count ?? "")) : "";
+
+    const isPetCountMessage = key === "photoRemoveExtra";
+
+    if (petCountFeedback) {
+      petCountFeedback.textContent = isPetCountMessage ? message : "";
+    }
+
+    elements.feedback.textContent = isPetCountMessage ? "" : message;
   }
 
-  function makeButton(text: string, className: string, action: () => void): HTMLButtonElement {
+  function makeButton(
+    text: string,
+    className: string,
+    action: () => void,
+  ): HTMLButtonElement {
     const button = document.createElement("button");
     button.type = "button";
     button.className = className;
@@ -279,7 +268,9 @@ export function initPhotoUpload(): void {
 
       const image = document.createElement("img");
       image.src = getPreviewUrl(subject.photo);
-      image.alt = subject.name ? `Photo of ${subject.name}` : `Pet ${index + 1} photograph`;
+      image.alt = subject.name
+        ? t("photoNamedAlt").replace("{name}", subject.name)
+        : t("photoAlt").replace("{count}", String(index + 1));
       const imageFrame = document.createElement("div");
       imageFrame.className = "pet-photo-image-frame";
       imageFrame.append(image, createPreparationBadge(subject.id));
@@ -290,16 +281,21 @@ export function initPhotoUpload(): void {
 
       const label = document.createElement("label");
       label.htmlFor = `pet-name-${subject.id}`;
-      label.textContent = `Pet ${index + 1} · name (optional)`;
+      label.textContent = t("photoNameLabel").replace(
+        "{count}",
+        String(index + 1),
+      );
 
       const nameInput = document.createElement("input");
       nameInput.type = "text";
       nameInput.id = `pet-name-${subject.id}`;
       nameInput.maxLength = 60;
-      nameInput.placeholder = "Pet's name";
+      nameInput.placeholder = t("photoName");
       nameInput.value = subject.name;
-      nameInput.addEventListener("change", () => {
+      nameInput.addEventListener("input", () => {
         subject.name = nameInput.value.trim();
+      });
+      nameInput.addEventListener("change", () => {
         persist();
       });
 
@@ -307,20 +303,48 @@ export function initPhotoUpload(): void {
       filename.className = "pet-photo-filename";
       filename.textContent = subject.photo.name;
 
-      const removeButton = makeButton("Remove pet", "pet-photo-remove", () => {
-        hasLocalEdits = true;
-        atelierState.portrait.subjects = atelierState.portrait.subjects.filter(
-          (entry) => entry.id !== subject.id
-        );
-        synchroniseLegacyPhoto();
-        if (atelierState.portrait.subjects.length === 0) setExampleMode(false);
-        persist();
-        render();
-        document.dispatchEvent(new Event("atelier:subjects-changed"));
-        announce("Photograph removed.");
-      });
+      const removeButton = makeButton(
+        t("photoRemove"),
+        "pet-photo-remove",
+        () => {
+          ++exampleLoadVersion;
+          hasLocalEdits = true;
+          atelierState.portrait.subjects = atelierState.portrait.subjects
+            .filter(
+              (entry) => entry.id !== subject.id,
+            );
+          synchroniseLegacyPhoto();
+          if (atelierState.portrait.subjects.length === 0) {
+            setExampleMode(false);
+          }
+          persist();
+          render();
+          document.dispatchEvent(new Event("atelier:subjects-changed"));
+          announce("photoRemoved");
+          const nextControl = elements.list.querySelector<HTMLButtonElement>(
+            ".pet-photo-remove",
+          );
+          (nextControl ?? elements.photoInput).focus();
+        },
+      );
 
+      removeButton.setAttribute(
+        "aria-label",
+        `${t("photoRemove")} ${index + 1}`,
+      );
+      removeButton.title = t("photoRemove");
+      const trash = document.createElement("i");
+      trash.dataset.lucide = "trash-2";
+      trash.setAttribute("aria-hidden", "true");
+      removeButton.replaceChildren(trash);
       details.append(label, nameInput, filename, removeButton);
+      if (mode === "one") {
+        const change = makeButton(t("photoChange"), "pet-photo-change", () => {
+          elements.photoInput.value = "";
+          elements.photoInput.click();
+        });
+        details.append(change);
+      }
       card.append(details);
       elements.list.append(card);
     }
@@ -337,62 +361,79 @@ export function initPhotoUpload(): void {
     });
 
     elements.photoInput.multiple = mode === "several";
-    elements.assistance.hidden = mode !== "several";
+    elements.assistance.hidden = mode !== "several" || subjects.length > 0;
 
     clearPreviewUrls();
-    elements.previewImage.removeAttribute("src");
     elements.list.replaceChildren();
 
-    const showSinglePreview = mode === "one" && subjects.length === 1;
-    elements.preview.hidden = !showSinglePreview;
-    elements.list.hidden = mode !== "several" || subjects.length === 0;
-    elements.uploadLabel.hidden =
-      showSinglePreview || (mode === "several" && subjects.length >= MAX_PETS);
-
-    if (showSinglePreview) {
-      let frame = elements.preview.querySelector<HTMLElement>(".single-photo-image-frame");
-      if (!frame) {
-        frame = document.createElement("div");
-        frame.className = "single-photo-image-frame";
-        elements.previewImage.before(frame);
-        frame.append(elements.previewImage);
-      }
-      frame.querySelector(".photo-preparation-badge")?.remove();
-      frame.append(createPreparationBadge(subjects[0].id));
-      elements.previewImage.src = getPreviewUrl(subjects[0].photo);
-      elements.previewImage.alt = subjects[0].name
-        ? `Photograph of ${subjects[0].name}`
-        : "Your selected pet photograph";
-    } else if (mode === "several") {
-      renderSubjects(subjects);
-    }
+    const hasSinglePhoto = mode === "one" && subjects.length === 1;
+    elements.list.hidden = subjects.length === 0;
+    elements.uploadLabel.hidden = hasSinglePhoto ||
+      (mode === "several" && subjects.length >= MAX_PETS);
+    elements.photoInput.tabIndex = elements.uploadLabel.hidden ? -1 : 0;
+    elements.photoInput.setAttribute(
+      "aria-describedby",
+      subjects.length
+        ? "photo-formats-added upload-feedback"
+        : "photo-format-note upload-feedback",
+    );
+    renderSubjects(subjects);
 
     updatePreparationBadges();
-    updateUploadAreaStatus();
     const usingExamples = isUsingExamplePhotos();
     credits.hidden = !usingExamples;
-    if (exampleChoice) exampleChoice.hidden = usingExamples;
-    removeSingleExample.hidden = !usingExamples || !showSinglePreview;
+    if (exampleChoice) {
+      exampleChoice.hidden = subjects.length > 0;
+    }
 
-    elements.uploadTitle.textContent =
-      mode === "several"
-        ? subjects.length
-          ? "Add another pet"
-          : "Choose your pets' photographs"
-        : "Choose a photograph";
-    elements.uploadDescription.textContent =
-      mode === "several"
-        ? `Choose up to ${MAX_PETS} photographs, one for each pet`
-        : "Tap here to select a photo from your device";
+    const count = subjects.length;
+    elements.uploadLabel.classList.toggle(
+      "is-compact",
+      count > 0 && mode === "several",
+    );
+    const heading = document.querySelector<HTMLElement>(".photo-list-heading");
+    const countStatus = document.querySelector<HTMLElement>(
+      "#photo-count-status",
+    );
+    const slots = document.querySelector<HTMLElement>("#photo-slots");
+    const formats = document.querySelector<HTMLElement>(".photo-formats-added");
+    if (heading) heading.hidden = count === 0;
+    if (countStatus) {
+      countStatus.textContent = mode === "several"
+        ? t("photoAdded").replace("{count}", String(count))
+        : "";
+    }
+    if (slots) {
+      slots.textContent = count === 2
+        ? t("photoSlot")
+        : t("photoSlots").replace("{count}", String(MAX_PETS - count));
+    }
+    if (formats) formats.hidden = count === 0;
+    elements.uploadTitle.textContent = t(
+      mode === "several" ? count ? "photoAdd" : "photoPickMany" : "photoPick",
+    );
+    elements.uploadDescription.textContent = t(
+      mode === "several" ? "photoManyDesc" : "photoPickDesc",
+    );
+    credits.replaceChildren(
+      t("photoCreditsStart"),
+      dogCredit,
+      t("photoCreditsCat"),
+      catCredit,
+      t("photoCreditsScenery"),
+      sceneryCredit,
+      t("photoCreditsEnd"),
+    );
+    initAtelierIcons();
   }
 
   function validPhoto(file: File): boolean {
     if (!ALLOWED_TYPES.has(file.type)) {
-      announce("Please choose JPG, PNG or WebP photographs.");
+      announce("photoInvalidType");
       return false;
     }
     if (file.size > MAX_FILE_SIZE) {
-      announce("Each photograph must be smaller than 15 MB.");
+      announce("photoInvalidSize");
       return false;
     }
     return true;
@@ -401,7 +442,25 @@ export function initPhotoUpload(): void {
   function handlePhotos(files: File[]): void {
     if (files.length === 0) return;
     if (!files.every(validPhoto)) return;
+    // Validate capacity before discarding example photographs.
+    if (
+      mode === "several" &&
+      files.length > (isUsingExamplePhotos()
+          ? MAX_PETS
+          : MAX_PETS - atelierState.portrait.subjects.length)
+    ) {
+      announce(
+        "photoAvailable",
+        isUsingExamplePhotos()
+          ? MAX_PETS
+          : MAX_PETS - atelierState.portrait.subjects.length,
+      );
+      return;
+    }
     ++exampleLoadVersion;
+    if (exampleButton) {
+      exampleButton.disabled = false;
+    }
     // Uploading the customer's own photographs replaces example animals;
     // the two sources must never be mixed in an enquiry.
     if (isUsingExamplePhotos()) {
@@ -425,11 +484,11 @@ export function initPhotoUpload(): void {
     } else {
       const available = MAX_PETS - atelierState.portrait.subjects.length;
       if (available <= 0) {
-        announce(`You can add up to ${MAX_PETS} pets in this first version.`);
+        announce("photoLimit");
         return;
       }
       if (files.length > available) {
-        announce(`You can add ${available} more ${available === 1 ? "pet" : "pets"}.`);
+        announce("photoAvailable", available);
         return;
       }
       for (const file of files) {
@@ -447,8 +506,9 @@ export function initPhotoUpload(): void {
     preloadPetCutouts();
     announce(
       atelierState.portrait.subjects.length === 1
-        ? "Photograph added successfully."
-        : `${atelierState.portrait.subjects.length} pet photographs added.`
+        ? "photoSuccess"
+        : "photoSuccessMany",
+      atelierState.portrait.subjects.length,
     );
   }
 
@@ -457,9 +517,15 @@ export function initPhotoUpload(): void {
    * a missing asset URL is requested, so checking response.ok is not enough.
    * Support both public/images/examples/ and public/images/ layouts.
    */
-  async function loadExampleFile(filename: string, exampleName: string): Promise<File> {
+  async function loadExampleFile(
+    filename: string,
+    exampleName: string,
+  ): Promise<File> {
     const base = import.meta.env.BASE_URL;
-    const paths = [`${base}images/examples/${filename}`, `${base}images/${filename}`];
+    const paths = [
+      `${base}images/examples/${filename}`,
+      `${base}images/${filename}`,
+    ];
 
     for (const path of paths) {
       const response = await fetch(path);
@@ -471,8 +537,11 @@ export function initPhotoUpload(): void {
 
       // Verify the actual WebP file signature, not just its HTTP MIME type.
       const header = new Uint8Array(await blob.slice(0, 12).arrayBuffer());
-      const signature = Array.from(header, (byte) => String.fromCharCode(byte)).join("");
-      if (!signature.startsWith("RIFF") || signature.slice(8, 12) !== "WEBP") continue;
+      const signature = Array.from(header, (byte) => String.fromCharCode(byte))
+        .join("");
+      if (!signature.startsWith("RIFF") || signature.slice(8, 12) !== "WEBP") {
+        continue;
+      }
 
       // The file must also be decodable before we pass it to the cutout service.
       try {
@@ -515,17 +584,17 @@ export function initPhotoUpload(): void {
     // Switching between guided and independent exploration must not create
     // new subjects or run background removal for examples already selected.
     const currentSubjects = atelierState.portrait.subjects;
-    const requestedNames =
-      mode === "several"
-        ? ["atelier-example-dog.webp", "atelier-example-cat.webp"]
-        : ["atelier-example-dog.webp"];
-    const sameExamplesAlreadySelected =
-      isUsingExamplePhotos() &&
+    const requestedNames = mode === "several"
+      ? ["atelier-example-dog.webp", "atelier-example-cat.webp"]
+      : ["atelier-example-dog.webp"];
+    const sameExamplesAlreadySelected = isUsingExamplePhotos() &&
       currentSubjects.length === requestedNames.length &&
-      currentSubjects.every((subject, index) => subject.photo.name === requestedNames[index]);
+      currentSubjects.every((subject, index) =>
+        subject.photo.name === requestedNames[index]
+      );
 
     if (sameExamplesAlreadySelected) {
-      announce("Your example pets are already selected. Continue exploring the Atelier.");
+      announce("photoExampleAlready");
       render();
       return;
     }
@@ -535,7 +604,7 @@ export function initPhotoUpload(): void {
       existing &&
       !isUsingExamplePhotos() &&
       !window.confirm(
-        "Try example photographs?\n\nThis will replace the photographs you've uploaded with our example pets. You can upload your own photographs again whenever you like.\n\nChoose OK to use examples, or Cancel to keep your photographs."
+        t("photoExampleConfirm"),
       )
     ) {
       return;
@@ -543,7 +612,7 @@ export function initPhotoUpload(): void {
 
     const version = ++exampleLoadVersion;
     if (exampleButton) exampleButton.disabled = true;
-    announce("Loading example photographs…");
+    announce("photoExampleLoading");
 
     try {
       const { dog, cat } = await preloadExampleFiles();
@@ -551,7 +620,9 @@ export function initPhotoUpload(): void {
       if (version !== exampleLoadVersion) return;
 
       hasLocalEdits = true;
-      atelierState.portrait.subjects = files.map((file) => createPortraitSubject(file));
+      atelierState.portrait.subjects = files.map((file) =>
+        createPortraitSubject(file)
+      );
       setExampleMode(true);
       synchroniseLegacyPhoto();
       persist();
@@ -559,19 +630,16 @@ export function initPhotoUpload(): void {
       document.dispatchEvent(new Event("atelier:subjects-changed"));
       preloadPetCutouts();
       announce(
-        files.length === 1
-          ? "Example dog loaded. Explore the Atelier with this sample photograph."
-          : "Example dog and cat loaded. Try arranging them together on a canvas."
+        files.length === 1 ? "photoExampleDog" : "photoExampleBoth",
       );
-    } catch (error: unknown) {
+    } catch {
       if (version === exampleLoadVersion) {
-        const detail = error instanceof Error ? error.message : "An unknown error occurred.";
-        announce(
-          `${detail} Check that the WebP files are in public/images/examples/ (or public/images/). Your existing photographs have not been changed.`
-        );
+        announce("photoExampleError");
       }
     } finally {
-      if (version === exampleLoadVersion && exampleButton) exampleButton.disabled = false;
+      if (version === exampleLoadVersion && exampleButton) {
+        exampleButton.disabled = false;
+      }
     }
   }
 
@@ -579,25 +647,12 @@ export function initPhotoUpload(): void {
     void loadExamplePhotos();
   });
 
-  removeSingleExample.addEventListener("click", () => {
-    if (!isUsingExamplePhotos() || atelierState.portrait.subjects.length !== 1) return;
-    ++exampleLoadVersion;
-    hasLocalEdits = true;
-    atelierState.portrait.subjects = [];
-    setExampleMode(false);
-    synchroniseLegacyPhoto();
-    persist();
-    render();
-    document.dispatchEvent(new Event("atelier:subjects-changed"));
-    announce("Example photograph removed.");
-  });
-
   modeButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const requested = button.dataset.petCount;
       if (requested !== "one" && requested !== "several") return;
       if (requested === "one" && atelierState.portrait.subjects.length > 1) {
-        announce("Remove extra pets before switching to one pet. Your photos are kept safe.");
+        announce("photoRemoveExtra");
         return;
       }
       mode = requested;
@@ -610,7 +665,8 @@ export function initPhotoUpload(): void {
         requested === "several" &&
         isUsingExamplePhotos() &&
         atelierState.portrait.subjects.length === 1 &&
-        atelierState.portrait.subjects[0].photo.name === "atelier-example-dog.webp"
+        atelierState.portrait.subjects[0].photo.name ===
+          "atelier-example-dog.webp"
       ) {
         const version = ++exampleLoadVersion;
         void (async () => {
@@ -621,8 +677,9 @@ export function initPhotoUpload(): void {
               mode !== "several" ||
               !isUsingExamplePhotos() ||
               atelierState.portrait.subjects.length !== 1
-            )
+            ) {
               return;
+            }
 
             hasLocalEdits = true;
             atelierState.portrait.subjects.push(createPortraitSubject(cat));
@@ -631,11 +688,9 @@ export function initPhotoUpload(): void {
             render();
             document.dispatchEvent(new Event("atelier:subjects-changed"));
             preloadPetCutouts();
-            announce("Example dog and cat ready. Try arranging them together.");
-          } catch (error: unknown) {
-            const detail =
-              error instanceof Error ? error.message : "Could not load the example cat.";
-            announce(detail);
+            announce("photoExampleBoth");
+          } catch {
+            announce("photoExampleError");
           }
         })();
       }
@@ -660,12 +715,15 @@ export function initPhotoUpload(): void {
     handlePhotos(Array.from(event.dataTransfer?.files ?? []));
   });
 
-  elements.changeButton.addEventListener("click", () => {
-    elements.photoInput.value = "";
-    elements.photoInput.click();
-  });
-
   document.addEventListener("atelier:photo-screen-opened", render);
+  document.addEventListener(
+    "atelier:photo-restore-error",
+    () => announce("photoRestoreError"),
+  );
+  document.addEventListener("atelier:language-changed", () => {
+    render();
+    if (lastFeedback) announce(lastFeedback.key, lastFeedback.count);
+  });
 
   // Load saved subjects; migrate an older single-photo session if necessary.
   void (async () => {
@@ -689,7 +747,7 @@ export function initPhotoUpload(): void {
       document.dispatchEvent(new Event("atelier:subjects-changed"));
       preloadPetCutouts();
     } catch {
-      announce("We couldn't restore previous photographs. You can choose them again.");
+      announce("photoRestoreError");
     }
   })();
 

@@ -1,4 +1,7 @@
 import "./style.css";
+import { initLanguage, translateProgress } from "./i18n";
+import { initAtelierIcons } from "./components/atelierIcons";
+import { initStageMenu, updateStageMenu } from "./components/atelierStageMenu";
 import "./styles/frameSelection.css";
 import "./styles/roomVisualiser.css";
 import "./styles/canvasDimensions.css";
@@ -55,11 +58,7 @@ function updateProgress(step: number): void {
     "#atelier-progress-status",
   );
 
-  const fill = document.querySelector<HTMLElement>(
-    "#atelier-progress-fill",
-  );
-
-  if (!status || !fill || buttons.length !== TOTAL_STEPS) {
+  if (!status || buttons.length !== TOTAL_STEPS) {
     throw new Error("Atelier progress elements not found");
   }
 
@@ -68,6 +67,7 @@ function updateProgress(step: number): void {
     const isCurrent = buttonStep === step;
     const isCompleted = buttonStep < step;
 
+    button.disabled = buttonStep > furthestVisitedStep;
     button.classList.toggle("is-current", isCurrent);
     button.classList.toggle("is-completed", isCompleted);
 
@@ -78,9 +78,9 @@ function updateProgress(step: number): void {
     }
   });
 
-  status.textContent = `Step ${step} of ${TOTAL_STEPS}`;
+  translateProgress(step);
 
-  fill.style.width = `${(step / TOTAL_STEPS) * 100}%`;
+  updateStageMenu(step, furthestVisitedStep);
 }
 
 /**
@@ -538,6 +538,9 @@ function initNavigation(): void {
  */
 async function startAtelier(): Promise<void> {
   // Navigation
+  initAtelierIcons();
+  initStageMenu();
+  initLanguage();
   initProgressNavigation();
   initNavigation();
 
@@ -624,14 +627,7 @@ async function startAtelier(): Promise<void> {
   try {
     atelierState.portrait.photo = await loadPhoto();
   } catch {
-    const feedback = document.querySelector<HTMLElement>(
-      "#upload-feedback",
-    );
-
-    if (feedback) {
-      feedback.textContent =
-        "We couldn't restore your previous photograph. Please choose it again.";
-    }
+    document.dispatchEvent(new Event("atelier:photo-restore-error"));
   }
 
   // Restore the last visited step.
