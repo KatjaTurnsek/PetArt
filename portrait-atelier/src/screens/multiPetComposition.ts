@@ -7,14 +7,14 @@ import { savePortraitSubjects } from "../app/photoStorage";
 import { preparePetCutout } from "../app/multiPetPreview";
 import {
   drawGroundShadow,
+  getGroundShadowSettings,
   getGroundShadowSprite,
   groundShadowBounds,
-  hasGroundShadow,
-  setGroundShadow,
-  getGroundShadowSettings,
-  setGroundShadowSettings,
-  resetGroundShadowSettings,
   type GroundShadowSettings,
+  hasGroundShadow,
+  resetGroundShadowSettings,
+  setGroundShadow,
+  setGroundShadowSettings,
 } from "../app/groundShadow";
 
 const MIN_SCALE = 0.3;
@@ -86,6 +86,11 @@ export function initMultiPetComposition(): void {
   shadowSummary.textContent = t("canvasShadowAdjust");
   const shadowFields = document.createElement("fieldset");
   shadowFields.style.cssText = "border:0;padding:0;margin:8px 0;min-width:0";
+
+  const shadowLegend = document.createElement("legend");
+  shadowLegend.className = "visually-hidden";
+  shadowLegend.textContent = t("canvasShadowAdjust");
+  shadowFields.append(shadowLegend);
   const shadowControls = ([
     ["offset", "canvasShadowPosition", -15, 15],
     ["intensity", "canvasShadowIntensity", 0, 100],
@@ -95,11 +100,17 @@ export function initMultiPetComposition(): void {
     row.className = "multi-pet-slider";
     const label = document.createElement("label");
     const input = document.createElement("input");
-    input.type = "range"; input.id = `pet-shadow-${key}`;
-    input.min = String(min); input.max = String(max); input.step = "1";
-    label.htmlFor = input.id; label.textContent = t(translation);
-    const output = document.createElement("output"); output.setAttribute("for", input.id);
-    row.append(label, input, output); shadowFields.append(row);
+    input.type = "range";
+    input.id = `pet-shadow-${key}`;
+    input.min = String(min);
+    input.max = String(max);
+    input.step = "1";
+    label.htmlFor = input.id;
+    label.textContent = t(translation);
+    const output = document.createElement("output");
+    output.setAttribute("for", input.id);
+    row.append(label, input, output);
+    shadowFields.append(row);
     input.addEventListener("input", () => {
       if (!selectedId) return;
       const settings = getGroundShadowSettings(selectedId);
@@ -111,11 +122,14 @@ export function initMultiPetComposition(): void {
     return { key, translation, label, input, output };
   });
   const shadowReset = document.createElement("button");
-  shadowReset.type = "button"; shadowReset.className = "btn btn-secondary";
+  shadowReset.type = "button";
+  shadowReset.className = "btn btn-secondary";
   shadowReset.textContent = t("canvasShadowReset");
   shadowReset.addEventListener("click", () => {
     if (!selectedId) return;
-    resetGroundShadowSettings(selectedId); syncShadowControls(selectedId); applyPositions();
+    resetGroundShadowSettings(selectedId);
+    syncShadowControls(selectedId);
+    applyPositions();
   });
   const shadowDone = document.createElement("button");
   shadowDone.type = "button";
@@ -128,8 +142,9 @@ export function initMultiPetComposition(): void {
   shadowDetails.append(shadowSummary, shadowFields);
   function syncShadowControls(id: string): void {
     const settings: GroundShadowSettings = getGroundShadowSettings(id);
-    shadowControls.forEach(({ key,input,output }) => {
-      input.value = String(settings[key]); output.textContent = `${settings[key]}%`;
+    shadowControls.forEach(({ key, input, output }) => {
+      input.value = String(settings[key]);
+      output.textContent = `${settings[key]}%`;
     });
     shadowDetails.hidden = !hasGroundShadow(id) || shadowToggle.disabled;
     if (shadowDetails.hidden) {
@@ -209,7 +224,8 @@ export function initMultiPetComposition(): void {
       }
       img.src = url;
       const name = document.createElement("span");
-      name.textContent = subject.name || t("canvasPet").replace("{count}", String(index + 1));
+      name.textContent = subject.name ||
+        t("canvasPet").replace("{count}", String(index + 1));
       const check = document.createElement("i");
       check.dataset.lucide = "check";
       button.append(img, name, check);
@@ -226,8 +242,16 @@ export function initMultiPetComposition(): void {
     shadowSummary.textContent = t("canvasShadowAdjust");
     shadowReset.textContent = t("canvasShadowReset");
     shadowDone.textContent = t("bgDone");
-    shadowControls.forEach(({label,translation}) => { label.textContent = t(translation); });
-    for (const [button, icon, label] of [[backButton,"send-to-back",t("canvasBehind")],[frontButton,"bring-to-front",t("canvasFront")],[resetButton,"rotate-ccw",t("canvasResetArrangement")]] as const) {
+    shadowControls.forEach(({ label, translation }) => {
+      label.textContent = t(translation);
+    });
+    for (
+      const [button, icon, label] of [
+        [backButton, "send-to-back", t("canvasBehind")],
+        [frontButton, "bring-to-front", t("canvasFront")],
+        [resetButton, "rotate-ccw", t("canvasResetArrangement")],
+      ] as const
+    ) {
       const glyph = document.createElement("i");
       glyph.dataset.lucide = icon;
       button.replaceChildren(glyph, document.createTextNode(label));
@@ -241,7 +265,16 @@ export function initMultiPetComposition(): void {
   const actionRow = document.createElement("div");
   actionRow.className = "multi-pet-actions";
   actionRow.append(backButton, frontButton, resetButton);
-  tools.append(heading, pickerRow, petCards, sizeRow, shadowRow, shadowDetails, actionRow, status);
+  tools.append(
+    heading,
+    pickerRow,
+    petCards,
+    sizeRow,
+    shadowRow,
+    shadowDetails,
+    actionRow,
+    status,
+  );
   elements.existingControls.insertAdjacentElement("afterend", tools);
 
   // Keep the existing live Konva preview; never create a second editor.
@@ -273,7 +306,6 @@ export function initMultiPetComposition(): void {
     shadowSummary.focus({ preventScroll: true });
     shadowSummary.scrollIntoView({ block: "nearest" });
   });
-
 
   let stage: Konva.Stage | null = null;
   let layer: Konva.Layer | null = null;
@@ -456,7 +488,12 @@ export function initMultiPetComposition(): void {
   function setSelected(id: string): void {
     selectedId = id;
     picker.value = id;
-    petCards.querySelectorAll<HTMLButtonElement>("button").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.subjectId === id)));
+    petCards.querySelectorAll<HTMLButtonElement>("button").forEach((button) =>
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.subjectId === id),
+      )
+    );
     const subject = atelierState.portrait.subjects.find((item) =>
       item.id === id
     );
@@ -592,7 +629,10 @@ export function initMultiPetComposition(): void {
     const active = isActive();
     const hasSeveralPets = atelierState.portrait.subjects.length > 1;
     tools.hidden = !hasSeveralPets;
-    if (!hasSeveralPets) { shadowDetails.open = false; syncAdjustmentLayout(); }
+    if (!hasSeveralPets) {
+      shadowDetails.open = false;
+      syncAdjustmentLayout();
+    }
     elements.preview.classList.toggle("is-multi-pet-active", active);
     elements.preview.classList.toggle(
       "is-multi-pet-before-size",
@@ -608,12 +648,15 @@ export function initMultiPetComposition(): void {
     if (!active) {
       if (!hasSeveralPets) renderPetCards();
       if (hasSeveralPets) {
-        status.textContent =
-          t("canvasWaiting");
+        status.textContent = t("canvasWaiting");
         picker.replaceChildren();
         atelierState.portrait.subjects.forEach((subject, index) => {
           picker.add(
-            new Option(subject.name || t("canvasPet").replace("{count}", String(index + 1)), subject.id),
+            new Option(
+              subject.name ||
+                t("canvasPet").replace("{count}", String(index + 1)),
+              subject.id,
+            ),
           );
         });
         picker.disabled = true;
@@ -622,7 +665,10 @@ export function initMultiPetComposition(): void {
         frontButton.disabled = true;
         backButton.disabled = true;
         resetButton.disabled = true;
-        shadowToggle.disabled = true; shadowDetails.hidden = true; shadowDetails.open = false; syncAdjustmentLayout();
+        shadowToggle.disabled = true;
+        shadowDetails.hidden = true;
+        shadowDetails.open = false;
+        syncAdjustmentLayout();
       }
       return;
     }
@@ -633,13 +679,19 @@ export function initMultiPetComposition(): void {
     frontButton.disabled = true;
     backButton.disabled = true;
     resetButton.disabled = true;
-    shadowToggle.disabled = true; shadowDetails.hidden = true; shadowDetails.open = false; syncAdjustmentLayout();
+    shadowToggle.disabled = true;
+    shadowDetails.hidden = true;
+    shadowDetails.open = false;
+    syncAdjustmentLayout();
 
     status.textContent = t("canvasPreparing");
     const subjects = atelierState.portrait.subjects;
     picker.replaceChildren();
     subjects.forEach((subject, index) => {
-      const option = new Option(subject.name || t("canvasPet").replace("{count}", String(index + 1)), subject.id);
+      const option = new Option(
+        subject.name || t("canvasPet").replace("{count}", String(index + 1)),
+        subject.id,
+      );
       picker.add(option);
     });
 
@@ -674,10 +726,17 @@ export function initMultiPetComposition(): void {
     let completed = 0;
     for (const subject of pending) {
       if (currentRequest !== requestId) return;
-      const petName = subject.name || t("canvasPet").replace("{count}", String(subjects.indexOf(subject) + 1));
+      const petName = subject.name ||
+        t("canvasPet").replace(
+          "{count}",
+          String(subjects.indexOf(subject) + 1),
+        );
       setLoading(
         t("canvasPreparingComposition"),
-        t("canvasSeparating").replace("{name}", petName).replace("{current}", String(completed + 1)).replace("{total}", String(pending.length)),
+        t("canvasSeparating").replace("{name}", petName).replace(
+          "{current}",
+          String(completed + 1),
+        ).replace("{total}", String(pending.length)),
         Math.round(completed / pending.length * 100),
       );
       try {
@@ -695,14 +754,19 @@ export function initMultiPetComposition(): void {
         completed++;
         setLoading(
           t("canvasPreparingComposition"),
-          t("canvasPrepared").replace("{current}", String(completed)).replace("{total}", String(pending.length)),
+          t("canvasPrepared").replace("{current}", String(completed)).replace(
+            "{total}",
+            String(pending.length),
+          ),
           Math.round(completed / pending.length * 100),
         );
       } catch {
         if (currentRequest !== requestId) return;
         hideLoading();
-        status.textContent =
-          t("canvasIsolationError").replace("{name}", petName);
+        status.textContent = t("canvasIsolationError").replace(
+          "{name}",
+          petName,
+        );
         return;
       }
     }
@@ -723,7 +787,10 @@ export function initMultiPetComposition(): void {
       : "";
   }
 
-  document.addEventListener("atelier:language-changed", () => { updateToolLabels(); renderPetCards(); });
+  document.addEventListener("atelier:language-changed", () => {
+    updateToolLabels();
+    renderPetCards();
+  });
   picker.addEventListener("change", () => setSelected(picker.value));
   shadowToggle.addEventListener("change", () => {
     if (!selectedId) return;
