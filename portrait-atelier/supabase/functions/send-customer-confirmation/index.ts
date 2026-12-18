@@ -1,6 +1,7 @@
 import "@supabase/functions-js/edge-runtime.d.ts";
 import { withSupabase } from "@supabase/server";
 import nodemailer from "npm:nodemailer@^9";
+import { signatureAttachment } from "../_shared/email/signatureAttachment.ts";
 import { createCustomerConfirmation } from "../_shared/email/customerConfirmation.ts";
 
 /**
@@ -275,6 +276,7 @@ export default {
           subject: email.subject,
           html: email.html,
           text: email.text,
+          attachments: [signatureAttachment],
         });
 
         if (result.accepted.length === 0) {

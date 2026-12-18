@@ -1,0 +1,18 @@
+/* The completed consultation is separate from the seven editable stages. */
+.atelier-progress[hidden], #atelier-main > [hidden] { display: none !important; }
+.confirmation-screen { padding-block: clamp(48px, 7vw, 88px); text-align: center; }
+.confirmation-content { max-width: 640px; margin-inline: auto; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.confirmation-mark { width: 56px; height: 56px; border: 1.5px solid var(--olive); border-radius: 50%; display: grid; place-items: center; color: var(--olive); }
+.confirmation-mark svg { width: 30px; height: 30px; stroke-width: 1.5; }
+.confirmation-content h1 { font: 400 clamp(30px, 4vw, 44px)/1.2 var(--serif); margin: 0; }
+.confirmation-content h1:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; }
+.confirmation-content p { margin: 0; max-width: 490px; font: 400 15px/1.7 var(--sans); }
+.confirmation-content .confirmation-lead { color: var(--muted); font-size: 16px; }
+.confirmation-signature { width: 150px; height: auto; margin-block: 4px; }
+.confirmation-content .confirmation-note { color: var(--muted); font-size: 13px; }
+@media (max-width: 600px) { .confirmation-content { gap: 16px; } .confirmation-content .btn { width: 100%; } }
+
+/* Keep the original wordmark appearance when it starts a new consultation. */
+.confirmation-welcome-action { appearance: none; background: transparent; border: 0; padding: 0; margin: 0; text-align: left; align-items: flex-start; justify-self: start; font: inherit; cursor: pointer; }
+.confirmation-welcome-action:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.confirmation-welcome-action:disabled { cursor: wait; }

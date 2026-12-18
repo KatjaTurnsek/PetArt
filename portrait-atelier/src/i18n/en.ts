@@ -1,4 +1,14 @@
 export const en = {
+  "confirmationWelcome": "Return to Portrait Atelier welcome",
+  "confirmationResetError": "Could not start a new consultation. Please try again.",
+  "confirmationHeading": "Thank you for sharing your story.",
+  "confirmationLead": "Your portrait enquiry and photographs have arrived safely.",
+  "confirmationNext": "I'll personally look through your photographs and ideas and get back to you to discuss the next steps.",
+  "confirmationEmail": "Please look out for a confirmation email in your inbox.",
+  "confirmationWarm": "I'm looking forward to creating something truly meaningful for you.",
+  "confirmationReturn": "Return to Pet Art with Heart",
+  "confirmationNote": "Your enquiry is not a commitment to order.",
+
   "exit": "Exit",
   "exitSuffix": " Atelier",
   "exitFull": "Exit Atelier",

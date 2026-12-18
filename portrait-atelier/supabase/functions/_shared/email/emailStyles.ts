@@ -9,14 +9,14 @@ export const EMAIL_BRAND = {
     name: "Pet Art with Heart",
     website: "https://pet-art.net",
     colors: {
-        background: "#EDE8E0",
-        paper: "#FFFCF8",
-        accent: "#A75B39",
-        heading: "#342D29",
-        body: "#443A34",
-        muted: "#77685F",
-        panel: "#F6F0E9",
-        border: "#E5D8CA",
+        background: "#EDE7DE",
+        paper: "#FAF7F2",
+        accent: "#707330",
+        heading: "#351B17",
+        body: "#351B17",
+        muted: "#75665E",
+        panel: "#EDE7DE",
+        border: "#CFC5B8",
     },
 } as const;
 

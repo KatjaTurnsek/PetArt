@@ -31,6 +31,8 @@ import {
 
 import "./styles/enquiryForm.css";
 import "./styles/portraitSummary.css";
+import "./styles/confirmation.css";
+import { hasCompletedEnquiry, showConfirmation } from "./screens/confirmation";
 
 const TOTAL_STEPS = 7;
 const STORAGE_KEY = "atelier-current-step";
@@ -88,7 +90,7 @@ function updateProgress(step: number): void {
  * All other screens remain in the DOM but are hidden.
  */
 function goToStep(step: number): void {
-  if (!isValidStep(step)) {
+  if (hasCompletedEnquiry() || !isValidStep(step)) {
     return;
   }
 
@@ -551,6 +553,10 @@ async function startAtelier(): Promise<void> {
   initAtelierIcons();
   initStageMenu();
   initLanguage();
+  if (hasCompletedEnquiry()) {
+    showConfirmation();
+    return;
+  }
   initProgressNavigation();
   initNavigation();
 

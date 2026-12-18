@@ -89,9 +89,8 @@ export function createCustomerConfirmation(details: CustomerConfirmationDetails)
 
         <p style="margin-top:28px;">Warm wishes,</p>
 
-        <p style="font-family:Georgia,serif;font-style:italic;
-          font-size:26px;color:${colors.accent};margin:0;">
-          Katja
+        <p style="margin:0;">
+          <img src="cid:katja-signature@pet-art.net" width="150" height="56" alt="Katja Turnsek" style="display:block;width:150px;height:auto;max-width:100%;border:0;">
         </p>
       `
   );

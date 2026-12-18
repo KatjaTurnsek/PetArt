@@ -1,3 +1,5 @@
+import { showConfirmation } from "./confirmation";
+import { backgroundSelection } from "./backgroundSelection";
 import { t } from "../i18n";
 import { atelierState } from "../app/atelierState";
 import {
@@ -469,6 +471,8 @@ export function initEnquiryForm(): void {
       compositionSignature,
     };
 
+    saved.payload.portraitChoices.backgroundNote = backgroundSelection.notes.trim();
+    saved.payload.portraitChoices.backgroundPreference = backgroundSelection.preference;
     saveEnquiryProgress(saved);
 
     return {
@@ -482,6 +486,7 @@ export function initEnquiryForm(): void {
    */
   function finishEnquiry(): void {
     isComplete = true;
+    showConfirmation();
     clearEnquiryProgress();
     progress = null;
 

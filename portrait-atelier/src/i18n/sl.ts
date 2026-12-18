@@ -1,4 +1,14 @@
 export const sl = {
+  "confirmationWelcome": "Nazaj na pozdravno stran Portretnega ateljeja",
+  "confirmationResetError": "Novega posvetovanja ni bilo mogoče začeti. Poskusite znova.",
+  "confirmationHeading": "Hvala, ker ste z menoj delili svojo zgodbo.",
+  "confirmationLead": "Vaše povpraševanje za portret in fotografije sem uspešno prejela.",
+  "confirmationNext": "Osebno bom pregledala vaše fotografije in zamisli ter se vam oglasila glede naslednjih korakov.",
+  "confirmationEmail": "V svojem e-poštnem nabiralniku poiščite potrditveno sporočilo.",
+  "confirmationWarm": "Veselim se, da bom za vas ustvarila nekaj resnično posebnega.",
+  "confirmationReturn": "Nazaj na Pet Art with Heart",
+  "confirmationNote": "Povpraševanje vas ne zavezuje k naročilu.",
+
   "exit": "Izhod",
   "exitSuffix": " iz ateljeja",
   "exitFull": "Izhod iz ateljeja",

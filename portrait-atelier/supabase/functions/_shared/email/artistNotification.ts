@@ -68,6 +68,12 @@ function isSafeUrl(value: string): boolean {
   }
 }
 
+function choiceLabel(value: unknown): string {
+  if (value === null) return "None";
+  if (typeof value !== "string") return displayValue(value);
+  return value.replace(/[-_]+/g, " ").replace(/^./, (letter) => letter.toUpperCase());
+}
+
 function detailRow(label: string, value: string): string {
   const { colors } = EMAIL_BRAND;
 
@@ -131,7 +137,7 @@ function compositionSection(url: string | null): string {
           <table role="presentation"
             cellpadding="0" cellspacing="0">
             <tr>
-              <td style="background:${colors.accent};
+              <td style="background:${colors.heading};
                 border-radius:4px;">
                 <a href="${escapeEmailHtml(url)}"
                   style="display:inline-block;
@@ -166,6 +172,12 @@ export function createArtistNotification(
   const canvas = asRecord(choices.canvas);
   const background = asRecord(choices.background);
   const framing = asRecord(choices.framing);
+  const backgroundPreference = choices.backgroundPreference ?? background.type;
+  const backgroundLabels: Record<string, string> = { original: "Keep original background", softened: "Softened background", blurred: "Softened background", neutral: "Mottled background", personal: "Personal scenery", custom: "Personal scenery" };
+  const backgroundDescription = typeof backgroundPreference === "string" && Object.hasOwn(backgroundLabels, backgroundPreference)
+    ? backgroundLabels[backgroundPreference]
+    : choiceLabel(backgroundPreference);
+  const backgroundNote = typeof choices.backgroundNote === "string" ? choices.backgroundNote.trim() : "";
 
   const subjects = Array.isArray(choices.subjects)
     ? choices.subjects.map(asRecord)
@@ -260,19 +272,19 @@ export function createArtistNotification(
               ${
       detailRow(
         "Canvas shape",
-        displayValue(canvas.shape),
+        choiceLabel(canvas.shape),
       )
     }
               ${
       detailRow(
         "Background",
-        displayValue(background.type),
+        backgroundDescription,
       )
     }
               ${
       detailRow(
         "Frame",
-        displayValue(framing.selectedFrame),
+        choiceLabel(framing.selectedFrame),
       )
     }
               ${
@@ -285,6 +297,8 @@ export function createArtistNotification(
           </td>
         </tr>
       </table>
+
+      ${backgroundNote ? `${sectionHeading("Background notes")}<p style="white-space:pre-wrap;overflow-wrap:anywhere;">${escapeEmailHtml(backgroundNote)}</p>` : ""}
 
       ${sectionHeading("Customer message")}
 
@@ -335,11 +349,12 @@ export function createArtistNotification(
     `Pet names: ${petDescription}`,
     `Number of pets: ${displayValue(choices.numberOfPets)}`,
     `Canvas size: ${canvasSize}`,
-    `Canvas shape: ${displayValue(canvas.shape)}`,
-    `Background: ${displayValue(background.type)}`,
-    `Frame: ${displayValue(framing.selectedFrame)}`,
+    `Canvas shape: ${choiceLabel(canvas.shape)}`,
+    `Background: ${backgroundDescription}`,
+    `Frame: ${choiceLabel(framing.selectedFrame)}`,
     `Artist advice requested: ${displayValue(choices.wantsAdvice)}`,
     "",
+    ...(backgroundNote ? ["BACKGROUND NOTES", backgroundNote, ""] : []),
     "CUSTOMER MESSAGE",
     details.customerMessage || "No message provided.",
     "",

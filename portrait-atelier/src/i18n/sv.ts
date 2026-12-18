@@ -1,4 +1,14 @@
 export const sv = {
+  "confirmationWelcome": "Tillbaka till Porträttateljéns välkomstsida",
+  "confirmationResetError": "Det gick inte att starta en ny konsultation. Försök igen.",
+  "confirmationHeading": "Tack för att du delar din berättelse.",
+  "confirmationLead": "Din porträttförfrågan och dina fotografier har kommit fram.",
+  "confirmationNext": "Jag går personligen igenom dina fotografier och idéer och återkommer till dig för att diskutera nästa steg.",
+  "confirmationEmail": "Håll utkik efter en bekräftelse i din e-post.",
+  "confirmationWarm": "Jag ser fram emot att skapa något verkligt betydelsefullt för dig.",
+  "confirmationReturn": "Tillbaka till Pet Art with Heart",
+  "confirmationNote": "Din förfrågan är inte bindande.",
+
   "exit": "Avsluta",
   "exitSuffix": " ateljén",
   "exitFull": "Avsluta ateljén",
