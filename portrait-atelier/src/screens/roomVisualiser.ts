@@ -404,6 +404,7 @@ export function initRoomVisualiser(): void {
     ui.perspectiveButton.disabled = !hasPortrait;
     if (!editing) selectCorner(null);
     updateGuidedAdvice();
+    document.dispatchEvent(new Event("atelier:room-selection-updated"));
   }
   function quad(): Point[] {
     const w = ui.view.clientWidth;

@@ -523,6 +523,16 @@ function initNavigation(): void {
       goToStep(7);
     });
 
+  // Review shortcuts return to existing steps without clearing choices.
+  document.querySelectorAll<HTMLButtonElement>("[data-review-step]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const step = Number(button.dataset.reviewStep);
+      if (atelierState.currentStep === 7 && step >= 2 && step <= 6 && isValidStep(step)) {
+        goToStep(step);
+      }
+    });
+  });
+
   // Step 7 → Step 6
   document
     .querySelector<HTMLButtonElement>("#summary-back")

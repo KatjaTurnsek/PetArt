@@ -172,3 +172,47 @@
     padding: 1.75rem;
   }
 }
+
+/* Review consultation: same two columns as the portrait workspace. */
+.summary-screen .enquiry-section { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 28px; max-width: none; margin: 28px 0 0; padding: 28px 0 0; background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.summary-screen .enquiry-heading { margin: 0; min-width: 0; }
+.summary-screen .enquiry-heading h2 { font: 400 clamp(28px, 3vw, 38px)/1.25 var(--serif); margin: 0 0 12px; max-width: 16em; }
+.summary-screen .enquiry-heading > p:not(.summary-eyebrow) { font: 400 15px/1.65 var(--sans); max-width: 40ch; }
+.summary-screen .review-signature { width: 200px; max-width: 55%; height: auto; margin: 14px 0 8px; }
+.summary-screen .enquiry-heading .review-artist-caption { font-size: 12px; }
+.summary-screen .enquiry-form { gap: 16px; min-width: 0; }
+.summary-screen .enquiry-fields { gap: 12px; }
+.summary-screen .enquiry-field { gap: 6px; }
+.summary-screen .enquiry-field label { font: 600 14px/1.5 var(--sans); }
+.summary-screen .enquiry-field input:not([type="file"]), .summary-screen .enquiry-field textarea { background: var(--field-paper); border: 1px solid var(--line); border-radius: 3px; padding: 12px; font: 400 15px/1.5 var(--sans); color: var(--ink); min-height: 48px; }
+.summary-screen .enquiry-field textarea { min-height: 110px; }
+.summary-screen .enquiry-field input::placeholder, .summary-screen .enquiry-field textarea::placeholder { color: var(--muted); opacity: 1; }
+.summary-screen .enquiry-field input:focus-visible, .summary-screen .enquiry-field textarea:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+.enquiry-extra-background { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.enquiry-extra-background summary { cursor: pointer; min-height: 44px; padding: 12px 0; font: 400 13px/1.5 var(--sans); color: var(--ink); }
+.enquiry-extra-content { padding-bottom: 12px; }
+.summary-screen .enquiry-included, .summary-screen .enquiry-privacy-note { display: flex; align-items: flex-start; gap: 9px; font: 400 13px/1.5 var(--sans); color: var(--muted); }
+.summary-screen .enquiry-included svg, .summary-screen .enquiry-privacy-note svg { flex: none; width: 18px; height: 18px; color: var(--olive); }
+.summary-screen .enquiry-privacy-note p + p { margin-top: 3px; font-size: 12px; }
+.summary-screen .enquiry-feedback { color: var(--accent); overflow-wrap: anywhere; }
+.summary-screen .enquiry-feedback:empty, .summary-screen .enquiry-actions:has(> button[hidden]) { display: none; }
+.summary-screen .enquiry-actions { display: block; }
+.summary-screen #summary-enquiry { width: 100%; display: flex; justify-content: center; position: relative; padding-inline: 42px; white-space: normal; }
+.summary-screen #summary-enquiry svg { position: absolute; inset-inline-end: 14px; width: 20px; height: 20px; }
+.summary-screen .enquiry-recovery, .summary-screen .enquiry-example-note { background: var(--wash); border: 1px solid var(--line); border-radius: 3px; margin: 0; padding: 16px; }
+.summary-screen .enquiry-recovery p, .summary-screen .enquiry-example-note { color: var(--ink); }
+@media (min-width: 900px) {
+  .summary-screen .enquiry-section { grid-template-columns: var(--workspace-columns); column-gap: var(--workspace-column-gap); }
+}
+@media (max-width: 1100px) and (min-width: 900px) {
+  .summary-screen .enquiry-fields { grid-template-columns: 1fr; }
+}
+@media (max-width: 899px) {
+  .summary-screen .enquiry-section { gap: 24px; }
+  .summary-screen .review-signature { width: 132px; }
+  .summary-screen .enquiry-heading > p:not(.summary-eyebrow) { font-size: 14px; }
+}
+@media (max-width: 640px) {
+  .summary-screen .enquiry-fields { grid-template-columns: 1fr; }
+  .summary-screen .enquiry-field input:not([type="file"]), .summary-screen .enquiry-field textarea { font-size: 16px; }
+}

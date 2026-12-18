@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { atelierState } from "../app/atelierState";
 import {
   createEnquiryPayload,
@@ -91,7 +92,7 @@ export function initEnquiryForm(): void {
     "#enquiry-background-file",
   );
 
-  const backgroundSection = document.querySelector<HTMLElement>(
+  const backgroundSection = document.querySelector<HTMLDetailsElement>(
     "#enquiry-extra-background",
   );
 
@@ -200,7 +201,7 @@ export function initEnquiryForm(): void {
     atelierState.enquiry.email = view.email.value;
     atelierState.enquiry.message = view.message.value;
 
-    view.status.textContent = "Your previous submission can be resumed.";
+    view.status.textContent = t("reviewResumeStatus");
   } else {
     view.name.value = atelierState.enquiry.name;
     view.email.value = atelierState.enquiry.email;
@@ -227,6 +228,9 @@ export function initEnquiryForm(): void {
     view.message.readOnly = locked;
     view.backgroundInput.disabled = locked;
     view.removeBackground.disabled = locked;
+    document.querySelectorAll<HTMLButtonElement>("[data-review-step]").forEach((button) => {
+      button.disabled = locked;
+    });
   }
 
   view.name.addEventListener("input", () => {
@@ -252,6 +256,7 @@ export function initEnquiryForm(): void {
 
     view.fileRow.hidden = file === null;
     view.filename.textContent = file?.name ?? "";
+    if (file) view.backgroundSection.open = true;
   }
 
   function syncExampleMode(): void {
@@ -259,6 +264,8 @@ export function initEnquiryForm(): void {
 
     view.backgroundSection.hidden = usingExamples;
     view.exampleNote.hidden = !usingExamples;
+    const included = document.querySelector<HTMLElement>(".enquiry-included");
+    if (included) included.hidden = usingExamples;
 
     updateFileView();
   }
@@ -272,8 +279,7 @@ export function initEnquiryForm(): void {
 
     void backgroundSave.catch(() => {
       view.backgroundFeedback.textContent =
-        "This photograph could not be saved for recovery. " +
-        "Please try selecting it again.";
+        t("reviewPhotoSaveError");
     });
   }
 
@@ -287,8 +293,7 @@ export function initEnquiryForm(): void {
       }
     } catch {
       view.backgroundFeedback.textContent =
-        "A previously selected background photograph " +
-        "could not be restored.";
+        t("reviewPhotoRestoreError");
     }
   })();
 
@@ -303,7 +308,7 @@ export function initEnquiryForm(): void {
 
     if (!ALLOWED_BACKGROUND_TYPES.has(file.type)) {
       view.backgroundFeedback.textContent =
-        "Please choose a JPG, PNG or WebP photograph.";
+        t("reviewPhotoTypeError");
 
       view.backgroundInput.value = "";
       return;
@@ -311,7 +316,7 @@ export function initEnquiryForm(): void {
 
     if (file.size === 0 || file.size > MAX_BACKGROUND_SIZE) {
       view.backgroundFeedback.textContent =
-        "Please choose a photograph smaller than 15 MB.";
+        t("reviewPhotoSizeError");
 
       view.backgroundInput.value = "";
       return;
@@ -480,10 +485,13 @@ export function initEnquiryForm(): void {
     clearEnquiryProgress();
     progress = null;
 
-    view.status.textContent = "Your enquiry and photographs have been " +
-      "saved successfully.";
+    view.status.textContent = t("reviewSuccess");
 
-    view.submit.textContent = "Enquiry submitted";
+    const label = view.submit.querySelector<HTMLElement>("#summary-enquiry-label");
+    if (label) {
+      label.dataset.i18n = "reviewSubmitted";
+      label.textContent = t("reviewSubmitted");
+    }
   }
 
   /**
@@ -497,7 +505,7 @@ export function initEnquiryForm(): void {
     isCancelling = true;
     updateFormLock();
 
-    view.status.textContent = "Checking your previous enquiry…";
+    view.status.textContent = t("reviewCheckingPrevious");
 
     try {
       const result = await cancelEnquiry(
@@ -515,15 +523,14 @@ export function initEnquiryForm(): void {
       progress = null;
 
       view.status.textContent =
-        "Your portrait choices and photographs are still saved. " +
-        "You can make changes before sending a new enquiry.";
+        t("reviewRestartStatus");
     } catch (error: unknown) {
       const detail = error instanceof EnquiryApiError
         ? error.message
         : "Your enquiry status could not be confirmed. Please try again.";
 
       view.status.textContent = detail +
-        " Your submission progress has been preserved.";
+        ` ${t("reviewProgressPreserved")}`;
     } finally {
       isCancelling = false;
       updateFormLock();
@@ -558,15 +565,13 @@ export function initEnquiryForm(): void {
 
       if (isUsingExamplePhotos()) {
         throw new Error(
-          "Please choose your own pet photographs " +
-            "before sending an enquiry.",
+          t("reviewUseOwnPhotos"),
         );
       }
 
       if (atelierState.portrait.subjects.length === 0) {
         throw new Error(
-          "Please add at least one pet photograph " +
-            "before submitting.",
+          t("reviewAddPhoto"),
         );
       }
 
@@ -583,9 +588,7 @@ export function initEnquiryForm(): void {
         submissionSignature !== getCompositionPreviewSignature()
       ) {
         throw new Error(
-          "Your portrait preview needs updating. " +
-            "Please return to the framing step and click Continue " +
-            "before submitting your enquiry.",
+          t("reviewRefreshPreview"),
         );
       }
 
@@ -609,11 +612,11 @@ export function initEnquiryForm(): void {
       let pendingReferences: PendingReference[];
 
       if (progress) {
-        view.status.textContent = "Checking your saved photographs…";
+        view.status.textContent = t("reviewCheckingPhotos");
 
         pendingReferences = await prepareReferences(progress);
       } else {
-        view.status.textContent = "Preparing your photographs…";
+        view.status.textContent = t("reviewPreparingPhotos");
 
         const prepared = await createProgress(
           submissionSignature,
@@ -644,7 +647,7 @@ export function initEnquiryForm(): void {
       }
 
       if (!saved.enquiry) {
-        view.status.textContent = "Saving your enquiry…";
+        view.status.textContent = t("reviewSaving");
 
         try {
           saved.enquiry = await submitEnquiry(saved.payload);
@@ -680,8 +683,7 @@ export function initEnquiryForm(): void {
           continue;
         }
 
-        view.status.textContent = `Uploading photograph ${index + 1} ` +
-          `of ${pendingReferences.length}…`;
+        view.status.textContent = t("reviewUploadingPhoto").replace("{current}", String(index + 1)).replace("{total}", String(pendingReferences.length));
 
         await uploadReference(
           reference.file,
@@ -698,7 +700,7 @@ export function initEnquiryForm(): void {
         saveEnquiryProgress(saved);
       }
 
-      view.status.textContent = "Preparing your composition preview…";
+      view.status.textContent = t("reviewPreparingPreview");
 
       // Verify that the composition still matches the choices
       // recorded when this submission attempt began.
@@ -717,7 +719,7 @@ export function initEnquiryForm(): void {
         );
       }
 
-      view.status.textContent = "Uploading your composition preview…";
+      view.status.textContent = t("reviewUploadingPreview");
 
       // Upload the verified composition independently
       // of the original reference photographs.
@@ -736,7 +738,7 @@ export function initEnquiryForm(): void {
         );
       }
 
-      view.status.textContent = "Verifying your photographs and composition…";
+      view.status.textContent = t("reviewVerifying");
 
       // Supabase must confirm completion before we show success.
       await completeEnquiry(enquiry);
@@ -745,14 +747,13 @@ export function initEnquiryForm(): void {
     } catch (error: unknown) {
       const detail = error instanceof Error
         ? error.message
-        : "Something went wrong. Please try again.";
+        : t("reviewGenericError");
 
       view.status.textContent = error instanceof EnquiryApiError &&
           error.status === 429
         ? detail
         : progress
-        ? `${detail} Your submission progress has been ` +
-          "preserved. You can retry."
+        ? `${detail} ${t("reviewProgressPreserved")}`
         : detail;
     } finally {
       isSubmitting = false;

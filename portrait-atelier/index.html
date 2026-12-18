@@ -810,64 +810,68 @@
           aria-labelledby="summary-heading"
           hidden
         >
-          <div class="step-header">
-            <span class="step-number">Step 7</span>
-            <h1 id="summary-heading">Your portrait, at a glance</h1>
-            <p>
-              Here's the vision you've created. Take a moment to review your choices before getting
-              in touch.
-            </p>
-          </div>
           <div class="summary-layout">
-            <div class="summary-preview-card">
-              <div
-                class="summary-artwork-preview"
-                id="summary-artwork-preview"
-                aria-label="Your portrait composition and selected frame preview"
-              ></div>
+            <header class="summary-intro">
+              <p class="summary-eyebrow" data-i18n="reviewEyebrow">Your vision, your story</p>
+              <h1 id="summary-heading" data-i18n="reviewHeading">Your portrait, at a glance.</h1>
+              <p class="summary-intro-copy" data-i18n="reviewIntro">A little closer to bringing your vision to life.</p>
+            </header>
+            <div class="summary-preview-column">
+              <h2 class="summary-workspace-heading" data-i18n="reviewConcept">Your portrait concept</h2>
+              <div class="summary-preview-card">
+                <div class="summary-artwork-preview" id="summary-artwork-preview" role="img" data-i18n-label="reviewPreviewLabel" aria-label="Your portrait composition and selected frame preview"></div>
+                <div class="summary-caption"><span id="summary-caption-size">—</span><span id="summary-caption-frame">—</span></div>
+              </div>
+              <p class="summary-note" data-i18n="reviewVisualNote">A visual starting point for your hand-painted portrait.</p>
+              <button type="button" class="summary-room-link" data-review-step="6">
+                <img id="summary-room-thumbnail" src="%BASE_URL%rooms/warm-living-room.webp" alt="" width="104" height="78" />
+                <span class="summary-room-copy"><span class="summary-room-title"><span data-i18n="reviewRoom">View in your room</span><i data-lucide="arrow-right"></i></span><span data-i18n="reviewRoomNote">See your chosen room preview</span></span>
+              </button>
             </div>
             <div class="summary-detail-card">
-              <h2>Your choices</h2>
-              <dl class="summary-details">
-                <div>
-                  <dt>Subjects</dt>
-                  <dd id="summary-pets">—</dd>
-                </div>
-                <div>
-                  <dt>Canvas size</dt>
-                  <dd id="summary-size">—</dd>
-                </div>
-                <div>
-                  <dt>Orientation</dt>
-                  <dd id="summary-shape">—</dd>
-                </div>
-                <div>
-                  <dt>Background</dt>
-                  <dd id="summary-background">—</dd>
-                </div>
-                <div>
-                  <dt>Frame inspiration</dt>
-                  <dd id="summary-frame">—</dd>
-                </div>
-              </dl>
-              <p class="summary-frame-note" id="summary-frame-note">
-                Framing is not included or currently offered.
-              </p>
-              <p class="summary-note">
-                Your choices are a starting point. Your final portrait will be personally composed
-                and painted. Frames shown here are visual inspiration only.
-              </p>
-              <p class="summary-next">
-                Next: share your ideas and contact details for a personal consultation. No order or
-                payment is placed at this stage.
-              </p>
+              <h2 data-i18n="reviewChoices">Your choices</h2>
+              <ul class="summary-details">
+                <li class="summary-choice-row">
+                  <i data-lucide="images" class="summary-choice-icon"></i>
+                  <div class="summary-choice-copy"><span class="summary-choice-label" data-i18n="stage2">Photographs</span><span class="summary-choice-value" id="summary-pets">—</span></div>
+                  <button type="button" class="summary-edit" data-review-step="2" data-i18n-label="reviewEdit2" aria-label="Edit photographs"><i data-lucide="pencil"></i><span data-i18n="reviewEdit">Edit</span></button>
+                </li>
+                <li class="summary-choice-row">
+                  <i data-lucide="scaling" class="summary-choice-icon"></i>
+                  <div class="summary-choice-copy"><span class="summary-choice-label" data-i18n="stage3">Canvas</span><span class="summary-choice-value" id="summary-size">—</span></div>
+                  <button type="button" class="summary-edit" data-review-step="3" data-i18n-label="reviewEdit3" aria-label="Edit canvas"><i data-lucide="pencil"></i><span data-i18n="reviewEdit">Edit</span></button>
+                </li>
+                <li class="summary-choice-row">
+                  <i data-lucide="palette" class="summary-choice-icon"></i>
+                  <div class="summary-choice-copy"><span class="summary-choice-label" data-i18n="stage4">Background</span><span class="summary-choice-value" id="summary-background">—</span></div>
+                  <button type="button" class="summary-edit" data-review-step="4" data-i18n-label="reviewEdit4" aria-label="Edit background"><i data-lucide="pencil"></i><span data-i18n="reviewEdit">Edit</span></button>
+                </li>
+                <li class="summary-choice-row">
+                  <i data-lucide="frame" class="summary-choice-icon"></i>
+                  <div class="summary-choice-copy"><span class="summary-choice-label" data-i18n="reviewFrame">Frame inspiration</span><span class="summary-choice-value" id="summary-frame">—</span></div>
+                  <button type="button" class="summary-edit" data-review-step="5" data-i18n-label="reviewEdit5" aria-label="Edit frame inspiration"><i data-lucide="pencil"></i><span data-i18n="reviewEdit">Edit</span></button>
+                </li>
+              </ul>
+              <div id="summary-background-note-row" class="summary-background-note" hidden>
+                <p data-i18n="reviewBackgroundNote">Background note</p>
+                <p id="summary-background-note"></p>
+              </div>
+              <div class="summary-price">
+                <p data-i18n="reviewPrice">Estimated portrait price</p>
+                <div><strong id="summary-price-value">€ —</strong><span data-i18n="reviewConfirmPrice">To be confirmed</span></div>
+              </div>
+              <p class="summary-frame-note" id="summary-frame-note" data-i18n="frameDisclaimer">For inspiration only. Framing is not available to order.</p>
+              <p class="summary-frame-note" data-i18n="reviewFinalDetails">Final details will be discussed personally.</p>
             </div>
           </div>
           <!-- The enquiry remains on Step 7, below the portrait review. -->
           <section class="enquiry-section" aria-labelledby="enquiry-heading">
             <div class="enquiry-heading">
-              <h2 id="enquiry-heading">Ready to bring your portrait to life?</h2>
-              <p>Share a few details and I'll personally review your ideas and photographs.</p>
+              <p class="summary-eyebrow" data-i18n="reviewCreate">Let's create something special</p>
+              <h2 id="enquiry-heading" data-i18n="reviewEnquiryHeading">Let’s bring your portrait to life.</h2>
+              <p data-i18n="reviewArtistMessage">I'll personally review your photographs and ideas, and help you create a portrait that captures what makes your companion so special.</p>
+              <img class="review-signature" src="%BASE_URL%images/katja-signature.svg" alt="Katja Turnsek" width="200" height="75" />
+              <p class="review-artist-caption" data-i18n="reviewArtistCaption">Artist behind Pet Art with Heart</p>
             </div>
 
             <form id="atelier-enquiry-form" class="enquiry-form" novalidate>
@@ -887,7 +891,7 @@
 
               <div class="enquiry-fields">
                 <div class="enquiry-field">
-                  <label for="enquiry-name">Your name <span aria-hidden="true">*</span></label>
+                  <label for="enquiry-name"><span data-i18n="reviewName">Your name</span> <span aria-hidden="true">*</span></label>
                   <input
                     id="enquiry-name"
                     name="name"
@@ -895,11 +899,11 @@
                     autocomplete="name"
                     maxlength="120"
                     required
-                    placeholder="Your name"
+                    placeholder="Your name" data-i18n-placeholder="reviewName"
                   />
                 </div>
                 <div class="enquiry-field">
-                  <label for="enquiry-email">Email address <span aria-hidden="true">*</span></label>
+                  <label for="enquiry-email"><span data-i18n="reviewEmail">Email address</span> <span aria-hidden="true">*</span></label>
                   <input
                     id="enquiry-email"
                     name="email"
@@ -913,22 +917,23 @@
               </div>
 
               <div class="enquiry-field">
-                <label for="enquiry-message">Anything else you'd like me to know?</label>
+                <label for="enquiry-message" data-i18n="reviewMessage">Anything else? (optional)</label>
                 <textarea
                   id="enquiry-message"
                   name="message"
                   rows="4"
                   maxlength="3000"
-                  placeholder="Your pet's personality, special requests, or an important date…"
+                  placeholder="Your pet’s personality, special wishes or an important occasion…" data-i18n-placeholder="reviewMessagePlaceholder"
                 ></textarea>
-                <p class="enquiry-help">Your portrait choices are already included.</p>
               </div>
 
-              <div id="enquiry-extra-background" class="enquiry-field">
+              <details id="enquiry-extra-background" class="enquiry-extra-background">
+                <summary data-i18n="reviewExtraBackground">Another background photo? (optional)</summary>
+                <div class="enquiry-field enquiry-extra-content">
                 <label for="enquiry-background-file"
-                  >Another background photo? <span class="enquiry-optional">(optional)</span></label
+                   data-i18n="reviewExtraBackgroundLabel">Choose another background photograph</label
                 >
-                <p class="enquiry-help">Add a photo if you have something specific in mind.</p>
+                <p class="enquiry-help" data-i18n="reviewExtraHelp">Add a photo if you have something specific in mind.</p>
                 <input
                   id="enquiry-background-file"
                   name="additional-background"
@@ -939,7 +944,7 @@
                 <div class="enquiry-file-row" id="enquiry-file-row" hidden>
                   <span id="enquiry-file-name"></span>
                   <button type="button" class="btn btn-text" id="enquiry-remove-background">
-                    Remove
+                    <span data-i18n="reviewRemove">Remove</span>
                   </button>
                 </div>
                 <p
@@ -948,37 +953,32 @@
                   role="status"
                   aria-live="polite"
                 ></p>
-              </div>
-              <p id="enquiry-example-note" class="enquiry-example-note" hidden>
+                </div>
+              </details>
+              <p id="enquiry-example-note" class="enquiry-example-note" data-i18n="reviewExample" hidden>
                 You're exploring with example pets. These images won't be submitted as your own
                 references. You can return to Step 2 to add your own photographs before sending a
                 commission enquiry.
               </p>
 
-              <p class="enquiry-privacy-note">
-                Your details and photos will be used to review and respond to your enquiry. No
-                payment is required.
-              </p>
+              <p class="enquiry-included"><i data-lucide="check"></i><span data-i18n="reviewIncluded">Your photos and choices are included.</span></p>
               <section
                 id="enquiry-recovery"
                 class="enquiry-recovery"
                 aria-labelledby="enquiry-recovery-heading"
                 hidden
               >
-                <h3 id="enquiry-recovery-heading">You have an unfinished enquiry</h3>
+                <h3 id="enquiry-recovery-heading" data-i18n="reviewRecoveryHeading">You have an unfinished enquiry</h3>
 
-                <p>
-                  Your progress has been saved. You can resume your enquiry or make changes to your
-                  portrait before submitting again.
-                </p>
+                <p data-i18n="reviewRecoveryNote">Your progress has been saved. You can resume your enquiry or make changes to your portrait before submitting again.</p>
 
                 <div class="enquiry-recovery-actions">
                   <button type="button" id="enquiry-resume" class="btn btn-primary">
-                    Resume my enquiry
+                    <span data-i18n="reviewResume">Resume my enquiry</span>
                   </button>
 
                   <button type="button" id="enquiry-restart" class="btn btn-secondary">
-                    I'd like to make changes
+                    <span data-i18n="reviewRestart">I'd like to make changes</span>
                   </button>
                 </div>
               </section>
@@ -989,13 +989,12 @@
                 aria-live="polite"
               ></p>
               <div class="enquiry-actions">
-                <button class="btn btn-secondary" type="button" id="summary-back">Back</button>
-                <button class="btn btn-primary" type="submit" id="summary-enquiry" disabled>
-                  Send my enquiry →
-                </button>
+                <button class="btn btn-primary" type="submit" id="summary-enquiry" disabled><span id="summary-enquiry-label" data-i18n="reviewSend">Send my portrait enquiry</span><i data-lucide="arrow-right"></i></button>
               </div>
+              <div class="enquiry-privacy-note"><i data-lucide="lock"></i><div><p data-i18n="reviewPrivacy">Private enquiry. No payment or commitment.</p><p data-i18n="reviewPrivacyDetails">Your details are used to respond to your enquiry.</p></div></div>
             </form>
           </section>
+          <nav class="step-navigation" aria-label="Step navigation" data-i18n-label="photoNav"><button class="btn btn-secondary" type="button" id="summary-back"><i data-lucide="arrow-left"></i><span data-i18n="photoBack">Back</span></button></nav>
         </section>
       </main>
       <p id="atelier-startup-error" class="atelier-container" role="alert" hidden></p>

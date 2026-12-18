@@ -37,7 +37,7 @@ export function translateProgress(step: number): void {
 export function setLanguage(next: Language): void {
   language = next;
   document.documentElement.lang = next;
-  const attributes = { "data-i18n": null, "data-i18n-label": "aria-label", "data-i18n-alt": "alt" } as const;
+  const attributes = { "data-i18n": null, "data-i18n-label": "aria-label", "data-i18n-alt": "alt", "data-i18n-placeholder": "placeholder" } as const;
   for (const [marker, attribute] of Object.entries(attributes)) {
     document.querySelectorAll<HTMLElement>(`[${marker}]`).forEach((element) => {
       const key = element.getAttribute(marker) as TranslationKey;

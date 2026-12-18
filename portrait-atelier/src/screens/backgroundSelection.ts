@@ -317,6 +317,7 @@ export function initBackgroundSelection(): void {
           persistBackground();
         }
         render();
+        document.dispatchEvent(new Event("atelier:background-preview-ready"));
       })
       .catch((error: unknown) => {
         if (version !== meadowRequestVersion || !isUsingExamplePhotos()) return;
@@ -441,6 +442,7 @@ export function initBackgroundSelection(): void {
           backgroundSelection.preference === "softened"
         ) {
           render();
+          document.dispatchEvent(new Event("atelier:background-preview-ready"));
         }
       })
       .catch((error: unknown) => {
@@ -480,6 +482,7 @@ export function initBackgroundSelection(): void {
           versions.set(strength, url);
           if (currentBlurFile === file && currentBlurStrength === strength) {
             render();
+            document.dispatchEvent(new Event("atelier:background-preview-ready"));
           }
         })
         .catch(() => {
@@ -613,7 +616,10 @@ export function initBackgroundSelection(): void {
         } of ${subjects.length}…`;
         await preparePetCutout(subjects[i]);
       }
-      if (version === multiRequest) render();
+      if (version === multiRequest) {
+        render();
+        document.dispatchEvent(new Event("atelier:background-preview-ready"));
+      }
     } catch {
       if (version === multiRequest) {
         elements.previewFeedback.textContent =
@@ -998,6 +1004,7 @@ export function initBackgroundSelection(): void {
       failedFile = null;
 
       render();
+      document.dispatchEvent(new Event("atelier:background-preview-ready"));
     } catch {
       if (
         version === processingVersion && atelierState.portrait.photo === file
@@ -1513,6 +1520,7 @@ export function initBackgroundSelection(): void {
           : 0;
       elements.notesInput.value = backgroundSelection.notes;
       render();
+      document.dispatchEvent(new Event("atelier:background-preview-ready"));
     } catch {
       elements.uploadFeedback.textContent =
         "We couldn't restore your previous background selection.";

@@ -1,18 +1,28 @@
 import { atelierState } from "../app/atelierState";
+import { canvasSizes, squareCanvasSizes } from "../app/canvasSizes";
+import { calculateCustomPrice } from "../app/canvasPricing";
 import { createGuidedAdvice } from "../components/guidedAdvice";
 import { isUsingExamplePhotos } from "./photoUpload";
 import { backgroundSelection } from "./backgroundSelection";
 import { drawPictureFrame, type FrameStyle } from "../app/frameRendererV2";
 import { getFramePreviewThickness } from "../app/frameDefinitions";
+import { t, type TranslationKey } from "../i18n";
 
-const FRAME_LABELS: Record<string, string> = {
-  rustic: "Rustic wood",
-  "antique-gold": "Antique gold",
-  "natural-wood": "Natural wood",
-  "soft-white": "Soft white",
-  "dark-walnut": "Dark walnut",
-  "classic-black": "Classic black",
+const FRAME_LABELS: Record<Exclude<FrameStyle, "none">, TranslationKey> = {
+  rustic: "frameRustic",
+  "antique-gold": "frameGold",
+  "natural-wood": "frameNatural",
+  "soft-white": "frameWhite",
+  "dark-walnut": "frameWalnut",
+  "classic-black": "frameBlack",
 };
+
+const BACKGROUND_LABELS = {
+  original: "reviewOriginal",
+  softened: "reviewSoftened",
+  neutral: "bgMottled",
+  personal: "reviewPersonal",
+} as const;
 
 function setText(selector: string, value: string): void {
   const element = document.querySelector<HTMLElement>(selector);
@@ -25,11 +35,12 @@ function currentAspectRatio(): number {
   return shape === "landscape" ? 1.25 : shape === "square" ? 1 : 0.8;
 }
 
-/**
- * Create a fresh portrait preview from the same live composition used by Step 4.
- * Unlike copying Step 5's canvas, this works when Step 5 was never displayed
- * during this page load (for example, when refreshing directly on Step 7).
- */
+function selectedFrame(): FrameStyle {
+  const frame = atelierState.framing.selectedFrame;
+  return frame && Object.hasOwn(FRAME_LABELS, frame) ? frame as FrameStyle : "none";
+}
+
+/** Snapshot the existing layered background preview at a stable size. */
 function snapshotArtwork(): HTMLElement | null {
   const screen = document.querySelector<HTMLElement>("#background-screen");
   const source = document.querySelector<HTMLElement>("#background-live-preview");
@@ -38,12 +49,13 @@ function snapshotArtwork(): HTMLElement | null {
   const wasHidden = screen.hidden;
   const formerStyle = screen.getAttribute("style");
   const previousWidth = source.style.width;
+  const previousMaxWidth = source.style.maxWidth;
   try {
-    // Allow Step 4 to compute its layout offscreen without exposing it to users.
     screen.hidden = false;
     screen.style.cssText =
-      "position:fixed;left:-10000px;top:0;width:900px;visibility:hidden;pointer-events:none;";
+      "position:fixed;left:-10000px;top:0;width:1200px;visibility:hidden;pointer-events:none;";
     source.style.width = "420px";
+    source.style.maxWidth = "none";
     document.dispatchEvent(new Event("atelier:background-screen-opened"));
     const clone = source.cloneNode(true) as HTMLElement;
     clone.removeAttribute("id");
@@ -51,12 +63,17 @@ function snapshotArtwork(): HTMLElement | null {
     clone.classList.remove("is-background-draggable");
     clone.style.width = "100%";
     clone.style.maxWidth = "none";
+    clone.style.height = "100%";
     clone.style.margin = "0";
     clone.style.borderRadius = "0";
     clone.style.aspectRatio = String(currentAspectRatio());
+    clone.removeAttribute("tabindex");
+    // The accessible name belongs to the outer preview, not its decorative layers.
+    clone.setAttribute("aria-hidden", "true");
     return clone;
   } finally {
     source.style.width = previousWidth;
+    source.style.maxWidth = previousMaxWidth;
     if (formerStyle === null) screen.removeAttribute("style");
     else screen.setAttribute("style", formerStyle);
     screen.hidden = wasHidden;
@@ -65,199 +82,134 @@ function snapshotArtwork(): HTMLElement | null {
 
 let renderVersion = 0;
 
+/** Keep the complete frame within the stage and preserve the inner artwork ratio. */
+function setStageGeometry(stage: HTMLElement, width: number, height: number, thickness: number): void {
+  const outerWidth = width + thickness * 2;
+  const outerHeight = height + thickness * 2;
+  stage.style.setProperty("--summary-stage-ratio", String(outerWidth / outerHeight));
+  stage.style.setProperty("--summary-max-width", `${Math.min(720, 520 * outerWidth / outerHeight)}px`);
+  stage.style.setProperty("--summary-inset-x", `${thickness / outerWidth * 100}%`);
+  stage.style.setProperty("--summary-inset-y", `${thickness / outerHeight * 100}%`);
+}
+
 async function renderArtworkPreview(): Promise<void> {
   const version = ++renderVersion;
   const destination = document.querySelector<HTMLElement>("#summary-artwork-preview");
   if (!destination) return;
 
   if (!atelierState.portrait.subjects.length && !atelierState.portrait.photo) {
-    destination.textContent = "Your portrait preview will appear when your photograph is ready.";
+    destination.textContent = t("reviewEmpty");
     return;
   }
-
   const artwork = snapshotArtwork();
   if (!artwork) {
-    destination.textContent = "Your portrait preview is not available yet.";
+    destination.textContent = t("reviewUnavailable");
     return;
   }
 
-  // The preview has its own geometry and frame canvas. It never depends on
-  // whether the hidden Step 5 canvas has been rendered since a page refresh.
   const width = 420;
   const height = width / currentAspectRatio();
+  const frameStyle = selectedFrame();
+  const thickness = getFramePreviewThickness(frameStyle, width);
   const stage = document.createElement("div");
   stage.className = "summary-render-stage";
-  stage.style.aspectRatio = `${width} / ${height}`;
+  setStageGeometry(stage, width, height, thickness);
   const holder = document.createElement("div");
   holder.className = "summary-render-artwork";
   holder.append(artwork);
   stage.append(holder);
   destination.replaceChildren(stage);
+  if (frameStyle === "none") return;
 
-  const selected = atelierState.framing.selectedFrame;
-  if (!selected || !(selected in FRAME_LABELS)) return;
-
-  const style = selected as FrameStyle;
-  const thickness = getFramePreviewThickness(style, width);
   const frame = document.createElement("canvas");
-  frame.className = "summary-render-frame";
-  const drawingWidth = width + thickness * 2;
-  const drawingHeight = height + thickness * 2;
   try {
-    await drawPictureFrame(frame, style, drawingWidth, drawingHeight, thickness);
-    if (version !== renderVersion || !stage.isConnected) return;
+    await drawPictureFrame(frame, frameStyle, width + thickness * 2, height + thickness * 2, thickness);
+    if (version !== renderVersion || !stage.isConnected || atelierState.currentStep !== 7) return;
     const image = document.createElement("img");
     image.className = "summary-render-frame";
     image.alt = "";
     image.src = frame.toDataURL("image/png");
-    image.style.left = `${(-thickness / width) * 100}%`;
-    image.style.top = `${(-thickness / height) * 100}%`;
-    image.style.width = `${(drawingWidth / width) * 100}%`;
-    image.style.height = `${(drawingHeight / height) * 100}%`;
     stage.append(image);
   } catch {
-    // The unframed artwork remains visible if a decorative asset cannot load.
-    if (version === renderVersion) {
-      const note = document.querySelector<HTMLElement>("#summary-frame-note");
-      if (note)
-        note.textContent =
-          "The selected decorative frame could not be displayed. Framing is not included or currently offered.";
+    if (version === renderVersion && atelierState.currentStep === 7) {
+      setStageGeometry(stage, width, height, 0);
+      setText("#summary-frame-note", t("frameError"));
     }
   }
 }
 
-/** Personal, contextual advice for the final review. Only shown in Guide Me mode. */
+/** Preserve personal, contextual advice for Guide Me mode. */
 function getSummaryAdvice(): string {
   const { portrait, canvas } = atelierState;
-  const numberOfPets = portrait.subjects.length || portrait.numberOfPets || 0;
+  const count = portrait.subjects.length || portrait.numberOfPets || 0;
   const advice: string[] = [];
-
-  if (isUsingExamplePhotos()) {
-    advice.push(
-      "These example pets are just for exploring ideas. When you enquire about a real painting, we'll use photographs of your own pets."
-    );
-  }
-
-  if (numberOfPets > 1) {
-    advice.push(
-      "With several pets, I'll check their relative sizes, positioning and balance before we agree on the composition."
-    );
-  } else if (numberOfPets === 1) {
-    advice.push(
-      "For a single pet, I'll check that the chosen composition captures their character and allows enough room for the details that matter."
-    );
-  }
-
-  if (canvas.width && canvas.height) {
+  if (isUsingExamplePhotos()) advice.push(t("reviewAdviceExample"));
+  if (count > 1) advice.push(t("reviewAdviceMany"));
+  else if (count === 1) advice.push(t("reviewAdviceOne"));
+  if (canvas.width && canvas.height && count > 1) {
     const dimensions = [canvas.width, canvas.height].sort((a, b) => a - b);
-    const isSmallSinglePetSize =
-      (dimensions[0] === 25 && dimensions[1] === 30) ||
-      (dimensions[0] === 30 && dimensions[1] === 40) ||
-      (dimensions[0] === 35 && dimensions[1] === 45);
-
-    if (numberOfPets > 1 && isSmallSinglePetSize) {
-      advice.push(
-        "This canvas size is normally suitable for one pet only. I'll help you choose a larger size that gives every animal enough space."
-      );
+    if (["25x30", "30x40", "35x45"].includes(dimensions.join("x"))) {
+      advice.push(t("reviewAdviceSize"));
     }
   }
-
-  advice.push(
-    "This preview is a starting point, not the final artwork. I'll personally review your choices before any painting begins."
-  );
-
+  advice.push(t("reviewAdviceFinal"));
   return advice.join(" ");
 }
 
-/** Show the customer's Step 4 background note under Your choices. */
-function updateBackgroundNote(): void {
-  const details = document.querySelector<HTMLElement>("#summary-screen .summary-details");
-  if (!details) return;
+/** Read the same price catalogue and custom estimate as Step 3. */
+function getEstimatedPrice(): number | null {
+  const { width, height, sizeId } = atelierState.canvas;
+  if (!width || !height || !sizeId) return null;
+  if (sizeId === "custom") return calculateCustomPrice(width, height);
+  const size = [...canvasSizes, ...squareCanvasSizes].find((item) => item.id === sizeId);
+  return size?.price ?? null;
+}
 
-  let row = details.querySelector<HTMLElement>("#summary-background-note-row");
-  if (!row) {
-    row = document.createElement("div");
-    row.id = "summary-background-note-row";
-
-    const label = document.createElement("dt");
-    label.textContent = "Your background note";
-
-    const value = document.createElement("dd");
-    value.id = "summary-background-note";
-    value.style.whiteSpace = "pre-wrap";
-
-    row.append(label, value);
-    const backgroundRow = document.querySelector<HTMLElement>("#summary-background")?.parentElement;
-    if (backgroundRow?.parentElement === details) {
-      backgroundRow.insertAdjacentElement("afterend", row);
-    } else {
-      details.append(row);
-    }
-  }
-
-  const note = backgroundSelection.notes.trim();
-  row.hidden = note.length === 0;
-  const value = row.querySelector<HTMLElement>("#summary-background-note");
-  if (value) value.textContent = note;
+/** Update the small room photograph; the shortcut opens the actual live room preview. */
+function updateRoomThumbnail(): void {
+  const thumbnail = document.querySelector<HTMLImageElement>("#summary-room-thumbnail");
+  const room = document.querySelector<HTMLImageElement>("#room-background");
+  if (thumbnail && room?.src && thumbnail.src !== room.src) thumbnail.src = room.src;
 }
 
 function updateSummary(): void {
-  const { canvas, framing, background, portrait } = atelierState;
-  setText(
-    "#summary-size",
-    canvas.width && canvas.height ? `${canvas.width} × ${canvas.height} cm` : "Not yet selected"
-  );
-  setText("#summary-shape", canvas.shape[0].toUpperCase() + canvas.shape.slice(1));
-  const selectedFrame = framing.selectedFrame;
-  setText(
-    "#summary-frame",
-    selectedFrame ? (FRAME_LABELS[selectedFrame] ?? selectedFrame) : "No frame"
-  );
-  setText(
-    "#summary-frame-note",
-    selectedFrame
-      ? "Frame shown for inspiration only. Framing is not included or currently offered."
-      : "Gallery-wrapped canvas. Decorative framing is not included or currently offered."
-  );
-  const selectedBackground = document.querySelector<HTMLElement>(
-    ".background-option.is-selected .background-option-copy strong, .background-option[aria-pressed='true'] .background-option-copy strong"
-  );
-  setText(
-    "#summary-background",
-    selectedBackground?.textContent?.trim() ||
-      (background.type === "blurred"
-        ? "Softened background"
-        : background.type === "neutral"
-          ? "Neutral background"
-          : background.type === "custom"
-            ? "Personal background"
-            : "Original photograph")
-  );
-  const count = portrait.numberOfPets || portrait.subjects.length;
-  setText(
-    "#summary-pets",
-    count ? `${count} ${count === 1 ? "pet" : "pets"}` : "Your selected photograph(s)"
-  );
-  updateBackgroundNote();
+  const { canvas, portrait } = atelierState;
+  const shapeKey = { portrait: "canvasPortrait", landscape: "canvasLandscape", square: "canvasSquare" } as const;
+  const actualShape = canvas.width && canvas.height ? (canvas.width === canvas.height ? "square" : canvas.width > canvas.height ? "landscape" : "portrait") : canvas.shape;
+  const dimensions = canvas.width && canvas.height
+    ? `${canvas.width} × ${canvas.height} cm · ${t(shapeKey[actualShape])}`
+    : t("reviewNotSelected");
+  setText("#summary-size", dimensions);
+  setText("#summary-caption-size", dimensions);
+  const frame = selectedFrame();
+  const frameLabel = t(frame === "none" ? "frameNone" : FRAME_LABELS[frame]);
+  setText("#summary-frame", frameLabel);
+  setText("#summary-caption-frame", frameLabel);
+  setText("#summary-frame-note", t("frameDisclaimer"));
+  setText("#summary-background", t(BACKGROUND_LABELS[backgroundSelection.preference]));
+  const count = portrait.subjects.length || portrait.numberOfPets || (portrait.photo ? 1 : 0);
+  setText("#summary-pets", count ? t(count === 1 ? "reviewPet" : count === 2 ? "reviewTwoPets" : count === 3 ? "reviewThreePets" : "reviewPets").replace("{count}", String(count)) : t("reviewNotSelected"));
+  const note = backgroundSelection.notes.trim();
+  const row = document.querySelector<HTMLElement>("#summary-background-note-row");
+  if (row) row.hidden = !note;
+  setText("#summary-background-note", note);
+  const price = getEstimatedPrice();
+  setText("#summary-price-value", price === null ? "€ —" : price.toLocaleString("en-IE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }));
+  updateRoomThumbnail();
   void renderArtworkPreview();
 }
 
-/** A scheduled refresh also handles pets restored asynchronously from IndexedDB. */
+/** Refresh on entry and when asynchronous photograph restoration completes. */
 export function initPortraitSummary(): void {
   const summaryLayout = document.querySelector<HTMLElement>("#summary-screen .summary-layout");
   if (!summaryLayout) throw new Error("Portrait summary layout not found.");
-
-  const guidance = createGuidedAdvice({
-    id: "summary-guidance",
-    heading: "A final thought from your artist",
-  });
+  const guidance = createGuidedAdvice({ id: "summary-guidance", heading: t("reviewAdviceHeading") });
+  guidance.element.querySelector("h3")?.setAttribute("data-i18n", "reviewAdviceHeading");
   summaryLayout.insertAdjacentElement("afterend", guidance.element);
-
   function refreshSummary(): void {
     guidance.update(getSummaryAdvice());
     updateSummary();
   }
-
   let queued = false;
   function scheduleIfVisible(): void {
     if (atelierState.currentStep !== 7 || queued) return;
@@ -268,7 +220,8 @@ export function initPortraitSummary(): void {
     });
   }
   document.addEventListener("atelier:summary-screen-opened", refreshSummary);
-  document.addEventListener("atelier:subjects-changed", scheduleIfVisible);
-  document.addEventListener("atelier:cutout-ready", scheduleIfVisible);
-  document.addEventListener("atelier:frame-changed", scheduleIfVisible);
+  for (const event of ["atelier:subjects-changed", "atelier:cutout-ready", "atelier:frame-changed", "atelier:background-preview-ready", "atelier:language-changed"]) {
+    document.addEventListener(event, scheduleIfVisible);
+  }
+  document.addEventListener("atelier:room-selection-updated", updateRoomThumbnail);
 }
