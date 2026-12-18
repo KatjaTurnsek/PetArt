@@ -2,6 +2,7 @@ import { atelierState } from "../app/atelierState";
 import { createGuidedAdvice } from "../components/guidedAdvice";
 import { drawPictureFrame, type FrameStyle } from "../app/frameRendererV2";
 import { getFramePreviewThickness } from "../app/frameDefinitions";
+import { t, type TranslationKey } from "../i18n";
 
 type Point = { x: number; y: number };
 type RoomId = "warm" | "classic" | "modern" | "dark" | "upload";
@@ -13,11 +14,16 @@ type RoomSaved = {
   perspective: boolean;
   offsets: Point[];
 };
-const ROOM_PRESETS: Record<Exclude<RoomId, "upload">, { url: string; alt: string }> = {
-  warm: { url: "/rooms/warm-living-room.webp", alt: "Warm living room" },
-  classic: { url: "/rooms/classic-interior.webp", alt: "Classic interior" },
-  modern: { url: "/rooms/modern-interior.webp", alt: "Modern interior" },
-  dark: { url: "/rooms/dark-study.webp", alt: "Dark study" },
+const ROOM_PRESETS: Record<Exclude<RoomId, "upload">, { url: string; alt: TranslationKey }> = {
+  warm: { url: "/rooms/warm-living-room.webp", alt: "roomWarm" },
+  classic: { url: "/rooms/classic-interior.webp", alt: "roomClassic" },
+  modern: { url: "/rooms/modern-interior.webp", alt: "roomModern" },
+  dark: { url: "/rooms/dark-study.webp", alt: "roomDark" },
+};
+const FRAME_LABELS: Record<FrameStyle, TranslationKey> = {
+  none: "frameNone", rustic: "frameRustic", "antique-gold": "frameGold",
+  "natural-wood": "frameNatural", "soft-white": "frameWhite",
+  "dark-walnut": "frameWalnut", "classic-black": "frameBlack",
 };
 const STORAGE_KEY = "portrait-atelier-room-settings-v1";
 // Tracks which canvas dimensions the current room estimate was based on.
@@ -155,6 +161,16 @@ export function initRoomVisualiser(): void {
   const sizeValue = document.querySelector<HTMLOutputElement>("#room-size-value");
   const photoInput = document.querySelector<HTMLInputElement>("#room-photo");
   const removePhoto = document.querySelector<HTMLButtonElement>("#room-remove-photo");
+  const screen = document.querySelector<HTMLElement>("#room-screen");
+  const uploadButton = document.querySelector<HTMLButtonElement>("#room-upload-button");
+  const replacePhoto = document.querySelector<HTMLButtonElement>("#room-replace-photo");
+  const personalCard = document.querySelector<HTMLElement>("#room-personal-card");
+  const myRoomButton = document.querySelector<HTMLButtonElement>("#room-personal-select");
+  const myRoomImage = document.querySelector<HTMLImageElement>("#room-personal-thumbnail");
+  const uploadFeedback = document.querySelector<HTMLElement>("#room-upload-feedback");
+  const uploadHint = document.querySelector<HTMLElement>("#room-upload-hint");
+  const dimensions = document.querySelector<HTMLElement>("#room-dimensions");
+  const perspectiveLabel = document.querySelector<HTMLElement>("#room-perspective-label");
   const reset = document.querySelector<HTMLButtonElement>("#room-reset");
   const perspectiveButton = document.querySelector<HTMLButtonElement>("#room-perspective");
   const perspectiveHelp = document.querySelector<HTMLElement>("#room-perspective-help");
@@ -170,7 +186,8 @@ export function initRoomVisualiser(): void {
     !sizeInput ||
     !sizeValue ||
     !photoInput ||
-    !removePhoto ||
+    !removePhoto || !screen || !uploadButton || !replacePhoto || !personalCard ||
+    !myRoomButton || !myRoomImage || !uploadFeedback || !uploadHint || !dimensions || !perspectiveLabel ||
     !reset ||
     !perspectiveButton ||
     !perspectiveHelp ||
@@ -190,47 +207,22 @@ export function initRoomVisualiser(): void {
     removePhoto,
     reset,
     perspectiveButton,
-    perspectiveHelp,
+    perspectiveHelp, screen, uploadButton, replacePhoto, personalCard,
+    myRoomButton, myRoomImage, uploadFeedback, uploadHint, dimensions, perspectiveLabel,
   };
   // Contextual advice uses the shared Guide Me card, without changing placement.
   const guidanceHost = document.querySelector<HTMLElement>(".room-settings");
   if (!guidanceHost) throw new Error("Room settings container not found.");
-  const guidance = createGuidedAdvice({ id: "room-guidance" });
+  const guidance = createGuidedAdvice({ id: "room-guidance", heading: t("photoAdviceTitle") });
   guidanceHost.append(guidance.element);
+  guidance.element.querySelector("h3")?.setAttribute("data-i18n", "photoAdviceTitle");
 
   function updateGuidedAdvice(): void {
-    guidance.update(
-      settings.room === "upload"
-        ? "Try placing your portrait where you would enjoy seeing it every day. " +
-            "The preview size is only an estimate because your room photo has no measurements. " +
-            "I'll help you confirm the right canvas size."
-        : "Try a few different wall positions and preview sizes to see what feels right. " +
-            "The room scale is an illustration, not a precise measurement. " +
-            "I'll help you confirm the final canvas size."
-    );
+    guidance.update(t(settings.room === "upload" ? "roomAdviceUpload" : "roomAdvice"));
   }
 
-  // The previous 14% minimum exaggerated small (e.g. 30 cm) paintings.
-  // This slider changes apparent size only; it never changes atelierState.canvas.
-  // The slider represents a multiple of the room's estimated starting size,
-  // NOT a percentage of the room image width.
+  // Preview scale is relative to the estimated starting size, not actual canvas dimensions.
   ui.sizeInput.step = "5";
-  // Add a fifth choice without touching index.html or the four example-room buttons.
-  const choices = roomButtons[0].parentElement;
-  if (!choices) throw new Error("Room choices container not found.");
-  const myRoomButton = document.createElement("button");
-  myRoomButton.type = "button";
-  myRoomButton.className = "room-choice";
-  myRoomButton.setAttribute("aria-pressed", "false");
-  myRoomButton.hidden = true;
-  const myRoomImage = document.createElement("img");
-  myRoomImage.alt = "";
-  const myRoomLabel = document.createElement("span");
-  myRoomLabel.textContent = "My room";
-  myRoomButton.append(myRoomImage, myRoomLabel);
-  choices.append(myRoomButton);
-  // The existing button explicitly deletes the stored room; clarify that action.
-  ui.removePhoto.textContent = "Remove my room";
   let settings: RoomSaved = { ...DEFAULT_ROOM, offsets: DEFAULT_OFFSETS() };
   try {
     const stored = JSON.parse(
@@ -251,7 +243,7 @@ export function initRoomVisualiser(): void {
           MIN_ROOM_PREVIEW_FRACTION,
           Math.min(MAX_ROOM_PREVIEW_FRACTION, stored.width)
         ),
-        perspective: Boolean(stored.perspective),
+        perspective: false, // Keep the saved warp, but open with editing collapsed.
         offsets:
           Array.isArray(stored.offsets) &&
           stored.offsets.length === 4 &&
@@ -284,6 +276,25 @@ export function initRoomVisualiser(): void {
   } | null = null;
   let visualVersion = 0;
   let hasPortrait = false;
+  let selectedCorner: number | null = null;
+  let previewMessage: TranslationKey | null = null;
+  let uploadMessage: TranslationKey | null = null;
+
+  function setPreviewFeedback(message: TranslationKey | null): void {
+    previewMessage = message;
+    ui.feedback.textContent = message ? t(message) : "";
+  }
+  function setUploadFeedback(message: TranslationKey | null): void {
+    uploadMessage = message;
+    ui.uploadFeedback.textContent = message ? t(message) : "";
+    ui.uploadFeedback.classList.toggle("room-feedback-announcement", message === "roomAdded");
+  }
+  function selectCorner(index: number | null): void {
+    selectedCorner = index;
+    Array.from(ui.handles.children).forEach((node, i) => {
+      node.setAttribute("aria-pressed", String(i === index));
+    });
+  }
 
   function save(): void {
     try {
@@ -352,39 +363,46 @@ export function initRoomVisualiser(): void {
     );
     ui.sizeInput.value = String(percentage);
     ui.sizeValue.textContent = `${Math.round((settings.width / base) * 100)}%`;
-    const label = ui.sizeInput.previousElementSibling;
-    const labelText = label?.firstChild;
-    if (labelText?.nodeType === Node.TEXT_NODE) {
-      labelText.textContent =
-        settings.room === "upload"
-          ? "Preview scale (visual only) "
-          : "Preview scale (estimate: 100%) ";
-    }
+    ui.sizeInput.setAttribute("aria-valuetext", `${Math.round((settings.width / base) * 100)}%`);
   }
-  function roomUrl(): { url: string; alt: string } {
+  function roomUrl(): { url: string; alt: TranslationKey } {
     if (settings.room === "upload" && roomPhotoUrl)
-      return { url: roomPhotoUrl, alt: "Your uploaded room" };
+      return { url: roomPhotoUrl, alt: "roomUploadedAlt" };
     return ROOM_PRESETS[settings.room === "upload" ? "warm" : settings.room];
   }
   function updateRoom(): void {
     const data = roomUrl();
     if (ui.background.src !== new URL(data.url, document.baseURI).href)
       ui.background.src = data.url;
-    ui.background.alt = data.alt;
+    ui.background.alt = t(data.alt);
     roomButtons.forEach((button) => {
-      const active = button.dataset.roomPreset === settings.room;
+      const visibleRoom = settings.room === "upload" && !roomPhotoUrl ? "warm" : settings.room;
+      const active = button.dataset.roomPreset === visibleRoom;
       button.classList.toggle("is-selected", active);
       button.setAttribute("aria-pressed", String(active));
     });
-    myRoomButton.hidden = !roomPhotoUrl;
-    myRoomButton.classList.toggle("is-selected", settings.room === "upload");
-    myRoomButton.setAttribute("aria-pressed", String(settings.room === "upload"));
-    ui.removePhoto.hidden = !roomPhotoUrl;
+    const personalSelected = settings.room === "upload" && Boolean(roomPhotoUrl);
+    ui.personalCard.hidden = !roomPhotoUrl;
+    ui.uploadButton.hidden = Boolean(roomPhotoUrl);
+    ui.uploadHint.hidden = Boolean(roomPhotoUrl);
+    ui.personalCard.classList.toggle("is-selected", personalSelected);
+    ui.myRoomButton.setAttribute("aria-pressed", String(personalSelected));
+    const { width, height } = atelierState.canvas;
+    const frame = (atelierState.framing.selectedFrame ?? "none") as FrameStyle;
+    const frameLabel = t(FRAME_LABELS[frame] ?? "frameNone");
+    ui.dimensions.textContent = width && height ? `${width} × ${height} cm · ${frameLabel}` : frameLabel;
     updatePreviewScaleLabel();
-    ui.perspectiveButton.setAttribute("aria-pressed", String(settings.perspective));
-    ui.perspectiveButton.textContent = settings.perspective ? "Done" : "Adjust perspective";
-    ui.perspectiveHelp.hidden = !settings.perspective;
-    ui.handles.hidden = !settings.perspective || !hasPortrait;
+    const editing = settings.perspective && hasPortrait;
+    ui.screen.classList.toggle("is-perspective-editing", editing);
+    ui.perspectiveButton.setAttribute("aria-expanded", String(editing));
+    ui.perspectiveLabel.textContent = t(editing ? "bgDone" : "roomPerspective");
+    ui.perspectiveHelp.hidden = !editing;
+    ui.handles.hidden = !editing;
+    ui.placed.tabIndex = hasPortrait ? 0 : -1;
+    ui.sizeInput.disabled = !hasPortrait;
+    ui.reset.disabled = !hasPortrait;
+    ui.perspectiveButton.disabled = !hasPortrait;
+    if (!editing) selectCorner(null);
     updateGuidedAdvice();
   }
   function quad(): Point[] {
@@ -454,7 +472,8 @@ export function initRoomVisualiser(): void {
       hasPortrait = false;
       ui.placed.replaceChildren();
       ui.handles.hidden = true;
-      ui.feedback.textContent = "Choose your pet photograph first to see it in a room.";
+      setPreviewFeedback("roomMissing");
+      updateRoom();
       return;
     }
     const snapshot = snapshotBackground();
@@ -471,6 +490,7 @@ export function initRoomVisualiser(): void {
     ui.placed.dataset.originalHeight = String(sourceHeight);
     ui.placed.append(artwork);
     hasPortrait = true;
+    setPreviewFeedback(null);
     updateRoom();
     updatePlacement();
     const style = (atelierState.framing.selectedFrame ?? "none") as FrameStyle;
@@ -492,8 +512,7 @@ export function initRoomVisualiser(): void {
       artwork.append(image);
     } catch {
       if (version === visualVersion)
-        ui.feedback.textContent =
-          "The painting is visible, but the decorative frame couldn't load.";
+        setPreviewFeedback("roomFrameError");
     }
   }
   function resetPlacement(): void {
@@ -501,6 +520,7 @@ export function initRoomVisualiser(): void {
     settings.y = 0.37;
     settings.width = previewBaseWidth();
     settings.offsets = DEFAULT_OFFSETS();
+    selectCorner(null);
     applyEstimatedScale(true);
     save();
     updateRoom();
@@ -512,66 +532,95 @@ export function initRoomVisualiser(): void {
       const choice = button.dataset.roomPreset;
       if (choice !== "warm" && choice !== "classic" && choice !== "modern" && choice !== "dark")
         return;
+      if (settings.room === choice) return;
       settings.room = choice;
+      settings.perspective = false;
       applyEstimatedScale(true);
       save();
       updateRoom();
       updatePlacement();
     });
   }
-  myRoomButton.addEventListener("click", () => {
-    if (!roomPhotoUrl) return;
+  ui.myRoomButton.addEventListener("click", () => {
+    if (!roomPhotoUrl || settings.room === "upload") return;
     settings.room = "upload";
+    settings.perspective = false;
     settings.width = previewBaseWidth();
     recordScaleSignature();
     save();
     updateRoom();
     updatePlacement();
   });
-  ui.photoInput.addEventListener("change", () => {
+  ui.uploadButton.addEventListener("click", () => ui.photoInput.click());
+  ui.replacePhoto.addEventListener("click", () => ui.photoInput.click());
+  ui.photoInput.addEventListener("change", async () => {
     const file = ui.photoInput.files?.[0];
     if (!file) return;
-    if (
-      !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
-      file.size > 15 * 1024 * 1024
-    ) {
-      ui.feedback.textContent = "Choose a JPG, PNG or WebP image smaller than 15 MB.";
-      ui.photoInput.value = "";
+    ui.photoInput.value = "";
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+      setUploadFeedback("bgTypeError");
+      return;
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      setUploadFeedback("bgSizeError");
+      return;
+    }
+    const version = ++uploadVersion;
+    const nextUrl = URL.createObjectURL(file);
+    const image = new Image();
+    image.src = nextUrl;
+    try {
+      await image.decode();
+    } catch {
+      URL.revokeObjectURL(nextUrl);
+      if (version === uploadVersion) setUploadFeedback("roomDecodeError");
+      return;
+    }
+    if (version !== uploadVersion) {
+      URL.revokeObjectURL(nextUrl);
       return;
     }
     const previous = roomPhotoUrl;
-    roomPhotoUrl = URL.createObjectURL(file);
-    myRoomImage.src = roomPhotoUrl;
-    if (previous) URL.revokeObjectURL(previous);
-    const version = ++uploadVersion;
+    roomPhotoUrl = nextUrl;
+    ui.myRoomImage.src = roomPhotoUrl;
     settings.room = "upload";
-    // Start at 100% of the same visual estimate used for the example rooms.
+    settings.perspective = false;
+    // Start at 100% of the visual estimate, without changing actual canvas size.
     settings.width = previewBaseWidth();
     recordScaleSignature();
     atelierState.room.image = file;
     save();
     updateRoom();
     updatePlacement();
-    ui.feedback.textContent = "Room photo added. Drag your portrait to position it.";
+    if (previous) URL.revokeObjectURL(previous);
+    setUploadFeedback("roomAdded");
+    if (atelierState.currentStep === 6) ui.myRoomButton.focus({ preventScroll: true });
     void writeRoomFile(file).catch(() => {
-      if (uploadVersion === version)
-        ui.feedback.textContent = "Room photo is shown, but couldn't be saved for refresh.";
+      if (uploadVersion === version) setUploadFeedback("roomSaveError");
     });
   });
   ui.removePhoto.addEventListener("click", () => {
-    ++uploadVersion;
-    settings.room = "warm";
+    const version = ++uploadVersion;
+    const previous = roomPhotoUrl;
+    roomPhotoUrl = null;
     atelierState.room.image = null;
+    ui.myRoomImage.removeAttribute("src");
+    ui.photoInput.value = "";
+    // Removing an inactive photo must not change the selected example room.
+    if (settings.room === "upload") {
+      settings.room = "warm";
+      settings.perspective = false;
+      applyEstimatedScale(true);
+    }
     save();
     updateRoom();
-    ui.photoInput.value = "";
+    updatePlacement();
+    if (previous) URL.revokeObjectURL(previous);
+    setUploadFeedback(null);
+    ui.uploadButton.focus({ preventScroll: true });
     void writeRoomFile(null).catch(() => {
-      ui.feedback.textContent = "Couldn't clear the saved room photo.";
+      if (version === uploadVersion) setUploadFeedback("roomRemoveError");
     });
-    if (roomPhotoUrl) URL.revokeObjectURL(roomPhotoUrl);
-    roomPhotoUrl = null;
-    myRoomImage.removeAttribute("src");
-    updateRoom();
   });
   ui.sizeInput.addEventListener("input", () => {
     settings.width = Math.max(
@@ -589,16 +638,72 @@ export function initRoomVisualiser(): void {
     save();
     updateRoom();
     updatePlacement();
+    if (settings.perspective && window.matchMedia("(max-width: 899px)").matches) {
+      ui.view.scrollIntoView({ block: "start", behavior: "auto" });
+    }
   });
 
   for (let i = 0; i < 4; i++) {
     const handle = document.createElement("button");
     handle.type = "button";
     handle.className = "room-corner-handle";
-    handle.setAttribute("aria-label", `Adjust corner ${i + 1}`);
+    handle.setAttribute("aria-label", t("roomCorner").replace("{count}", String(i + 1)));
+    handle.setAttribute("aria-pressed", "false");
     handle.dataset.corner = String(i);
     ui.handles.append(handle);
+    handle.addEventListener("click", (event) => {
+      // Pointer taps are handled by finish(); keyboard activation selects the corner.
+      if (event.detail === 0) selectCorner(selectedCorner === i ? null : i);
+    });
+    handle.addEventListener("keydown", (event) => nudge(event, i));
   }
+
+  function nudge(event: KeyboardEvent, corner?: number): void {
+    if (!hasPortrait) return;
+    const directions: Record<string, Point> = {
+      ArrowLeft: { x: -1, y: 0 }, ArrowRight: { x: 1, y: 0 },
+      ArrowUp: { x: 0, y: -1 }, ArrowDown: { x: 0, y: 1 },
+    };
+    const direction = directions[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    const step = event.shiftKey ? 0.05 : 0.01;
+    if (corner === undefined) {
+      settings.x = Math.max(0.05, Math.min(0.95, settings.x + direction.x * step));
+      settings.y = Math.max(0.05, Math.min(0.95, settings.y + direction.y * step));
+    } else {
+      const offset = settings.offsets[corner];
+      offset.x = Math.max(-0.35, Math.min(0.35, offset.x + direction.x * step));
+      offset.y = Math.max(-0.35, Math.min(0.35, offset.y + direction.y * step));
+    }
+    updatePlacement();
+    save();
+  }
+  ui.placed.addEventListener("keydown", (event) => nudge(event));
+  // Single-pointer alternative to dragging: tap the wall, or select a corner and tap its destination.
+  ui.view.addEventListener("click", (event) => {
+    const target = event.target as Node;
+    const cornerTarget = settings.perspective && selectedCorner !== null && ui.placed.contains(target);
+    if (!hasPortrait || (target !== ui.view && !cornerTarget)) return;
+    const rect = ui.view.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    if (settings.perspective && selectedCorner !== null) {
+      const corner = selectedCorner;
+      const current = quad()[corner];
+      const pw = Math.max(1, settings.width * ui.view.clientWidth);
+      const ph = pw / getAspectRatio();
+      const offset = settings.offsets[corner];
+      offset.x = Math.max(-0.35, Math.min(0.35, offset.x + (x - current.x) / pw));
+      offset.y = Math.max(-0.35, Math.min(0.35, offset.y + (y - current.y) / ph));
+      selectCorner(null);
+    } else {
+      settings.x = Math.max(0.05, Math.min(0.95, x / Math.max(1, rect.width)));
+      settings.y = Math.max(0.05, Math.min(0.95, y / Math.max(1, rect.height)));
+    }
+    updatePlacement();
+    save();
+  });
   function startDrag(event: PointerEvent, corner?: number): void {
     if (!hasPortrait) return;
     event.preventDefault();
@@ -626,6 +731,7 @@ export function initRoomVisualiser(): void {
     const diffX = event.clientX - activePointer.x;
     const diffY = event.clientY - activePointer.y;
     if (activePointer.corner === undefined) {
+      if (Math.hypot(diffX, diffY) >= 5) selectCorner(null);
       settings.x = Math.max(
         0.05,
         Math.min(0.95, activePointer.initialX + diffX / Math.max(1, ui.view.clientWidth))
@@ -652,7 +758,12 @@ export function initRoomVisualiser(): void {
   ui.handles.addEventListener("pointermove", move);
   function finish(event: PointerEvent): void {
     if (activePointer?.pointerId !== event.pointerId) return;
+    const pointer = activePointer;
     activePointer = null;
+    if (event.type === "pointerup" && pointer.corner !== undefined) {
+      const isTap = Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y) < 5;
+      selectCorner(isTap && selectedCorner !== pointer.corner ? pointer.corner : null);
+    }
     save();
   }
   ui.placed.addEventListener("pointerup", finish);
@@ -693,6 +804,14 @@ export function initRoomVisualiser(): void {
     updateRoom();
     updatePlacement();
   }
+  document.addEventListener("atelier:language-changed", () => {
+    updateRoom();
+    setPreviewFeedback(previewMessage);
+    setUploadFeedback(uploadMessage);
+    Array.from(ui.handles.children).forEach((node, i) => {
+      node.setAttribute("aria-label", t("roomCorner").replace("{count}", String(i + 1)));
+    });
+  });
   document.addEventListener("atelier:size-changed", syncCanvasDimensions);
   document.addEventListener("atelier:room-screen-opened", () => {
     syncCanvasDimensions();
@@ -716,13 +835,24 @@ export function initRoomVisualiser(): void {
   const restoreVersion = uploadVersion;
   void readRoomFile()
     .then((saved) => {
-      if (!saved || roomPhotoUrl || uploadVersion !== restoreVersion) return;
+      if (roomPhotoUrl || uploadVersion !== restoreVersion) return;
+      if (!saved) {
+        if (settings.room === "upload") {
+          settings.room = "warm";
+          applyEstimatedScale(true);
+          save();
+          updateRoom();
+          updatePlacement();
+        }
+        return;
+      }
       roomPhotoUrl = URL.createObjectURL(saved);
-      myRoomImage.src = roomPhotoUrl;
+      ui.myRoomImage.src = roomPhotoUrl;
       atelierState.room.image = new File([saved], "room-photo", { type: saved.type });
       updateRoom();
     })
     .catch(() => {
+      if (uploadVersion !== restoreVersion) return;
       if (settings.room === "upload" && !roomPhotoUrl) {
         settings.room = "warm";
         save();

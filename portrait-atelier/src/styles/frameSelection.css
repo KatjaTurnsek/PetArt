@@ -31,8 +31,8 @@
 .frame-choice:is(:hover,.is-selected) .frame-thumb { border-color: var(--olive); }
 .frame-choice.is-selected .frame-thumb { box-shadow: inset 0 0 0 1px var(--olive); }
 .frame-choice.is-selected .frame-label { font-weight: 600; }
-.frame-check { display: none; position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border: 1px solid var(--olive); border-radius: 50%; background: var(--paper); color: var(--olive); align-items: center; justify-content: center; }
-.frame-check svg { width: 15px; height: 15px; }
+.frame-check { display: none; position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border: 1px solid var(--olive); border-radius: 50%; background: var(--white); color: var(--olive); align-items: center; justify-content: center; }
+.frame-check svg { width: 15px; height: 15px; stroke-width: 1.5; }
 .frame-choice.is-selected .frame-check { display: flex; }
 .frame-choice:focus-visible, .frame-none:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
 .frame-disclaimer { margin: 12px 0 0; font: 400 13px/1.5 var(--sans); color: var(--muted); }

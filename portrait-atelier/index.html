@@ -726,129 +726,80 @@
           </nav>
         </section>
         <!-- SCREEN 06 — ROOM VISUALISER -->
-        <section
-          id="room-screen"
-          class="atelier-container room-screen"
-          aria-labelledby="room-heading"
-          hidden
-        >
-          <div class="step-header">
-            <span class="step-number">Step 6</span>
-            <h1 id="room-heading">See it in your room</h1>
-            <p>
-              Imagine your portrait on the wall. Choose a room below, or use a photo of your own.
-            </p>
-          </div>
+        <section id="room-screen" class="atelier-container room-screen" aria-labelledby="room-heading" hidden>
           <div class="room-layout">
-            <div class="room-view-column">
+            <div class="room-intro">
+              <h1 id="room-heading" data-i18n="roomHeading">See it in your room</h1>
+              <p data-i18n="roomIntro">Imagine your portrait in a space you love.</p>
+            </div>
+            <section class="room-view-column" aria-labelledby="room-preview-heading">
+              <h2 id="room-preview-heading" class="room-workspace-heading" data-i18n="roomPreview">Your portrait at home</h2>
               <div class="room-preview-card">
-                <div
-                  id="room-preview"
-                  class="room-preview"
-                  aria-label="Room with your portrait preview"
-                >
-                  <img
-                    id="room-background"
-                    class="room-background"
-                    src="/rooms/warm-living-room.webp"
-                    alt="Warm living room"
-                    draggable="false"
-                  />
-                  <div
-                    id="room-placed-portrait"
-                    class="room-placed-portrait"
-                    aria-label="Drag to move your portrait"
-                  ></div>
+                <div id="room-preview" class="room-preview" role="group" aria-label="Room with your portrait preview" data-i18n-label="roomPreviewLabel">
+                  <img id="room-background" class="room-background" src="/rooms/warm-living-room.webp" alt="Warm living room" draggable="false" />
+                  <div id="room-placed-portrait" class="room-placed-portrait" role="group" tabindex="0" aria-label="Move your portrait using the arrow keys" data-i18n-label="roomMoveKeys"></div>
                   <div id="room-corner-handles" class="room-corner-handles" hidden></div>
                 </div>
-              </div>
-              <p id="room-feedback" class="room-feedback" role="status" aria-live="polite">
-                Drag your portrait to place it on the wall.
-              </p>
-              <p class="room-hint">
-                This is a visual approximation. Exact physical scale requires a room measurement.
-              </p>
-            </div>
-            <div class="room-settings">
-              <h2>Choose a room</h2>
-              <div class="room-choices" role="group" aria-label="Example rooms">
-                <button
-                  type="button"
-                  data-room-preset="warm"
-                  class="room-choice is-selected"
-                  aria-pressed="true"
-                >
-                  <img src="/rooms/warm-living-room.webp" alt="" /><span>Warm living room</span>
-                </button>
-                <button
-                  type="button"
-                  data-room-preset="classic"
-                  class="room-choice"
-                  aria-pressed="false"
-                >
-                  <img src="/rooms/classic-interior.webp" alt="" /><span>Classic interior</span>
-                </button>
-                <button
-                  type="button"
-                  data-room-preset="modern"
-                  class="room-choice"
-                  aria-pressed="false"
-                >
-                  <img src="/rooms/modern-interior.webp" alt="" /><span>Modern interior</span>
-                </button>
-                <button
-                  type="button"
-                  data-room-preset="dark"
-                  class="room-choice"
-                  aria-pressed="false"
-                >
-                  <img src="/rooms/dark-study.webp" alt="" /><span>Dark study</span>
-                </button>
-              </div>
-              <div class="room-upload-row">
-                <label class="btn btn-secondary room-upload-label" for="room-photo"
-                  >Upload my room photo</label
-                >
-                <input
-                  id="room-photo"
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  hidden
-                />
-                <button id="room-remove-photo" class="room-text-button" type="button" hidden>
-                  Use example rooms
-                </button>
-              </div>
-              <div class="room-placement-controls">
-                <label for="room-portrait-size"
-                  >Portrait size in preview <output id="room-size-value">32%</output></label
-                >
-                <input id="room-portrait-size" type="range" min="14" max="70" value="32" step="1" />
-                <div class="room-action-row">
-                  <button type="button" id="room-reset" class="btn btn-secondary">
-                    Reset placement
-                  </button>
-                  <button
-                    type="button"
-                    id="room-perspective"
-                    class="btn btn-secondary"
-                    aria-pressed="false"
-                  >
-                    Adjust perspective
-                  </button>
+                <div class="room-caption">
+                  <span id="room-dimensions"></span>
+                  <span class="room-drag-hint"><i data-lucide="move"></i><span data-i18n="roomDrag">Drag or tap the wall to position your portrait.</span></span>
                 </div>
-                <p id="room-perspective-help" class="room-perspective-help" hidden>
-                  Drag the four corner handles until the portrait follows the wall. Choose “Done”
-                  when finished.
-                </p>
+              </div>
+              <p id="room-feedback" class="room-feedback" role="status" aria-live="polite"></p>
+              <div class="room-placement-controls" aria-labelledby="room-placement-heading">
+                <h2 id="room-placement-heading" data-i18n="roomPlacement">Adjust placement</h2>
+                <label for="room-portrait-size"><span id="room-scale-label" data-i18n="roomScale">Preview scale</span><output id="room-size-value" for="room-portrait-size">100%</output></label>
+                <input id="room-portrait-size" type="range" min="10" max="200" value="100" step="5" aria-describedby="room-scale-hint" />
+                <div class="room-action-row">
+                  <button type="button" id="room-reset" class="btn btn-secondary"><i data-lucide="rotate-ccw"></i><span data-i18n="roomReset">Reset placement</span></button>
+                  <button type="button" id="room-perspective" class="btn btn-secondary" aria-expanded="false" aria-controls="room-perspective-help"><i data-lucide="scaling" class="room-perspective-icon"></i><span id="room-perspective-label" data-i18n="roomPerspective">Perspective</span><i data-lucide="chevron-down" class="room-perspective-chevron"></i></button>
+                </div>
+                <p id="room-perspective-help" class="room-perspective-help" data-i18n="roomPerspectiveHelp" hidden>Drag the corners, or select a corner and tap its new position. Arrow keys also work. Choose Done when finished.</p>
+                <p id="room-scale-hint" class="room-hint" data-i18n="roomScaleHint">Portrait scale is approximate.</p>
+              </div>
+            </section>
+            <div class="room-settings">
+              <h2 id="room-choices-heading" data-i18n="roomChoose">Choose a room</h2>
+              <div class="room-choices" role="group" aria-labelledby="room-choices-heading">
+                <button type="button" data-room-preset="warm" class="room-choice is-selected" aria-pressed="true">
+                  <span class="room-thumb"><img src="/rooms/warm-living-room.webp" alt="" loading="lazy" /><span class="room-choice-check" aria-hidden="true"><i data-lucide="check"></i></span></span>
+                  <span class="room-choice-caption"><span data-i18n="roomWarm">Warm living room</span></span>
+                </button>
+                <button type="button" data-room-preset="classic" class="room-choice" aria-pressed="false">
+                  <span class="room-thumb"><img src="/rooms/classic-interior.webp" alt="" loading="lazy" /><span class="room-choice-check" aria-hidden="true"><i data-lucide="check"></i></span></span>
+                  <span class="room-choice-caption"><span data-i18n="roomClassic">Classic interior</span></span>
+                </button>
+                <button type="button" data-room-preset="modern" class="room-choice" aria-pressed="false">
+                  <span class="room-thumb"><img src="/rooms/modern-interior.webp" alt="" loading="lazy" /><span class="room-choice-check" aria-hidden="true"><i data-lucide="check"></i></span></span>
+                  <span class="room-choice-caption"><span data-i18n="roomModern">Modern interior</span></span>
+                </button>
+                <button type="button" data-room-preset="dark" class="room-choice" aria-pressed="false">
+                  <span class="room-thumb"><img src="/rooms/dark-study.webp" alt="" loading="lazy" /><span class="room-choice-check" aria-hidden="true"><i data-lucide="check"></i></span></span>
+                  <span class="room-choice-caption"><span data-i18n="roomDark">Dark study</span></span>
+                </button>
+              </div>
+              <div class="room-divider"><span data-i18n="roomOr">or</span></div>
+              <div class="room-upload-row">
+                <input id="room-photo" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+                <button id="room-upload-button" type="button" class="btn btn-secondary room-upload-button"><i data-lucide="image-plus"></i><span data-i18n="roomUpload">Upload my room photo</span></button>
+                <div id="room-personal-card" class="room-personal-card" hidden>
+                  <button id="room-personal-select" class="room-personal-select" type="button" aria-pressed="false">
+                    <img id="room-personal-thumbnail" alt="" />
+                    <span data-i18n="roomMy">Your room</span><i data-lucide="check" class="room-personal-check"></i>
+                  </button>
+                  <div class="room-personal-actions">
+                    <button id="room-replace-photo" class="room-text-button" type="button" data-i18n="bgReplace">Replace photograph</button>
+                    <button id="room-remove-photo" class="room-remove-photo" type="button" aria-label="Remove room photo" data-i18n-label="roomRemove"><i data-lucide="trash-2"></i></button>
+                  </div>
+                </div>
+                <p id="room-upload-hint" class="room-upload-hint" data-i18n="roomUploadHint">Visualise your portrait in your own home.</p>
+                <p id="room-upload-feedback" class="room-feedback" role="status" aria-live="polite"></p>
               </div>
             </div>
           </div>
-          <nav class="step-navigation" aria-label="Step navigation">
-            <button type="button" class="btn btn-secondary" id="room-back">Back</button>
-            <button type="button" class="btn btn-primary" id="room-continue">
-              Continue <span aria-hidden="true">→</span>
-            </button>
+          <nav class="step-navigation" aria-label="Step navigation" data-i18n-label="photoNav">
+            <button type="button" class="btn btn-secondary" id="room-back"><i data-lucide="arrow-left"></i><span data-i18n="photoBack">Back</span></button>
+            <button type="button" class="btn btn-primary" id="room-continue"><span data-i18n="photoContinue">Continue</span><i data-lucide="arrow-right"></i></button>
           </nav>
         </section>
 

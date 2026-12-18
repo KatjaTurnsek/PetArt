@@ -8,7 +8,6 @@ import { atelierState } from "../app/atelierState";
 export function initCanvasDimensions(): void {
   const locations: Array<{ selector: string; className: string }> = [
     { selector: ".canvas-size-preview .size-preview-canvases", className: "atelier-dimensions--size" },
-    { selector: ".room-view-column .room-preview-card", className: "atelier-dimensions--room" },
   ];
 
   const labels: HTMLElement[] = [];
