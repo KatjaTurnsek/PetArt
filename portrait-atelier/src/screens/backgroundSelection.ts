@@ -1,3 +1,4 @@
+import { EMPTY_PREVIEW_IMAGE } from "../app/emptyPreviewImage";
 import { t } from "../i18n";
 import { canvasSizes, squareCanvasSizes } from "../app/canvasSizes";
 import { calculateCustomPrice } from "../app/canvasPricing";
@@ -567,6 +568,7 @@ export function initBackgroundSelection(): void {
   // Multi-pet Step 4 uses the same normalized arrangement as Step 3.
   // The overlay is injected so the existing HTML does not need replacing.
   const multiImage = document.createElement("img");
+  multiImage.src = EMPTY_PREVIEW_IMAGE;
   multiImage.className = "background-multi-pet-image";
   multiImage.alt = "Your arranged pets";
   multiImage.hidden = true;
@@ -595,7 +597,7 @@ export function initBackgroundSelection(): void {
   function setMultiPreviewImage(canvas: HTMLCanvasElement | null): void {
     if (!canvas) {
       multiImage.hidden = true;
-      multiImage.removeAttribute("src");
+      multiImage.src = EMPTY_PREVIEW_IMAGE;
       lastMultiPreviewKey = "";
       return;
     }
@@ -1107,7 +1109,7 @@ export function initBackgroundSelection(): void {
     if (!sceneryUrl) {
       elements.uploadPreview.hidden = true;
 
-      elements.uploadPreviewImage.removeAttribute("src");
+      elements.uploadPreviewImage.src = EMPTY_PREVIEW_IMAGE;
       return;
     }
 
@@ -1180,8 +1182,8 @@ export function initBackgroundSelection(): void {
       elements.sceneImage.hidden = true;
       elements.subjectImage.hidden = true;
 
-      elements.sceneImage.removeAttribute("src");
-      elements.subjectImage.removeAttribute("src");
+      elements.sceneImage.src = EMPTY_PREVIEW_IMAGE;
+      elements.subjectImage.src = EMPTY_PREVIEW_IMAGE;
 
       elements.previewFeedback.textContent = "";
 

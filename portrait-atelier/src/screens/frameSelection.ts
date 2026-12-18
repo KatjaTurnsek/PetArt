@@ -101,6 +101,11 @@ export function initFrameSelection(): void {
     elements.stage.style.setProperty("--frame-thickness", `${thickness}px`);
     elements.stage.classList.toggle("has-frame", selected !== "none");
     elements.canvas.hidden = selected === "none";
+    if (elements.canvas.hidden) {
+      elements.canvas.removeAttribute("aria-hidden");
+    } else {
+      elements.canvas.setAttribute("aria-hidden", "true");
+    }
     // The overlay starts at -thickness on both axes (see frameSelection.css).
     // Drawing the frame into this larger rectangle makes its inner opening
     // match the full painting size; no part of the portrait is covered.

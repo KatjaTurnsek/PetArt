@@ -118,7 +118,7 @@
                   <h2 data-i18n="photoYour">Your photographs</h2>
                   <span id="photo-count-status"></span>
                 </div>
-                <div id="pet-photo-list" class="pet-photo-list" aria-label="Selected pet photographs" data-i18n-label="photoSelected" hidden></div>
+                <div id="pet-photo-list" role="group" class="pet-photo-list" aria-label="Selected pet photographs" data-i18n-label="photoSelected" hidden></div>
                 <label for="pet-photo" class="photo-upload-label">
                   <i class="upload-icon photo-icon-empty" data-lucide="image-plus" aria-hidden="true"></i>
                   <i class="upload-icon photo-icon-add" data-lucide="plus" aria-hidden="true"></i>
@@ -385,9 +385,9 @@
    <div class="background-preview-frame">
     <div class="background-preview-canvas" data-display="original" data-mode="original" data-tone="ivory" id="background-live-preview">
      <div class="background-scene" id="background-scene">
-      <img alt="" hidden="" id="background-scene-image"/>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==" alt="" hidden="" id="background-scene-image"/>
      </div>
-     <img alt="" class="background-subject-image" hidden="" id="background-subject-image"/>
+     <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==" alt="" class="background-subject-image" hidden="" id="background-subject-image"/>
      <p class="background-empty-message" data-i18n="bgEmpty" id="background-empty-message">
       Your background preview will appear here.
      </p>
@@ -413,7 +413,7 @@
    <h2 class="visually-hidden" data-i18n="bgOptions" id="background-options-title">
     Background options
    </h2>
-   <article class="background-option-card">
+   <div class="background-option-card">
     <button aria-pressed="true" class="background-option is-selected" data-background="original" type="button">
      <span aria-hidden="true" class="background-option-thumbnail thumbnail-original">
      </span>
@@ -434,8 +434,8 @@
       </i>
      </span>
     </button>
-   </article>
-   <article class="background-option-card">
+   </div>
+   <div class="background-option-card">
     <button aria-pressed="false" class="background-option" data-background="softened" type="button">
      <span aria-hidden="true" class="background-option-thumbnail thumbnail-softened">
      </span>
@@ -456,8 +456,8 @@
       </i>
      </span>
     </button>
-   </article>
-   <article class="background-option-card">
+   </div>
+   <div class="background-option-card">
     <button aria-controls="background-swatches" aria-pressed="false" class="background-option" data-background="neutral" type="button">
      <span aria-hidden="true" class="background-option-thumbnail thumbnail-neutral">
      </span>
@@ -505,8 +505,8 @@
      </button>
     </div>
    </div>
-   </article>
-   <article class="background-option-card">
+   </div>
+   <div class="background-option-card">
     <button aria-controls="background-reference" aria-pressed="false" class="background-option" data-background="personal" type="button">
      <span aria-hidden="true" class="background-option-thumbnail thumbnail-personal">
      </span>
@@ -541,7 +541,7 @@
      </button>
      <input accept="image/jpeg,image/png,image/webp" aria-describedby="background-upload-feedback" aria-hidden="true" class="visually-hidden" id="background-photo" name="background-photo" tabindex="-1" type="file"/>
      <div class="background-photo-preview" hidden="" id="background-photo-preview">
-      <img alt="Uploaded background reference" data-i18n-alt="bgImageAlt" id="background-preview-image"/>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==" alt="Uploaded background reference" data-i18n-alt="bgImageAlt" id="background-preview-image"/>
       <div class="background-upload-copy">
        <span data-i18n="bgAdded">
         Scenery photo added
@@ -565,13 +565,13 @@
      <textarea id="background-notes" maxlength="1000" name="background-notes" rows="2"></textarea>
     </div>
    </div>
-   </article>
+   </div>
    <p data-i18n="bgRestriction" hidden="" id="background-multi-restriction">
     Original backgrounds are unavailable for several pets.
    </p>
   </section>
   <div class="background-adjustments-area">
-   <div aria-label="Background adjustments" class="background-preview-adjustments">
+   <div role="group" aria-label="Background adjustments" class="background-preview-adjustments">
     <details class="background-finetune" hidden="" id="background-finetune">
      <summary>
       <span data-i18n="bgFine">
@@ -598,14 +598,14 @@
        </div>
       </div>
       <div class="background-control-group">
-       <label class="background-control-heading" for="background-blur-fade">
-        <span data-i18n="bgGround">
+       <div class="background-control-heading">
+        <label for="background-blur-fade"><span data-i18n="bgGround">
          Blur near the ground
-        </span>
+        </span></label>
         <output for="background-blur-fade" id="background-blur-fade-value">
          55%
         </output>
-       </label>
+       </div>
        <input id="background-blur-fade" max="100" min="0" step="5" type="range" value="55"/>
        <div class="background-range-ends">
         <span data-i18n="bgSharp">
@@ -617,14 +617,14 @@
        </div>
       </div>
       <div class="background-personal-position background-control-group" hidden="" id="background-personal-position">
-       <label class="background-control-heading" for="background-zoom">
-        <span data-i18n="bgZoom">
+       <div class="background-control-heading">
+        <label for="background-zoom"><span data-i18n="bgZoom">
          Background zoom
-        </span>
+        </span></label>
         <output for="background-zoom" id="background-zoom-value">
          100%
         </output>
-       </label>
+       </div>
        <input id="background-zoom" max="160" min="100" step="5" type="range" value="100"/>
       </div>
       <p class="background-finetune-help" data-i18n="bgFineHelp">
@@ -679,7 +679,7 @@
                 <div id="frame-visualiser" class="frame-visualiser">
                   <div id="frame-stage" class="frame-stage">
                     <div id="frame-artwork" class="frame-artwork"></div>
-                    <canvas id="frame-overlay" class="frame-overlay" aria-hidden="true" hidden></canvas>
+                    <canvas id="frame-overlay" class="frame-overlay" hidden></canvas>
                   </div>
                 </div>
                 <div class="frame-caption" aria-live="polite"><span id="frame-dimensions"></span><span id="frame-caption-style"></span></div>
@@ -746,9 +746,9 @@
                 </div>
               </div>
               <p id="room-feedback" class="room-feedback" role="status" aria-live="polite"></p>
-              <div class="room-placement-controls" aria-labelledby="room-placement-heading">
+              <div class="room-placement-controls" role="group" aria-labelledby="room-placement-heading">
                 <h2 id="room-placement-heading" data-i18n="roomPlacement">Adjust placement</h2>
-                <label for="room-portrait-size"><span id="room-scale-label" data-i18n="roomScale">Preview scale</span><output id="room-size-value" for="room-portrait-size">100%</output></label>
+                <div class="room-scale-heading"><label for="room-portrait-size"><span id="room-scale-label" data-i18n="roomScale">Preview scale</span></label><output id="room-size-value" for="room-portrait-size">100%</output></div>
                 <input id="room-portrait-size" type="range" min="10" max="200" value="100" step="5" aria-describedby="room-scale-hint" />
                 <div class="room-action-row">
                   <button type="button" id="room-reset" class="btn btn-secondary"><i data-lucide="rotate-ccw"></i><span data-i18n="roomReset">Reset placement</span></button>
@@ -784,7 +784,7 @@
                 <button id="room-upload-button" type="button" class="btn btn-secondary room-upload-button"><i data-lucide="image-plus"></i><span data-i18n="roomUpload">Upload my room photo</span></button>
                 <div id="room-personal-card" class="room-personal-card" hidden>
                   <button id="room-personal-select" class="room-personal-select" type="button" aria-pressed="false">
-                    <img id="room-personal-thumbnail" alt="" />
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==" id="room-personal-thumbnail" alt="" />
                     <span data-i18n="roomMy">Your room</span><i data-lucide="check" class="room-personal-check"></i>
                   </button>
                   <div class="room-personal-actions">

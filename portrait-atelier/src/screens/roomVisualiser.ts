@@ -1,3 +1,4 @@
+import { EMPTY_PREVIEW_IMAGE } from "../app/emptyPreviewImage";
 import { atelierState } from "../app/atelierState";
 import { createGuidedAdvice } from "../components/guidedAdvice";
 import { drawPictureFrame, type FrameStyle } from "../app/frameRendererV2";
@@ -605,7 +606,7 @@ export function initRoomVisualiser(): void {
     const previous = roomPhotoUrl;
     roomPhotoUrl = null;
     atelierState.room.image = null;
-    ui.myRoomImage.removeAttribute("src");
+    ui.myRoomImage.src = EMPTY_PREVIEW_IMAGE;
     ui.photoInput.value = "";
     // Removing an inactive photo must not change the selected example room.
     if (settings.room === "upload") {
