@@ -1,4 +1,14 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text:wght@400&family=Parisienne&display=swap");
+/* Self-hosted fonts — Latin and Latin Extended */
+@import "@fontsource/parisienne/latin-400.css";
+@import "@fontsource/parisienne/latin-ext-400.css";
+
+@import "@fontsource/libre-caslon-text/latin-400.css";
+@import "@fontsource/libre-caslon-text/latin-ext-400.css";
+
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-ext-400.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/inter/latin-ext-600.css";
 
 /* ==========================================
    PORTRAIT ATELIER — DESIGN SYSTEM
@@ -219,5 +229,12 @@ a:hover {
   }
 }
 
-strong, b { font-weight: 600; }
-@media (min-width: 1200px) { :root { --mobile-padding: 80px; } }
+strong,
+b {
+  font-weight: 600;
+}
+@media (min-width: 1200px) {
+  :root {
+    --mobile-padding: 80px;
+  }
+}
