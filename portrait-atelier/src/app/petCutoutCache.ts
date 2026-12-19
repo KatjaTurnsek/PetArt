@@ -1,5 +1,4 @@
-import { removeBackground } from "../services/backgroundRemoval";
-
+import { loadExampleCutout } from "../services/exampleCutouts";
 /**
  * Full-size transparent cutout shared by Steps 2, 3 and 4.
  * IndexedDB survives refresh; in-flight promises prevent duplicate ONNX runs.
@@ -11,7 +10,8 @@ const PREFIX = "full-pet-cutout-v1:";
 const running = new Map<string, Promise<Blob>>();
 
 function keyFor(file: File): string {
-  return PREFIX + JSON.stringify([file.name, file.size, file.lastModified, file.type]);
+  return PREFIX +
+    JSON.stringify([file.name, file.size, file.lastModified, file.type]);
 }
 
 function openDb(): Promise<IDBDatabase> {
@@ -23,7 +23,8 @@ function openDb(): Promise<IDBDatabase> {
       }
     };
     request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error ?? new Error("Could not open cutout storage"));
+    request.onerror = () =>
+      reject(request.error ?? new Error("Could not open cutout storage"));
   });
 }
 
@@ -33,9 +34,12 @@ async function loadCached(key: string): Promise<Blob | null> {
     return await new Promise<Blob | null>((resolve, reject) => {
       const transaction = db.transaction(STORE, "readonly");
       const request = transaction.objectStore(STORE).get(key);
-      request.onsuccess = () => resolve(request.result instanceof Blob ? request.result : null);
-      request.onerror = () => reject(request.error ?? new Error("Could not read cutout"));
-      transaction.onabort = () => reject(transaction.error ?? new Error("Cutout read aborted"));
+      request.onsuccess = () =>
+        resolve(request.result instanceof Blob ? request.result : null);
+      request.onerror = () =>
+        reject(request.error ?? new Error("Could not read cutout"));
+      transaction.onabort = () =>
+        reject(transaction.error ?? new Error("Cutout read aborted"));
     });
   } finally {
     db.close();
@@ -49,8 +53,10 @@ async function saveCached(key: string, blob: Blob): Promise<void> {
       const transaction = db.transaction(STORE, "readwrite");
       transaction.objectStore(STORE).put(blob, key);
       transaction.oncomplete = () => resolve();
-      transaction.onerror = () => reject(transaction.error ?? new Error("Could not save cutout"));
-      transaction.onabort = () => reject(transaction.error ?? new Error("Cutout write aborted"));
+      transaction.onerror = () =>
+        reject(transaction.error ?? new Error("Could not save cutout"));
+      transaction.onabort = () =>
+        reject(transaction.error ?? new Error("Cutout write aborted"));
     });
   } finally {
     db.close();
@@ -64,14 +70,27 @@ export function getPetCutoutBlob(file: File): Promise<Blob> {
 
   const task = (async (): Promise<Blob> => {
     let saved: Blob | null = null;
-    try { saved = await loadCached(key); } catch { /* Cache is optional. */ }
+    try {
+      saved = await loadCached(key);
+    } catch { /* Cache is optional. */ }
     if (saved && saved.size > 0) return saved;
 
     // Only one caller computes the segmentation. On success, persist the *full*
     // transparent image, not Step 3's cropped version (Step 4 needs alignment).
-    const fresh = await removeBackground(file);
-    if (fresh.size === 0) throw new Error("Background removal returned an empty image");
-    try { await saveCached(key, fresh); } catch { /* Private mode / storage quota. */ }
+    let fresh = await loadExampleCutout(file);
+
+    if (!fresh) {
+      const { removeBackground } = await import(
+        "../services/backgroundRemoval"
+      );
+      fresh = await removeBackground(file);
+    }
+    if (fresh.size === 0) {
+      throw new Error("Background removal returned an empty image");
+    }
+    try {
+      await saveCached(key, fresh);
+    } catch { /* Private mode / storage quota. */ }
     return fresh;
   })();
 

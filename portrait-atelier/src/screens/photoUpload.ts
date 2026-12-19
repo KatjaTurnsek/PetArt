@@ -7,7 +7,6 @@ import {
 } from "../app/multiPetPreview";
 import { atelierState, createPortraitSubject } from "../app/atelierState";
 import type { PortraitSubject } from "../app/atelierState";
-import { getPetCutoutBlob } from "../app/petCutoutCache";
 import {
   deletePhoto,
   loadPhoto,
@@ -445,7 +444,8 @@ export function initPhotoUpload(): void {
     // Validate capacity before discarding example photographs.
     if (
       mode === "several" &&
-      files.length > (isUsingExamplePhotos()
+      files.length >
+        (isUsingExamplePhotos()
           ? MAX_PETS
           : MAX_PETS - atelierState.portrait.subjects.length)
     ) {
@@ -752,27 +752,4 @@ export function initPhotoUpload(): void {
   })();
 
   render();
-  // Warm the same persistent cutout cache used for customer photographs.
-  // Start after initial UI rendering, one example at a time. If a visitor
-  // chooses an example during preparation, getPetCutoutBlob shares the
-  // in-flight promise rather than running background removal twice.
-  async function warmExampleCutouts(): Promise<void> {
-    const { dog, cat } = await preloadExampleFiles();
-    for (const file of [dog, cat]) {
-      try {
-        await getPetCutoutBlob(file);
-      } catch {
-        // Warming is optional. The normal preview flow will retry and
-        // display its existing error status if processing still fails.
-      }
-    }
-  }
-
-  // Let the welcome screen render before using the device for AI processing.
-  // On subsequent visits, IndexedDB serves prepared example cutouts directly.
-  window.setTimeout(() => {
-    void warmExampleCutouts().catch(() => {
-      // Missing example assets are reported by the Try an example action.
-    });
-  }, 1200);
 }
