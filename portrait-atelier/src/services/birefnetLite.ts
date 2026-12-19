@@ -1,4 +1,4 @@
-import * as ort from "onnxruntime-web";
+import * as ort from "onnxruntime-web/wasm";
 
 /** Experimental BiRefNet Lite backend. Do not replace the production remover yet. */
 const MODEL_PATH = "/models/birefnet_lite_512_fp16w.onnx";
@@ -55,7 +55,9 @@ function buildMask(logits: Float32Array): HTMLCanvasElement {
   const pixels = ctx.createImageData(MODEL_SIZE, MODEL_SIZE);
   for (let i = 0; i < expected; i++) {
     const logit = logits[i];
-    if (!Number.isFinite(logit)) throw new Error("Invalid BiRefNet mask value.");
+    if (!Number.isFinite(logit)) {
+      throw new Error("Invalid BiRefNet mask value.");
+    }
     // BiRefNet exports raw logits, unlike some U2Net exports.
     const alpha = 1 / (1 + Math.exp(-logit));
     const intensity = Math.round(255 * alpha);
@@ -69,8 +71,14 @@ function buildMask(logits: Float32Array): HTMLCanvasElement {
   return mask;
 }
 
-async function applyMask(image: ImageBitmap, mask: HTMLCanvasElement): Promise<Blob> {
-  const scale = Math.min(1, MAX_OUTPUT_DIMENSION / Math.max(image.width, image.height));
+async function applyMask(
+  image: ImageBitmap,
+  mask: HTMLCanvasElement,
+): Promise<Blob> {
+  const scale = Math.min(
+    1,
+    MAX_OUTPUT_DIMENSION / Math.max(image.width, image.height),
+  );
   const width = Math.max(1, Math.round(image.width * scale));
   const height = Math.max(1, Math.round(image.height * scale));
 

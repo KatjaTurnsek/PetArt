@@ -1,5 +1,5 @@
 import { removeBackgroundWithBiRefNet } from "./birefnetLite";
-import * as ort from "onnxruntime-web";
+import * as ort from "onnxruntime-web/wasm";
 
 const MODEL_URL = "/models/u2netp.onnx";
 const MODEL_SIZE = 320;
@@ -52,7 +52,8 @@ function createInputTensor(image: ImageBitmap): ort.Tensor {
 
     for (let channel = 0; channel < 3; channel++) {
       const value = pixels[pixelIndex + channel] / 255;
-      values[channel * pixelCount + pixel] = (value - MEAN[channel]) / STD[channel];
+      values[channel * pixelCount + pixel] = (value - MEAN[channel]) /
+        STD[channel];
     }
   }
 
@@ -120,8 +121,14 @@ function createMaskCanvas(prediction: Float32Array): HTMLCanvasElement {
  * Combine the original image with the mask. The resized mask is smoothly
  * interpolated, but we do not blur the whole foreground or its RGB channels.
  */
-async function createTransparentImage(image: ImageBitmap, mask: HTMLCanvasElement): Promise<Blob> {
-  const scale = Math.min(1, MAX_OUTPUT_DIMENSION / Math.max(image.width, image.height));
+async function createTransparentImage(
+  image: ImageBitmap,
+  mask: HTMLCanvasElement,
+): Promise<Blob> {
+  const scale = Math.min(
+    1,
+    MAX_OUTPUT_DIMENSION / Math.max(image.width, image.height),
+  );
   const width = Math.max(1, Math.round(image.width * scale));
   const height = Math.max(1, Math.round(image.height * scale));
 
@@ -140,7 +147,9 @@ async function createTransparentImage(image: ImageBitmap, mask: HTMLCanvasElemen
   alphaCanvas.width = width;
   alphaCanvas.height = height;
 
-  const alphaContext = alphaCanvas.getContext("2d", { willReadFrequently: true });
+  const alphaContext = alphaCanvas.getContext("2d", {
+    willReadFrequently: true,
+  });
   if (!alphaContext) {
     throw new Error("Unable to resize the foreground mask");
   }
@@ -200,7 +209,6 @@ export async function removeBackgroundWithU2Netp(file: File): Promise<Blob> {
     image.close();
   }
 }
-
 
 /** Prefer BiRefNet Lite. Keep U²-Netp if the browser cannot run it. */
 export async function removeBackground(file: File): Promise<Blob> {
