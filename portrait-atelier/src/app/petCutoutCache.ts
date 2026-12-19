@@ -8,6 +8,7 @@ const DATABASE = "portrait-atelier";
 const STORE = "photographs";
 const PREFIX = "full-pet-cutout-v1:";
 const running = new Map<string, Promise<Blob>>();
+let cacheClosed = false;
 
 function keyFor(file: File): string {
   return PREFIX +
@@ -64,6 +65,11 @@ async function saveCached(key: string, blob: Blob): Promise<void> {
 }
 
 export function getPetCutoutBlob(file: File): Promise<Blob> {
+  if (cacheClosed) {
+    return Promise.reject(
+      new Error("The consultation has been closed."),
+    );
+  }
   const key = keyFor(file);
   const existing = running.get(key);
   if (existing) return existing;
@@ -100,4 +106,16 @@ export function getPetCutoutBlob(file: File): Promise<Blob> {
     if (running.get(key) === task) running.delete(key);
   });
   return task;
+}
+
+/**
+ * Prevents new cutout processing and waits for existing
+ * tasks to settle before the consultation draft is cleared.
+ */
+export async function closePetCutoutCache(): Promise<void> {
+  cacheClosed = true;
+
+  await Promise.allSettled(Array.from(running.values()));
+
+  running.clear();
 }
