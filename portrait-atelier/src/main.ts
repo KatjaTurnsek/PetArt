@@ -664,6 +664,22 @@ async function startAtelier(): Promise<void> {
 
   goToStep(initialStep);
 
+  // The wordmark returns to Welcome without resetting the current draft.
+  // Confirmation replaces this link with its own fresh-consultation action.
+  document.querySelector<HTMLAnchorElement>("a.atelier-brand")
+    ?.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (hasCompletedEnquiry() || isCapturingPreview) return;
+
+      // Do not leave an enquiry while its submission or recovery is locked.
+      const enquiryName = document.querySelector<HTMLInputElement>("#enquiry-name");
+      if (atelierState.currentStep === 7 && enquiryName?.readOnly) return;
+
+      goToStep(1);
+      document.querySelector<HTMLElement>("#welcome-heading")
+        ?.focus({ preventScroll: true });
+    });
+
   // Reveal the restored screen and progress navigation together.
   document.querySelectorAll<HTMLElement>("[data-atelier-initialising]")
     .forEach((element) => {
