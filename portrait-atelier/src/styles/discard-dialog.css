@@ -1,0 +1,49 @@
+/* Native modal for the destructive consultation discard action. */
+#atelier-discard-dialog {
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: clamp(20px, 5vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--border-radius);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+#atelier-discard-dialog::backdrop {
+  background: var(--ink);
+  opacity: 0.45;
+}
+
+#atelier-discard-title {
+  margin: 0 0 12px;
+  font: 400 clamp(22px, 5vw, 28px)/1.3 var(--serif);
+}
+
+#atelier-discard-description {
+  font: 400 14px/1.6 var(--sans);
+  color: var(--ink);
+}
+
+.atelier-discard-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.atelier-discard-dialog-actions .btn {
+  flex: 1 1 150px;
+  min-height: 44px;
+  padding: 10px 12px;
+  font: 600 14px/1.4 var(--sans);
+}
+
+#atelier-discard-dialog .btn-primary:hover {
+  background: var(--ink-hover, var(--ink));
+}
+
+#atelier-discard-dialog .btn:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+}
