@@ -1,7 +1,7 @@
 import { removeBackgroundWithBiRefNet } from "./birefnetLite";
 import * as ort from "onnxruntime-web/wasm";
 
-const MODEL_URL = "/models/u2netp.onnx";
+const MODEL_URL = `${import.meta.env.BASE_URL}models/u2netp.onnx`;
 const MODEL_SIZE = 320;
 const MAX_OUTPUT_DIMENSION = 1600;
 

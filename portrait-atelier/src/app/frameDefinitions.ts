@@ -40,8 +40,8 @@ export const FRAME_DEFINITIONS: Record<Exclude<FrameStyle, "none">, FrameDefinit
     id: "rustic",
     label: "Rustic wood",
     assets: {
-      corner: "/frames/rustic-corner.png",
-      edge: "/frames/rustic-edge.png",
+      corner: `${import.meta.env.BASE_URL}frames/rustic-corner.png`,
+      edge: `${import.meta.env.BASE_URL}frames/rustic-edge.png`,
     },
     geometry: {
       previewWidthRatio: 0.065,
@@ -55,8 +55,8 @@ export const FRAME_DEFINITIONS: Record<Exclude<FrameStyle, "none">, FrameDefinit
     id: "antique-gold",
     label: "Antique gold",
     assets: {
-      corner: "/frames/antique-gold-corner.png",
-      edge: "/frames/antique-gold-edge.png",
+      corner: `${import.meta.env.BASE_URL}frames/antique-gold-corner.png`,
+      edge: `${import.meta.env.BASE_URL}frames/antique-gold-edge.png`,
     },
     geometry: {
       previewWidthRatio: 0.085,
@@ -70,8 +70,8 @@ export const FRAME_DEFINITIONS: Record<Exclude<FrameStyle, "none">, FrameDefinit
     id: "natural-wood",
     label: "Natural wood",
     assets: {
-      corner: "/frames/natural-wood-corner.png",
-      edge: "/frames/natural-wood-edge.png",
+      corner: `${import.meta.env.BASE_URL}frames/natural-wood-corner.png`,
+      edge: `${import.meta.env.BASE_URL}frames/natural-wood-edge.png`,
     },
     geometry: {
       previewWidthRatio: 0.055,
@@ -83,19 +83,19 @@ export const FRAME_DEFINITIONS: Record<Exclude<FrameStyle, "none">, FrameDefinit
   },
   "soft-white": {
     id: "soft-white", label: "Soft white",
-    assets: { corner: "/frames/soft-white-corner.png", edge: "/frames/soft-white-edge.png" },
+    assets: { corner: `${import.meta.env.BASE_URL}frames/soft-white-corner.png`, edge: `${import.meta.env.BASE_URL}frames/soft-white-edge.png` },
     geometry: { previewWidthRatio: 0.06, minPreviewPx: 8, maxPreviewPx: 30, mouldingWidthMm: null },
     rendering: { plannedRailMode: "stretch", profileDepthPx: 278, railCrop: { x: 0, y: 0, width: 1980, height: 278 } },
   },
   "dark-walnut": {
     id: "dark-walnut", label: "Dark walnut",
-    assets: { corner: "/frames/dark-walnut-corner.png", edge: "/frames/dark-walnut-edge.png" },
+    assets: { corner: `${import.meta.env.BASE_URL}frames/dark-walnut-corner.png`, edge: `${import.meta.env.BASE_URL}frames/dark-walnut-edge.png` },
     geometry: { previewWidthRatio: 0.06, minPreviewPx: 8, maxPreviewPx: 30, mouldingWidthMm: null },
     rendering: { plannedRailMode: "stretch", profileDepthPx: 278, railCrop: { x: 0, y: 0, width: 128, height: 278 } },
   },
   "classic-black": {
     id: "classic-black", label: "Classic black",
-    assets: { corner: "/frames/classic-black-corner.png", edge: "/frames/classic-black-edge.png" },
+    assets: { corner: `${import.meta.env.BASE_URL}frames/classic-black-corner.png`, edge: `${import.meta.env.BASE_URL}frames/classic-black-edge.png` },
     geometry: { previewWidthRatio: 0.06, minPreviewPx: 8, maxPreviewPx: 30, mouldingWidthMm: null },
     rendering: { plannedRailMode: "stretch", profileDepthPx: 278, railCrop: { x: 0, y: 0, width: 680, height: 278 } },
   },

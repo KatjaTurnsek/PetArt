@@ -16,10 +16,10 @@ type RoomSaved = {
   offsets: Point[];
 };
 const ROOM_PRESETS: Record<Exclude<RoomId, "upload">, { url: string; alt: TranslationKey }> = {
-  warm: { url: "/rooms/warm-living-room.webp", alt: "roomWarm" },
-  classic: { url: "/rooms/classic-interior.webp", alt: "roomClassic" },
-  modern: { url: "/rooms/modern-interior.webp", alt: "roomModern" },
-  dark: { url: "/rooms/dark-study.webp", alt: "roomDark" },
+  warm: { url: `${import.meta.env.BASE_URL}rooms/warm-living-room.webp`, alt: "roomWarm" },
+  classic: { url: `${import.meta.env.BASE_URL}rooms/classic-interior.webp`, alt: "roomClassic" },
+  modern: { url: `${import.meta.env.BASE_URL}rooms/modern-interior.webp`, alt: "roomModern" },
+  dark: { url: `${import.meta.env.BASE_URL}rooms/dark-study.webp`, alt: "roomDark" },
 };
 const FRAME_LABELS: Record<FrameStyle, TranslationKey> = {
   none: "frameNone", rustic: "frameRustic", "antique-gold": "frameGold",

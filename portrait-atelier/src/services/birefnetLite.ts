@@ -1,7 +1,7 @@
 import * as ort from "onnxruntime-web/wasm";
 
 /** Experimental BiRefNet Lite backend. Do not replace the production remover yet. */
-const MODEL_PATH = "/models/birefnet_lite_512_fp16w.onnx";
+const MODEL_PATH = `${import.meta.env.BASE_URL}models/birefnet_lite_512_fp16w.onnx`;
 const MODEL_SIZE = 512;
 const MAX_OUTPUT_DIMENSION = 1600;
 const MEAN = [0.485, 0.456, 0.406] as const;

@@ -19,25 +19,25 @@ interface FrameAsset {
 
 const FRAME_ASSETS: Record<DecoratedStyle, FrameAsset> = {
   rustic: {
-    corner: "/frames/rustic-corner.png?v=3",
-    edge: "/frames/rustic-edge.png?v=3",
+    corner: `${import.meta.env.BASE_URL}frames/rustic-corner.png?v=3`,
+    edge: `${import.meta.env.BASE_URL}frames/rustic-edge.png?v=3`,
     cornerScale: 1,
   },
 
   "antique-gold": {
-    corner: "/frames/antique-gold-corner.png?v=4",
-    edge: "/frames/antique-gold-edge.png?v=4",
+    corner: `${import.meta.env.BASE_URL}frames/antique-gold-corner.png?v=4`,
+    edge: `${import.meta.env.BASE_URL}frames/antique-gold-edge.png?v=4`,
     cornerScale: 1.18,
   },
 
   "natural-wood": {
-    corner: "/frames/natural-wood-corner.png?v=3",
-    edge: "/frames/natural-wood-edge.png?v=3",
+    corner: `${import.meta.env.BASE_URL}frames/natural-wood-corner.png?v=3`,
+    edge: `${import.meta.env.BASE_URL}frames/natural-wood-edge.png?v=3`,
     cornerScale: 1,
   },
-  "soft-white": { corner: "/frames/soft-white-corner.png", edge: "/frames/soft-white-edge.png", cornerScale: 1 },
-  "dark-walnut": { corner: "/frames/dark-walnut-corner.png", edge: "/frames/dark-walnut-edge.png", cornerScale: 1 },
-  "classic-black": { corner: "/frames/classic-black-corner.png", edge: "/frames/classic-black-edge.png", cornerScale: 1 },
+  "soft-white": { corner: `${import.meta.env.BASE_URL}frames/soft-white-corner.png`, edge: `${import.meta.env.BASE_URL}frames/soft-white-edge.png`, cornerScale: 1 },
+  "dark-walnut": { corner: `${import.meta.env.BASE_URL}frames/dark-walnut-corner.png`, edge: `${import.meta.env.BASE_URL}frames/dark-walnut-edge.png`, cornerScale: 1 },
+  "classic-black": { corner: `${import.meta.env.BASE_URL}frames/classic-black-corner.png`, edge: `${import.meta.env.BASE_URL}frames/classic-black-edge.png`, cornerScale: 1 },
 };
 
 const decodedImages = new Map<string, Promise<HTMLImageElement>>();

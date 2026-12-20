@@ -62,8 +62,8 @@ export const backgroundSelection: BackgroundSelection = {
 };
 
 const EXAMPLE_MEADOW_PATHS = [
-  "/images/examples/example-background-desktop.webp",
-  "/images/example-background-desktop.webp",
+  `${import.meta.env.BASE_URL}images/examples/example-background-desktop.webp`,
+  `${import.meta.env.BASE_URL}images/example-background-desktop.webp`,
 ];
 const EXAMPLE_MEADOW_NAME = "atelier-example-meadow.webp";
 const EXAMPLE_MEADOW_TIMESTAMP = 1_700_000_000_000;

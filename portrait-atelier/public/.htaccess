@@ -1,0 +1,21 @@
+# Portrait Atelier only. Deploy inside /portrait-atelier/.
+<IfModule mod_headers.c>
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    Header always set Cross-Origin-Embedder-Policy "require-corp"
+
+    # Unversioned HTML and other public assets must remain revalidatable.
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+    <FilesMatch "\.(onnx|png|webp|jpe?g|svg)$">
+        Header set Cache-Control "public, max-age=86400"
+    </FilesMatch>
+    # Vite content-hashed bundles and fonts only.
+    <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|wasm|woff2?|mjs)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+<IfModule mod_mime.c>
+    AddType application/wasm .wasm
+    AddType application/octet-stream .onnx
+</IfModule>
