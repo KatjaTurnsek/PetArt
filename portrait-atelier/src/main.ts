@@ -1,4 +1,6 @@
 import "./style.css";
+import { initAnalytics } from "./app/analytics";
+import { initCookieConsent } from "./components/cookieConsent";
 import { initLanguage, translateProgress } from "./i18n";
 import { initAtelierIcons } from "./components/atelierIcons";
 import { initStageMenu, updateStageMenu } from "./components/atelierStageMenu";
@@ -553,6 +555,8 @@ async function startAtelier(): Promise<void> {
   initAtelierIcons();
   initStageMenu();
   initLanguage();
+  initCookieConsent();
+  initAnalytics();
   if (hasCompletedEnquiry()) {
     showConfirmation();
     return;
