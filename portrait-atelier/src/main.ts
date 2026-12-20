@@ -8,6 +8,7 @@ import "./styles/frameSelection.css";
 import "./styles/roomVisualiser.css";
 import "./styles/canvasDimensions.css";
 
+import { initDraftActivityTracking } from "./app/consultationDraftActivity";
 import { atelierState } from "./app/atelierState";
 import { loadPhoto } from "./app/photoStorage";
 
@@ -683,6 +684,8 @@ async function startAtelier(): Promise<void> {
       document.querySelector<HTMLElement>("#welcome-heading")
         ?.focus({ preventScroll: true });
     });
+
+  initDraftActivityTracking(hasCompletedEnquiry);
 
   // Reveal the restored screen and progress navigation together.
   document.querySelectorAll<HTMLElement>("[data-atelier-initialising]")

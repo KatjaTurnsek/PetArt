@@ -1,3 +1,5 @@
+import { DRAFT_ACTIVITY_KEY } from "./consultationDraftActivity";
+
 /** Remove only Atelier's completed draft, leaving site preferences intact. */
 async function clearDraftStore(
   databaseName: string,
@@ -54,6 +56,7 @@ export async function clearStoredConsultationDraft(): Promise<void> {
     "portrait-atelier-room-settings-v1",
     "portrait-atelier-room-scale-signature-v1",
     "atelier-example-photos-v1",
+    DRAFT_ACTIVITY_KEY,
   ];
 
   for (const key of Object.keys(localStorage)) {
