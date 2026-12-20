@@ -1,4 +1,5 @@
 import { t } from "../i18n";
+import { clearStoredConsultationDraft } from "../app/consultationDraftStorage";
 import { closePetCutoutCache } from "../app/petCutoutCache";
 import { closeMultiPetPreview } from "../app/multiPetPreview";
 
@@ -18,82 +19,12 @@ export function hasCompletedEnquiry(): boolean {
   }
 }
 
-/** Remove only Atelier's completed draft, leaving site preferences intact. */
-async function clearDraftStore(
-  databaseName: string,
-  storeName: string,
-): Promise<void> {
-  const database = await new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open(databaseName, 1);
-
-    request.onupgradeneeded = () => {
-      if (!request.result.objectStoreNames.contains(storeName)) {
-        request.result.createObjectStore(storeName);
-      }
-    };
-
-    request.onsuccess = () => resolve(request.result);
-
-    request.onerror = () =>
-      reject(request.error ?? new Error("Atelier storage is unavailable."));
-
-    request.onblocked = () => reject(new Error("Atelier storage is blocked."));
-  });
-
-  try {
-    await new Promise<void>((resolve, reject) => {
-      const transaction = database.transaction(storeName, "readwrite");
-
-      transaction.objectStore(storeName).clear();
-
-      transaction.oncomplete = () => resolve();
-
-      transaction.onerror = () =>
-        reject(transaction.error ?? new Error("Draft cleanup failed."));
-
-      transaction.onabort = () =>
-        reject(transaction.error ?? new Error("Draft cleanup was cancelled."));
-    });
-  } finally {
-    database.close();
-  }
-}
-
-/**
- * Remove locally stored consultation data after successful submission.
- * Preserve language, consent and unrelated website preferences.
- */
+/** Remove the completed draft after outstanding preview work has stopped. */
 async function clearConsultationDraft(): Promise<void> {
   // Stop preview preparation before closing the underlying cutout cache.
   await closeMultiPetPreview();
   await closePetCutoutCache();
-
-  await Promise.all([
-    clearDraftStore("portrait-atelier", "photographs"),
-    clearDraftStore("portrait-atelier-room-v1", "assets"),
-  ]);
-
-  const draftKeys = [
-    "portrait-atelier-canvas-v1",
-    "portrait-atelier-frame-v1",
-    "portrait-atelier-room-settings-v1",
-    "portrait-atelier-room-scale-signature-v1",
-    "atelier-example-photos-v1",
-  ];
-
-  for (const key of Object.keys(localStorage)) {
-    if (
-      draftKeys.includes(key) ||
-      key.startsWith("atelier:ground-shadow:") ||
-      key.startsWith("atelier:ground-shadow-settings:")
-    ) {
-      localStorage.removeItem(key);
-    }
-  }
-
-  sessionStorage.removeItem("atelier-current-step");
-  sessionStorage.removeItem("atelier-furthest-step");
-  sessionStorage.removeItem("portrait-atelier-enquiry-recovery-v1");
+  await clearStoredConsultationDraft();
 }
 
 /**
