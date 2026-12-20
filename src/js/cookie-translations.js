@@ -7,7 +7,7 @@
     en: {
       title: "Cookie preferences",
       description:
-        "I use optional analytics cookies to understand how visitors use my website and improve their experience.",
+        "Optional analytics cookies help me understand and improve your experience.",
       accept: "Accept",
       decline: "Decline",
       settings: "Cookie settings",
@@ -18,7 +18,7 @@
     sv: {
       title: "Cookieinställningar",
       description:
-        "Jag använder valfria analyscookies för att förstå hur besökare använder min webbplats och förbättra besöksupplevelsen.",
+        "Valfria analyscookies hjälper mig att förstå och förbättra din upplevelse.",
       accept: "Godkänn",
       decline: "Avböj",
       settings: "Cookieinställningar",
@@ -29,7 +29,7 @@
     sl: {
       title: "Nastavitve piškotkov",
       description:
-        "Uporabljam neobvezne analitične piškotke za boljše razumevanje uporabe spletne strani in izboljšanje uporabniške izkušnje.",
+        "Neobvezni analitični piškotki mi pomagajo razumeti in izboljšati vašo izkušnjo.",
       accept: "Sprejmi",
       decline: "Zavrni",
       settings: "Nastavitve piškotkov",
