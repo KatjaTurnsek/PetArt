@@ -1,6 +1,31 @@
 import type { EnquiryPayload, EnquiryResponse } from "./enquiryApi";
 
 const STORAGE_KEY = "portrait-atelier-enquiry-recovery-v1";
+export const ENQUIRY_PROTECTION_KEY = "portrait-atelier-enquiry-protection-v1";
+const ORPHAN_PROTECTION_MS = 30 * 24 * 60 * 60 * 1000;
+
+/** Protect recovery in this tab, or recently interrupted uploads in another tab.
+ * An expired marker is not evidence that the server enquiry was cancelled.
+ */
+export function isEnquiryDraftProtected(): boolean {
+  // Read the raw record: even an older or invalid record should not be silently erased.
+  if (sessionStorage.getItem(STORAGE_KEY) !== null) return true;
+
+  const marker = localStorage.getItem(ENQUIRY_PROTECTION_KEY);
+  if (marker === null) return false;
+
+  const timestamp = Number(marker);
+  const now = Date.now();
+  if (!Number.isSafeInteger(timestamp) || timestamp <= 0 || timestamp > now) {
+    // Unknown age: start a conservative protection period instead of deleting.
+    localStorage.setItem(ENQUIRY_PROTECTION_KEY, String(now));
+    return true;
+  }
+
+  // Without a recovery record, stop protecting the local draft after 30 days.
+  // This is well beyond the current 24-hour server upload window.
+  return now - timestamp < ORPHAN_PROTECTION_MS;
+}
 
 export interface SavedEnquiryReference {
   key: string;
@@ -28,6 +53,8 @@ export interface SavedEnquiryProgress {
 export function saveEnquiryProgress(
   progress: SavedEnquiryProgress,
 ): void {
+  // Persist the non-sensitive marker before any server request can begin.
+  localStorage.setItem(ENQUIRY_PROTECTION_KEY, String(Date.now()));
   sessionStorage.setItem(
     STORAGE_KEY,
     JSON.stringify(progress),
@@ -130,4 +157,10 @@ export function loadEnquiryProgress(): SavedEnquiryProgress | null {
  */
 export function clearEnquiryProgress(): void {
   sessionStorage.removeItem(STORAGE_KEY);
+  try {
+    localStorage.removeItem(ENQUIRY_PROTECTION_KEY);
+  } catch (error: unknown) {
+    // A stale marker is conservative; it must not invalidate server completion.
+    console.warn("Atelier recovery protection could not be cleared.", error);
+  }
 }

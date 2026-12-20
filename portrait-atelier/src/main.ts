@@ -10,6 +10,7 @@ import "./styles/canvasDimensions.css";
 
 import { acquireConsultationDraftLock, showDraftLockFeedback } from "./app/consultationDraftLock";
 import { initDraftActivityTracking } from "./app/consultationDraftActivity";
+import { prepareConsultationDraft, initDraftDiscard } from "./app/consultationDraftLifecycle";
 import { atelierState } from "./app/atelierState";
 import { loadPhoto } from "./app/photoStorage";
 
@@ -576,6 +577,8 @@ async function startAtelier(): Promise<void> {
     showConfirmation();
     return;
   }
+  // No screen storage writers have been started yet.
+  await prepareConsultationDraft();
   initProgressNavigation();
   initNavigation();
 
@@ -700,6 +703,7 @@ async function startAtelier(): Promise<void> {
     });
 
   initDraftActivityTracking(hasCompletedEnquiry);
+  initDraftDiscard(() => isCapturingPreview || hasCompletedEnquiry());
 
   // Reveal the restored screen and progress navigation together.
   document.querySelectorAll<HTMLElement>("[data-atelier-initialising]")

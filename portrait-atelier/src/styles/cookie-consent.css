@@ -198,3 +198,9 @@ html:has(.atelier-consent:not([hidden]) #cookie-consent:not([hidden])) {
     scroll-padding-bottom: 200px;
   }
 }
+
+/* Keep the optional discard action out of the open consent strip. */
+#atelier-draft-actions[hidden],
+.atelier-consent:has(#cookie-consent:not([hidden])) #atelier-draft-actions {
+  display: none;
+}

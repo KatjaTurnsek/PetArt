@@ -86,6 +86,8 @@ function configureWelcomeAction(): void {
 /** Show only after server-confirmed completion, not after upload alone. */
 export function showConfirmation(): void {
   completed = true;
+  const draftActions = document.querySelector<HTMLElement>("#atelier-draft-actions");
+  if (draftActions) draftActions.hidden = true;
 
   try {
     window.history.replaceState(

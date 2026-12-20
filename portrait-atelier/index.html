@@ -1939,6 +1939,9 @@
           <div class="atelier-consent-links">
             <button type="button" id="cookie-settings" aria-controls="cookie-consent" aria-expanded="false">Cookie settings</button>
             <a id="cookie-consent-privacy" href="https://pet-art.net/html/terms-privacy.html">Privacy &amp; cookie policy</a>
+            <span id="atelier-draft-actions" hidden>
+              <button type="button" id="atelier-discard-draft">Discard consultation</button>
+            </span>
           </div>
           <section id="cookie-consent" aria-labelledby="cookie-consent-title" hidden>
             <h2 id="cookie-consent-title">Cookie preferences</h2>
@@ -1951,6 +1954,15 @@
         </div>
       </footer>
     </div>
+
+    <dialog id="atelier-discard-dialog" aria-labelledby="atelier-discard-title" aria-describedby="atelier-discard-description">
+      <h2 id="atelier-discard-title">Discard consultation?</h2>
+      <p id="atelier-discard-description">Your saved photographs and portrait choices will be removed from this browser. This cannot be undone.</p>
+      <form method="dialog" class="atelier-discard-dialog-actions">
+        <button type="submit" value="cancel" class="btn btn-primary" autofocus>Keep consultation</button>
+        <button type="submit" value="discard" class="btn btn-secondary">Discard consultation</button>
+      </form>
+    </dialog>
 
     <script type="module" src="/src/main.ts"></script>
   </body>
