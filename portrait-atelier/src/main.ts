@@ -8,6 +8,7 @@ import "./styles/frameSelection.css";
 import "./styles/roomVisualiser.css";
 import "./styles/canvasDimensions.css";
 
+import { acquireConsultationDraftLock, showDraftLockFeedback } from "./app/consultationDraftLock";
 import { initDraftActivityTracking } from "./app/consultationDraftActivity";
 import { atelierState } from "./app/atelierState";
 import { loadPhoto } from "./app/photoStorage";
@@ -554,10 +555,23 @@ function initNavigation(): void {
 async function startAtelier(): Promise<void> {
   // Navigation
   initAtelierIcons();
-  initStageMenu();
   initLanguage();
   initCookieConsent();
   initAnalytics();
+
+  // Acquire exclusive draft access before any restoration or cleanup.
+  const draftLock = await acquireConsultationDraftLock();
+  if (draftLock !== "acquired") {
+    showDraftLockFeedback(draftLock);
+    return;
+  }
+
+  // Reacquire ownership if a browser restores this document from history.
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) window.location.reload();
+  });
+
+  initStageMenu();
   if (hasCompletedEnquiry()) {
     showConfirmation();
     return;
