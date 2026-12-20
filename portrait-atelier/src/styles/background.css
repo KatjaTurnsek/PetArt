@@ -1431,3 +1431,32 @@
     display: none !important;
   }
 }
+
+/* Mobile scenery editing must not capture scrolling outside fine-tune mode. */
+.background-mobile-drag-hint { display: none; }
+@media (max-width: 899px), (pointer: coarse) {
+  .background-screen .background-studio:not(:has(.is-adjusting)) .background-preview-canvas {
+    touch-action: pan-y; cursor: default;
+  }
+  .background-screen .background-mobile-drag-hint {
+    display: flex; align-items: center; gap: 6px; margin: 0;
+    color: var(--muted); font: 400 12px/1.4 var(--sans);
+  }
+  .background-mobile-drag-hint svg { width: 18px; height: 18px; color: var(--olive); flex: none; }
+}
+@media (max-width: 899px) {
+  .background-screen .is-adjusting .background-finetune > .background-studio-preview { margin: 0 8px 4px; }
+  .background-screen .is-adjusting .background-preview-canvas {
+    width: min(100%, calc(21svh * var(--background-aspect, 0.8)));
+  }
+  .background-screen .is-adjusting .background-finetune-controls {
+    margin: 0 8px; padding: 6px 3px; gap: 6px; max-height: none; overflow: visible;
+  }
+  .background-screen .is-adjusting .background-control-group { gap: 4px; }
+  .background-screen .is-adjusting .background-control-heading { font-size: 13px; }
+  .background-screen .is-adjusting .background-blur-preset { min-height: 36px; padding: 4px; }
+  .background-screen .is-adjusting .background-control-group > input[type="range"] { min-height: 36px; }
+  .background-screen .is-adjusting .background-finetune-help { margin: 0; font-size: 12px; }
+  .background-screen .is-adjusting .background-finetune-reset,
+  .background-screen .is-adjusting .background-finetune-done { min-height: 36px; padding-block: 4px; }
+}

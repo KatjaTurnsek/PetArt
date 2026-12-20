@@ -1,3 +1,4 @@
+import { preparePhoto, PhotoPreparationError } from "../app/preparePhoto";
 import { t, type TranslationKey } from "../i18n";
 import { initAtelierIcons } from "../components/atelierIcons";
 import {
@@ -438,6 +439,42 @@ export function initPhotoUpload(): void {
     return true;
   }
 
+  let preparingPhotos = false;
+
+  async function prepareAndHandlePhotos(files: File[]): Promise<void> {
+    if (!files.length || preparingPhotos) return;
+    const available = mode === "one" ? 1 : (isUsingExamplePhotos() ? MAX_PETS : MAX_PETS - atelierState.portrait.subjects.length);
+    if (files.length > available) {
+      announce("photoAvailable", available);
+      elements.photoInput.value = "";
+      return;
+    }
+    preparingPhotos = true;
+    const originalMode = mode;
+    const originalSubjects = atelierState.portrait.subjects.slice();
+    const originalExampleVersion = exampleLoadVersion;
+    elements.photoInput.disabled = true;
+    announce("photoFilePreparing");
+    try {
+      const prepared: File[] = [];
+      for (const file of files) prepared.push(await preparePhoto(file));
+      if (atelierState.currentStep !== 2 || originalMode !== mode ||
+          exampleLoadVersion !== originalExampleVersion ||
+          originalSubjects.length !== atelierState.portrait.subjects.length ||
+          originalSubjects.some((subject, i) => subject !== atelierState.portrait.subjects[i])) return;
+      handlePhotos(prepared);
+    } catch (error) {
+      const reason = error instanceof PhotoPreparationError ? error.reason : "decode";
+      announce(reason === "size" ? "photoInvalidSize" : reason === "type" ? "photoInvalidType" : "photoDecodeError");
+    } finally {
+      preparingPhotos = false;
+      elements.photoInput.value = "";
+      elements.photoInput.disabled = false;
+      if (lastFeedback?.key === "photoFilePreparing") announce("");
+      render();
+    }
+  }
+
   function handlePhotos(files: File[]): void {
     if (files.length === 0) return;
     if (!files.every(validPhoto)) return;
@@ -698,8 +735,7 @@ export function initPhotoUpload(): void {
   });
 
   elements.photoInput.addEventListener("change", () => {
-    handlePhotos(Array.from(elements.photoInput.files ?? []));
-    elements.photoInput.value = "";
+    void prepareAndHandlePhotos(Array.from(elements.photoInput.files ?? []));
   });
 
   elements.uploadLabel.addEventListener("dragover", (event: DragEvent) => {
@@ -712,7 +748,7 @@ export function initPhotoUpload(): void {
   elements.uploadLabel.addEventListener("drop", (event: DragEvent) => {
     event.preventDefault();
     elements.uploadLabel.classList.remove("is-dragging");
-    handlePhotos(Array.from(event.dataTransfer?.files ?? []));
+    void prepareAndHandlePhotos(Array.from(event.dataTransfer?.files ?? []));
   });
 
   document.addEventListener("atelier:photo-screen-opened", render);

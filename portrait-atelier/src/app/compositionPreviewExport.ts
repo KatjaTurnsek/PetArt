@@ -1,4 +1,5 @@
 import { toBlob } from "html-to-image";
+import { rasterizeFramePreview } from "./compositionPreviewRaster";
 import { atelierState } from "./atelierState";
 import { drawMultiPetComposition, preparePetCutout } from "./multiPetPreview";
 
@@ -124,29 +125,27 @@ export async function captureCompositionPreview(): Promise<Blob> {
         });
     });
 
-    const blob = await toBlob(visualiser, {
-        pixelRatio: 2,
-        backgroundColor: "#ffffff",
-        cacheBust: false,
-
-        // Exclude hidden elements that are not part
-        // of the customer's visible composition.
-        filter: (node) => {
-            if (!(node instanceof HTMLElement)) {
-                return true;
-            }
-
-            if (node.hidden) {
-                return false;
-            }
-
-            return getComputedStyle(node).display !== "none";
-        },
-    });
-
-    if (!blob || blob.size === 0) {
-        throw new Error("The composition preview could not be exported.");
+    // iOS uses the prepared raster layers directly, avoiding foreignObject
+    // rendering and large temporary SVG images. Desktop keeps the existing export.
+    const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (ios) {
+        // Do not fall back to SVG foreignObject on iOS: it can return a
+        // valid but empty PNG even when the displayed photograph is correct.
+        return rasterizeFramePreview(visualiser);
     }
 
-    return blob;
+    try {
+        const blob = await toBlob(visualiser, {
+            pixelRatio: 2,
+            backgroundColor: "#ffffff",
+            cacheBust: false,
+            filter: (node) => !(node instanceof HTMLElement) ||
+                (!node.hidden && getComputedStyle(node).display !== "none"),
+        });
+        if (!blob || blob.size === 0) throw new Error("The composition preview could not be exported.");
+        return blob;
+    } catch {
+        return rasterizeFramePreview(visualiser);
+    }
 }

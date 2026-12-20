@@ -1,5 +1,6 @@
 import { initMultiPetComposition } from "./multiPetComposition";
 import { atelierState } from "../app/atelierState";
+import { COMPOSITION_REFERENCE_WIDTH, getCoverComposition } from "../app/compositionGeometry";
 
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 3;
@@ -58,84 +59,41 @@ export function initCanvasComposition(): void {
     return elements.preview.querySelector<HTMLImageElement>(".size-preview-image");
   }
 
-  /**
-   * Calculates the minimum dimensions needed
-   * to cover the canvas, including zoom.
-   */
-  function getImageDimensions(image: HTMLImageElement): { width: number; height: number } | null {
-    const canvasWidth = elements.preview.clientWidth;
-
-    const canvasHeight = elements.preview.clientHeight;
-
-    if (
-      canvasWidth <= 0 ||
-      canvasHeight <= 0 ||
-      image.naturalWidth <= 0 ||
-      image.naturalHeight <= 0
-    ) {
-      return null;
-    }
-
-    const coverScale = Math.max(
-      canvasWidth / image.naturalWidth,
-      canvasHeight / image.naturalHeight
-    );
-
-    const zoom = clamp(Number(composition.zoom) || MIN_ZOOM, MIN_ZOOM, MAX_ZOOM);
-
-    return {
-      width: image.naturalWidth * coverScale * zoom,
-
-      height: image.naturalHeight * coverScale * zoom,
-    };
-  }
-
-  /**
-   * Applies the photograph's zoom and position.
-   * Prevents blank canvas edges from appearing.
-   */
+  /** Apply one reference crop, independent of the displayed canvas size. */
   function renderComposition(): void {
     const image = getImage();
+    if (!image || !elements.preview.classList.contains("is-composition-active")) return;
+    const width = elements.preview.clientWidth;
+    const height = elements.preview.clientHeight;
+    if (width <= 0 || height <= 0) return;
+    const selected = atelierState.canvas;
+    const ratio = selected.width && selected.height ? selected.width / selected.height : width / height;
+    const crop = getCoverComposition(ratio, image.naturalWidth, image.naturalHeight, composition.zoom, composition.offsetX, composition.offsetY);
+    if (!crop) return;
+    composition.offsetX = crop.offsetX;
+    composition.offsetY = crop.offsetY;
+    applyCrop(elements.preview, image, crop);
 
-    if (!image || !elements.preview.classList.contains("is-composition-active")) {
-      return;
+    const comparison = document.querySelector<HTMLElement>("#size-preview-first");
+    const comparisonImage = comparison?.querySelector<HTMLImageElement>(".size-preview-image");
+    if (comparison && comparisonImage && comparison.clientWidth > 0 && comparison.clientHeight > 0) {
+      const alternative = getCoverComposition(comparison.clientWidth / comparison.clientHeight,
+        image.naturalWidth, image.naturalHeight, composition.zoom, composition.offsetX, composition.offsetY);
+      if (alternative) {
+        comparison.classList.add("is-composition-comparison");
+        applyCrop(comparison, comparisonImage, alternative);
+      }
     }
-
-    const dimensions = getImageDimensions(image);
-
-    if (!dimensions) {
-      return;
-    }
-
-    const canvasWidth = elements.preview.clientWidth;
-
-    const canvasHeight = elements.preview.clientHeight;
-
-    const maxOffsetX = Math.max(0, (dimensions.width - canvasWidth) / 2);
-
-    const maxOffsetY = Math.max(0, (dimensions.height - canvasHeight) / 2);
-
-    composition.offsetX = clamp(composition.offsetX, -maxOffsetX, maxOffsetX);
-
-    composition.offsetY = clamp(composition.offsetY, -maxOffsetY, maxOffsetY);
-
-    // Explicit pixel dimensions override the
-    // original preview's CSS sizing.
-    image.style.width = `${dimensions.width}px`;
-
-    image.style.height = `${dimensions.height}px`;
-
-    // Centre the image, then apply drag offsets.
-    image.style.transform = `translate(
-      calc(-50% + ${composition.offsetX}px),
-      calc(-50% + ${composition.offsetY}px)
-    )`;
-
-    elements.zoomSlider.value = String(
-      clamp(Number(composition.zoom) || MIN_ZOOM, MIN_ZOOM, MAX_ZOOM)
-    );
-
+    elements.zoomSlider.value = String(clamp(Number(composition.zoom) || MIN_ZOOM, MIN_ZOOM, MAX_ZOOM));
     elements.zoomValue.textContent = `${Math.round(Number(elements.zoomSlider.value) * 100)}%`;
+  }
+
+  function applyCrop(container: HTMLElement, image: HTMLImageElement, crop: NonNullable<ReturnType<typeof getCoverComposition>>): void {
+    const scaleX = container.clientWidth / COMPOSITION_REFERENCE_WIDTH;
+    const scaleY = container.clientHeight / crop.canvasHeight;
+    image.style.width = `${crop.width * scaleX}px`;
+    image.style.height = `${crop.height * scaleY}px`;
+    image.style.transform = `translate(calc(-50% + ${crop.offsetX * scaleX}px), calc(-50% + ${crop.offsetY * scaleY}px))`;
   }
 
   /**
@@ -145,6 +103,7 @@ export function initCanvasComposition(): void {
   function refreshComposition(): void {
     const image = getImage();
 
+    document.querySelector("#size-preview-first")?.classList.remove("is-composition-comparison");
     // Multi-pet editing is handled by its own Konva canvas.
     if (atelierState.portrait.subjects.length > 1) {
       elements.controls.hidden = true;
@@ -184,6 +143,8 @@ export function initCanvasComposition(): void {
    * Begin dragging the photograph.
    */
   elements.preview.addEventListener("pointerdown", (event) => {
+    const mobile = window.matchMedia("(max-width: 899px)").matches;
+    if (mobile && !elements.preview.closest(".mobile-composition-finetune[open]")) return;
     if (event.button !== 0 || !elements.preview.classList.contains("is-composition-active")) {
       return;
     }
@@ -210,9 +171,11 @@ export function initCanvasComposition(): void {
       return;
     }
 
-    composition.offsetX = initialOffsetX + event.clientX - dragStartX;
-
-    composition.offsetY = initialOffsetY + event.clientY - dragStartY;
+    const width = elements.preview.clientWidth;
+    if (!width) return;
+    const unitsPerPixel = COMPOSITION_REFERENCE_WIDTH / width;
+    composition.offsetX = initialOffsetX + (event.clientX - dragStartX) * unitsPerPixel;
+    composition.offsetY = initialOffsetY + (event.clientY - dragStartY) * unitsPerPixel;
 
     renderComposition();
   });

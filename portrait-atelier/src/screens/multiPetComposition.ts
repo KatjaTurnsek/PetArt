@@ -283,12 +283,93 @@ export function initMultiPetComposition(): void {
   const previewAnchor = document.createComment("Canvas preview position");
   previewSurface?.before(previewAnchor);
   let adjusting = false;
+  const shapes = new Map<string, Konva.Image>();
+  const mobileComposition = window.matchMedia("(max-width: 899px)");
+  const zoomDetails = document.createElement("details");
+  zoomDetails.className = "mobile-composition-finetune";
+  const zoomSummary = document.createElement("summary");
+  const zoomLabel = document.createElement("span");
+  zoomLabel.textContent = t("canvasAdjustComposition");
+  const zoomChevron = document.createElement("i");
+  zoomChevron.dataset.lucide = "chevron-down";
+  zoomChevron.setAttribute("aria-hidden", "true");
+  zoomSummary.append(zoomLabel, zoomChevron);
+  const zoomDone = document.createElement("button");
+  zoomDone.type = "button";
+  zoomDone.className = "btn btn-primary mobile-composition-done";
+  zoomDone.textContent = t("bgDone");
+  const zoomHint = document.createElement("p");
+  zoomHint.className = "canvas-preview-instruction mobile-composition-instruction";
+  const zoomHintIcon = document.createElement("i");
+  zoomHintIcon.dataset.lucide = "move";
+  zoomHintIcon.setAttribute("aria-hidden", "true");
+  const zoomHintText = document.createElement("span");
+  zoomHint.append(zoomHintIcon, zoomHintText);
+  zoomDetails.append(zoomSummary, zoomHint, zoomDone);
+  const zoomAnchor = document.createComment("Composition controls position");
+  existingControls.before(zoomAnchor);
+  existingControls.before(zoomDetails);
+  let zoomAdjusting = false;
+
+  function syncZoomLayout(scroll = false): void {
+    if (!workspace || !previewSurface) return;
+    const mobile = mobileComposition.matches;
+    const multiple = atelierState.portrait.subjects.length > 1;
+    const available = mobile && (multiple || !elements.existingControls.hidden);
+    zoomHintText.textContent = t(multiple ? "canvasDragPet" : "canvasDragPhoto");
+    zoomDetails.hidden = !available;
+    if (!available) zoomDetails.open = false;
+    const next = available && zoomDetails.open && !adjusting;
+    if (mobile) {
+      if (elements.existingControls.parentElement !== zoomDetails) zoomDone.before(elements.existingControls);
+      if (tools.parentElement !== zoomDetails) zoomDone.before(tools);
+    } else {
+      if (elements.existingControls.parentElement === zoomDetails) zoomAnchor.after(elements.existingControls);
+      if (tools.parentElement === zoomDetails) elements.existingControls.after(tools);
+    }
+    if (next !== zoomAdjusting) {
+      zoomAdjusting = next;
+      workspace.classList.toggle("is-zoom-adjusting", next);
+      if (next) {
+        zoomHint.before(previewSurface);
+        if (scroll) zoomDetails.scrollIntoView({ block: "start" });
+      } else if (previewSurface.parentElement === zoomDetails) {
+        previewAnchor.after(previewSurface);
+      }
+    }
+    for (const shape of shapes.values()) {
+      const enabled = !mobile || zoomAdjusting;
+      if (!enabled && shape.isDragging()) shape.stopDrag();
+      shape.draggable(enabled);
+      shape.preventDefault(enabled);
+    }
+  }
+  zoomDetails.addEventListener("toggle", () => syncZoomLayout(true));
+  zoomDone.addEventListener("click", () => {
+    zoomDetails.open = false;
+    syncZoomLayout();
+    zoomSummary.focus({ preventScroll: true });
+    zoomSummary.scrollIntoView({ block: "nearest" });
+  });
+  new MutationObserver(() => syncZoomLayout()).observe(existingControls, { attributes: true, attributeFilter: ["hidden"] });
+  mobileComposition.addEventListener("change", () => syncZoomLayout());
+  document.addEventListener("atelier:language-changed", () => {
+    zoomLabel.textContent = t("canvasAdjustComposition");
+    zoomDone.textContent = t("bgDone");
+    syncZoomLayout();
+  });
+  syncZoomLayout();
+  initAtelierIcons();
 
   function syncAdjustmentLayout(scroll = false): void {
     if (!workspace || !previewSurface) return;
     const next = shadowDetails.open && !shadowDetails.hidden && !tools.hidden;
     if (next === adjusting) return;
     adjusting = next;
+    if (next) {
+      if (!mobileComposition.matches) zoomDetails.open = false;
+      syncZoomLayout();
+    }
     workspace.classList.toggle("is-shadow-adjusting", next);
     if (next) {
       shadowFields.before(previewSurface);
@@ -297,6 +378,7 @@ export function initMultiPetComposition(): void {
     } else {
       previewAnchor.after(previewSurface);
       sizeRow.before(petCards);
+      syncZoomLayout();
     }
   }
   shadowDetails.addEventListener("toggle", () => syncAdjustmentLayout(true));
@@ -318,7 +400,6 @@ export function initMultiPetComposition(): void {
   ): Promise<HTMLCanvasElement> {
     return preparePetCutout(subject);
   }
-  const shapes = new Map<string, Konva.Image>();
   const shadowShapes = new Map<string, Konva.Image>();
   // The customer sees loading progress while local AI processes each photograph.
   const loadingPanel = document.createElement("div");
@@ -584,7 +665,8 @@ export function initMultiPetComposition(): void {
         height: item.image.height,
         offsetX: item.image.width / 2,
         offsetY: item.image.height / 2,
-        draggable: true,
+        draggable: !mobileComposition.matches || zoomAdjusting,
+        preventDefault: !mobileComposition.matches || zoomAdjusting,
         strokeScaleEnabled: false,
       });
       shape.on("pointerdown tap", () => setSelected(subject.id));
@@ -629,6 +711,7 @@ export function initMultiPetComposition(): void {
     const active = isActive();
     const hasSeveralPets = atelierState.portrait.subjects.length > 1;
     tools.hidden = !hasSeveralPets;
+    syncZoomLayout();
     if (!hasSeveralPets) {
       shadowDetails.open = false;
       syncAdjustmentLayout();

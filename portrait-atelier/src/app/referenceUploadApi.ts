@@ -1,3 +1,6 @@
+import { createReferenceMultipart } from "./referenceMultipart";
+import { createReferenceUploadBlob, PhotoPreparationError } from "./preparePhoto";
+import { t } from "../i18n";
 import type { EnquiryResponse } from "./enquiryApi";
 import { getFunctionUrl, SUPABASE_PUBLISHABLE_KEY } from "./supabaseConfig";
 
@@ -20,29 +23,40 @@ export async function uploadReference(
   enquiry: EnquiryResponse,
   uploadId: string,
 ): Promise<UploadReferenceResponse> {
+  let upload: Awaited<ReturnType<typeof createReferenceUploadBlob>>;
+  try {
+    upload = await createReferenceUploadBlob(file);
+  } catch (error) {
+    throw new Error(t(error instanceof PhotoPreparationError && error.reason === "size"
+      ? "photoInvalidSize" : "photoDecodeError"));
+  }
+  const fields = {
+    enquiryId: enquiry.enquiryId,
+    uploadToken: enquiry.uploadToken,
+    referenceType,
+    uploadId,
+  };
   const formData = new FormData();
+  for (const [name, value] of Object.entries(fields)) formData.append(name, value);
+  formData.append("file", upload.blob, upload.filename);
+  const url = getFunctionUrl("upload-reference");
+  const headers = { apikey: SUPABASE_PUBLISHABLE_KEY };
+  let response = await fetch(url, { method: "POST", headers, body: formData });
 
-  formData.append("enquiryId", enquiry.enquiryId);
-  formData.append("uploadToken", enquiry.uploadToken);
-  formData.append("referenceType", referenceType);
-  formData.append("uploadId", uploadId);
-  formData.append("file", file);
-
-  const response = await fetch(
-    getFunctionUrl("upload-reference"),
-    {
+  // The endpoint returns 400 when multipart parsing fails. Retry once with
+  // explicit serialization, using the same credentials and idempotent upload ID.
+  if (response.status === 400) {
+    const multipart = createReferenceMultipart(fields, upload);
+    response = await fetch(url, {
       method: "POST",
-      headers: {
-        apikey: SUPABASE_PUBLISHABLE_KEY,
-      },
-      body: formData,
-    },
-  );
+      headers: { ...headers, "Content-Type": multipart.contentType },
+      body: multipart.body,
+    });
+  }
 
   if (!response.ok) {
-    throw new Error(
-      "The photograph could not be uploaded. Please try again.",
-    );
+    throw new Error(t(response.status === 400 ? "referenceUploadReadError" :
+      response.status === 413 ? "photoInvalidSize" : "referenceUploadError"));
   }
 
   const result: unknown = await response.json();

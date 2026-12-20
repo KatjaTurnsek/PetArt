@@ -204,3 +204,7 @@ html:has(.atelier-consent:not([hidden]) #cookie-consent:not([hidden])) {
 .atelier-consent:has(#cookie-consent:not([hidden])) #atelier-draft-actions {
   display: none;
 }
+
+@media (max-width: 899px) {
+  .atelier-consent-links { justify-content: center; text-align: center; }
+}

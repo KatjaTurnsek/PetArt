@@ -70,6 +70,7 @@ function rasterizeFrame(
   height: number,
   thickness: number,
   pixelRatio: number,
+  innerOverlap: number,
 ): void {
   const definition = FRAME_DEFINITIONS[style];
   const { profileDepthPx, railCrop, plannedRailMode } = definition.rendering;
@@ -80,22 +81,42 @@ function rasterizeFrame(
   }
   const ctx = output.getContext("2d");
   if (!ctx) throw new Error("Canvas 2D context unavailable");
-  ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  if (innerOverlap > 0) {
+    // Match the rounded backing-store size to the logical frame on iOS.
+    ctx.setTransform(output.width / width, 0, 0, output.height / height, 0, 0);
+  } else {
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  }
   ctx.clearRect(0, 0, width, height);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
-  paintFrameContactShadow(ctx, width, height, thickness);
+  const fittedThickness = thickness + innerOverlap;
+  paintFrameContactShadow(ctx, width, height, fittedThickness);
 
   // A 360px corner with a 278px profile, for example, is drawn at
   // thickness * (360 / 278). That matches the straight rail's depth.
   // Keep full-size corners rather than scaling the ornament separately.
-  const safeScale = Math.min(thickness / profileDepthPx,
+  const safeScale = Math.min(fittedThickness / profileDepthPx,
     width / (2 * corner.naturalWidth), height / (2 * corner.naturalHeight));
   const actualThickness = profileDepthPx * safeScale;
   const cornerWidth = corner.naturalWidth * safeScale;
   const cornerHeight = corner.naturalHeight * safeScale;
   const horizontalLength = Math.max(0, width - 2 * cornerWidth);
   const verticalLength = Math.max(0, height - 2 * cornerHeight);
+
+  // iOS needs a small overlap rather than two independently antialiased
+  // boundaries meeting exactly. Limit the frame textures to the fitted opening
+  // while keeping the original painting layout and exterior dimensions.
+  if (innerOverlap > 0) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, width, height);
+    if (width > 2 * actualThickness && height > 2 * actualThickness) {
+      ctx.rect(actualThickness, actualThickness,
+        width - 2 * actualThickness, height - 2 * actualThickness);
+    }
+    ctx.clip("evenodd");
+  }
 
   // Rails cover the exact outer band; corners cover the ends. The very small
   // intersection prevents antialiasing seams between two canvas draw calls.
@@ -136,6 +157,7 @@ function rasterizeFrame(
     ctx.drawImage(corner, 0, 0, cornerWidth, cornerHeight);
     ctx.restore();
   }
+  if (innerOverlap > 0) ctx.restore();
 }
 
 /** Same public signature as the existing renderer: safe drop-in for Step 5. */
@@ -161,8 +183,13 @@ export async function drawPictureFrame(
     return;
   }
 
+  // Keep the original desktop/Android renderer. On iOS, allow the frame
+  // lip to cover a tiny portion of the painting edge to hide WebKit seams.
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const innerOverlap = ios ? Math.min(2, t * 0.2) : 0;
   const definition = FRAME_DEFINITIONS[style];
-  const key = [style, w, h, t, ratio, definition.rendering.profileDepthPx,
+  const key = [style, w, h, t, ratio, innerOverlap, definition.rendering.profileDepthPx,
     definition.rendering.plannedRailMode, JSON.stringify(definition.rendering.railCrop)].join(":");
   let raster = rasterCache.get(key);
 
@@ -176,7 +203,7 @@ export async function drawPictureFrame(
       raster = document.createElement("canvas");
       raster.width = pixelWidth;
       raster.height = pixelHeight;
-      rasterizeFrame(raster, style, corner, rail, w, h, t, ratio);
+      rasterizeFrame(raster, style, corner, rail, w, h, t, ratio, innerOverlap);
       rasterCache.set(key, raster);
       while (rasterCache.size > CACHE_LIMIT) {
         const first = rasterCache.keys().next().value;

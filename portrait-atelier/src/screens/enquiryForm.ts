@@ -1,3 +1,4 @@
+import { preparePhoto, PhotoPreparationError } from "../app/preparePhoto";
 import { showConfirmation } from "./confirmation";
 import { backgroundSelection } from "./backgroundSelection";
 import { t } from "../i18n";
@@ -185,6 +186,7 @@ export function initEnquiryForm(): void {
   let progress: SavedEnquiryProgress | null = loadEnquiryProgress();
 
   let isSubmitting = false;
+  let isPreparingBackground = false;
   let isCancelling = false;
   let isComplete = false;
   let backgroundChanged = false;
@@ -215,7 +217,7 @@ export function initEnquiryForm(): void {
    * must remain unchanged during retries.
    */
   function updateFormLock(): void {
-    const busy = isSubmitting || isCancelling;
+    const busy = isSubmitting || isCancelling || isPreparingBackground;
     const locked = progress !== null || busy || isComplete;
     const showRecovery = progress !== null && !isSubmitting && !isComplete;
 
@@ -299,14 +301,31 @@ export function initEnquiryForm(): void {
     }
   })();
 
-  view.backgroundInput.addEventListener("change", () => {
-    if (progress || isSubmitting || isCancelling || isComplete) return;
+  view.backgroundInput.addEventListener("change", async () => {
+    if (progress || isSubmitting || isCancelling || isComplete || isPreparingBackground) return;
 
     view.backgroundFeedback.textContent = "";
 
-    const file = view.backgroundInput.files?.[0];
-
-    if (!file) return;
+    const selected = view.backgroundInput.files?.[0];
+    if (!selected || isPreparingBackground) return;
+    isPreparingBackground = true;
+    updateFormLock();
+    view.backgroundFeedback.textContent = t("photoFilePreparing");
+    let file: File;
+    try {
+      file = await preparePhoto(selected);
+    } catch (error) {
+      view.backgroundFeedback.textContent = t(
+        error instanceof PhotoPreparationError && error.reason === "size" ? "reviewPhotoSizeError" : "photoDecodeError",
+      );
+      return;
+    } finally {
+      view.backgroundInput.value = "";
+      isPreparingBackground = false;
+      updateFormLock();
+    }
+    if (progress || isSubmitting || isCancelling || isComplete || atelierState.currentStep !== 7) return;
+    view.backgroundFeedback.textContent = "";
 
     if (!ALLOWED_BACKGROUND_TYPES.has(file.type)) {
       view.backgroundFeedback.textContent =
@@ -332,7 +351,7 @@ export function initEnquiryForm(): void {
   });
 
   view.removeBackground.addEventListener("click", () => {
-    if (progress || isSubmitting || isCancelling || isComplete) return;
+    if (progress || isSubmitting || isCancelling || isComplete || isPreparingBackground) return;
 
     backgroundChanged = true;
     atelierState.enquiry.additionalBackground = null;
@@ -549,7 +568,7 @@ export function initEnquiryForm(): void {
    * the customer's choices throughout the submission.
    */
   async function sendEnquiry(): Promise<void> {
-    if (isSubmitting || isCancelling || isComplete) return;
+    if (isSubmitting || isCancelling || isComplete || isPreparingBackground) return;
 
     // Validate editable fields before making them read-only.
     if (!progress) {
@@ -769,7 +788,7 @@ export function initEnquiryForm(): void {
   view.form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    if (progress || isSubmitting || isCancelling || isComplete) return;
+    if (progress || isSubmitting || isCancelling || isComplete || isPreparingBackground) return;
 
     void sendEnquiry();
   });

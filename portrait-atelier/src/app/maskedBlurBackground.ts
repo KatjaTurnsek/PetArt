@@ -24,6 +24,7 @@ export async function maskSubjectFromBlur(
     createImageBitmap(cutoutBlob),
   ]);
 
+  const canvas = document.createElement("canvas");
   try {
     // The preview is displayed at a few hundred pixels; avoid processing
     // multi-megapixel textures and blocking clicks unnecessarily.
@@ -31,7 +32,6 @@ export async function maskSubjectFromBlur(
     const scale = Math.min(1, maxSide / Math.max(blurred.width, blurred.height));
     const width = Math.max(1, Math.round(blurred.width * scale));
     const height = Math.max(1, Math.round(blurred.height * scale));
-    const canvas = document.createElement("canvas");
     canvas.width = width;
     canvas.height = height;
     const context = canvas.getContext("2d");
@@ -41,19 +41,26 @@ export async function maskSubjectFromBlur(
     // Transparent portions of the cutout have alpha zero; the dog itself is
     // opaque. destination-out removes the dog from the *blurred* layer only.
     context.globalCompositeOperation = "destination-out";
-    context.drawImage(cutout, 0, 0, width, height);
+    // Protect the original fringe of the pet as well as the opaque centre.
+    // A small expanded mask avoids a hard reconstruction edge at fur boundaries.
+    const guard = Math.max(1, Math.round(Math.max(width, height) * 0.002));
+    for (const x of [-guard, 0, guard]) {
+      for (const y of [-guard, 0, guard]) {
+        context.drawImage(cutout, x, y, width, height);
+      }
+    }
     context.globalCompositeOperation = "source-over";
 
     const blob = await new Promise<Blob>((resolve, reject) => {
       canvas.toBlob(
         (value) => value ? resolve(value) : reject(new Error("Unable to save masked background")),
-        "image/webp",
-        0.87,
+        "image/png",
       );
     });
     return URL.createObjectURL(blob);
   } finally {
     blurred.close();
     cutout.close();
+    canvas.width = canvas.height = 0;
   }
 }

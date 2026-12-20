@@ -1,3 +1,4 @@
+import { preparePhoto, PhotoPreparationError } from "../app/preparePhoto";
 import { EMPTY_PREVIEW_IMAGE } from "../app/emptyPreviewImage";
 import { t } from "../i18n";
 import { canvasSizes, squareCanvasSizes } from "../app/canvasSizes";
@@ -16,6 +17,8 @@ import {
 } from "../app/atelierChoiceStorage";
 import { makeBlurredBackground } from "../app/graduatedBackground";
 import { reconstructPetBackground } from "../app/reconstructPetBackground";
+import { maskSubjectFromBlur } from "../app/maskedBlurBackground";
+import { COMPOSITION_REFERENCE_WIDTH, getCoverComposition } from "../app/compositionGeometry";
 
 /**
  * Available background styles.
@@ -204,6 +207,7 @@ export function initBackgroundSelection(): void {
   const studioPreview = document.querySelector<HTMLElement>(".background-studio-preview");
   const adjustmentsArea = document.querySelector<HTMLElement>(".background-adjustments-area");
   const fineTuneDone = document.querySelector<HTMLButtonElement>("#background-finetune-done");
+  const mobileFineTune = window.matchMedia("(max-width: 899px), (pointer: coarse)");
   const previewAnchor = document.createComment("Background preview position");
   studioPreview?.before(previewAnchor);
 
@@ -226,10 +230,15 @@ export function initBackgroundSelection(): void {
     }
   }
 
-  fineTune.addEventListener("toggle", () => syncAdjustmentLayout(true));
+  fineTune.addEventListener("toggle", () => {
+    syncAdjustmentLayout(true);
+    syncFineTune();
+  });
+  mobileFineTune.addEventListener("change", () => syncFineTune());
   fineTuneDone?.addEventListener("click", () => {
     fineTune.open = false;
     syncAdjustmentLayout();
+    syncFineTune();
     fineTune.querySelector("summary")?.focus({ preventScroll: true });
   });
 
@@ -417,13 +426,13 @@ export function initBackgroundSelection(): void {
 
   // Only for the single-pet Softened option. Generated once per photograph,
   // without running segmentation again; all other background modes are untouched.
-  const reconstructedScenes = new WeakMap<File, { file: File; url: string }>();
+  const reconstructedScenes = new WeakMap<File, File>();
   const reconstructionPending = new WeakSet<File>();
   const reconstructionFailed = new WeakSet<File>();
 
   function getReconstructedScene(
     photo: File,
-  ): { file: File; url: string } | null {
+  ): File | null {
     const cached = reconstructedScenes.get(photo);
     if (cached) return cached;
     if (reconstructionPending.has(photo) || reconstructionFailed.has(photo)) {
@@ -434,10 +443,7 @@ export function initBackgroundSelection(): void {
     void getPetCutoutBlob(photo)
       .then((cutout) => reconstructPetBackground(photo, cutout))
       .then((sceneFile) => {
-        reconstructedScenes.set(photo, {
-          file: sceneFile,
-          url: URL.createObjectURL(sceneFile),
-        });
+        reconstructedScenes.set(photo, sceneFile);
         if (
           atelierState.portrait.photo === photo &&
           backgroundSelection.preference === "softened"
@@ -461,7 +467,7 @@ export function initBackgroundSelection(): void {
     return null;
   }
 
-  function getBlurredUrl(file: File): string | null {
+  function getBlurredUrl(file: File, foregroundUrl?: string): string | null {
     const strength = backgroundSelection.blurStrength;
     const cached = blurredUrls.get(file)?.get(strength);
     if (cached) return cached;
@@ -474,6 +480,14 @@ export function initBackgroundSelection(): void {
     if (!pending.has(strength)) {
       pending.add(strength);
       void makeBlurredBackground(file, strength)
+        .then(async (url) => {
+          if (!foregroundUrl) return url;
+          try {
+            return await maskSubjectFromBlur(url, foregroundUrl);
+          } finally {
+            URL.revokeObjectURL(url);
+          }
+        })
         .then((url) => {
           let versions = blurredUrls.get(file);
           if (!versions) {
@@ -497,7 +511,7 @@ export function initBackgroundSelection(): void {
     return null;
   }
 
-  function setScenePhoto(file: File | null, originalUrl: string | null): void {
+  function setScenePhoto(file: File | null, originalUrl: string | null, foregroundUrl?: string): void {
     const photographic = backgroundSelection.preference === "softened" ||
       backgroundSelection.preference === "personal";
     blurredImage.hidden = true;
@@ -512,10 +526,9 @@ export function initBackgroundSelection(): void {
     elements.sceneImage.style.filter = "none";
     if (!photographic) return;
 
-    const rawBlurUrl = getBlurredUrl(file);
-    // The original photograph includes the dog. Never show its raw blurred
-    // version underneath the pet, as that creates a soft duplicate/halo.
-    const finalBlurUrl = rawBlurUrl;
+    // The softened original uses a pet-free texture with a protected foreground.
+    // Personal scenery uses the blurred texture without a pet mask.
+    const finalBlurUrl = getBlurredUrl(file, foregroundUrl);
     if (finalBlurUrl) {
       blurredImage.src = finalBlurUrl;
       blurredImage.hidden = false;
@@ -558,10 +571,11 @@ export function initBackgroundSelection(): void {
       `${backgroundSelection.backgroundZoom}%`;
     elements.preview.classList.toggle(
       "is-background-draggable",
-      mode === "personal" && Boolean(backgroundSelection.photo),
+      mode === "personal" && Boolean(backgroundSelection.photo) &&
+        (!mobileFineTune.matches || elements.fineTune.open),
     );
     const hint = document.getElementById("background-drag-hint");
-    if (hint) hint.hidden = !(mode === "personal" && Boolean(backgroundSelection.photo));
+    if (hint) hint.hidden = mobileFineTune.matches || !(mode === "personal" && Boolean(backgroundSelection.photo));
     applyBlurFade();
   }
 
@@ -672,7 +686,7 @@ export function initBackgroundSelection(): void {
     // Render at the same aspect ratio as the displayed canvas.
     // Using the element's real height avoids stretching the transparent layer.
     const width = Math.max(1, Math.round(elements.preview.clientWidth || 380));
-    const ratio = Number(elements.preview.style.aspectRatio) || 0.8;
+    const ratio = Number(elements.preview.style.getPropertyValue("--background-aspect")) || 0.8;
     const measuredHeight = elements.preview.clientHeight;
     const height = Math.max(1, Math.round(measuredHeight || width / ratio));
     // A background style change does not alter the pet cutouts or positions.
@@ -719,6 +733,7 @@ export function initBackgroundSelection(): void {
   // Original pet photograph.
   let currentPetFile: File | null = null;
   let petUrl: string | null = null;
+  let petDimensions: { width: number; height: number } | null = null;
 
   // Optional uploaded scenery.
   let currentSceneryFile: File | null = null;
@@ -757,6 +772,19 @@ export function initBackgroundSelection(): void {
     currentPetFile = file;
 
     petUrl = file ? URL.createObjectURL(file) : null;
+    petDimensions = null;
+    if (file && petUrl) {
+      const photo = new Image();
+      photo.onload = () => {
+        if (currentPetFile !== file) return;
+        petDimensions = { width: photo.naturalWidth, height: photo.naturalHeight };
+        if (atelierState.portrait.subjects.length <= 1) {
+          updateComposition();
+          if (atelierState.currentStep >= 4) document.dispatchEvent(new Event("atelier:background-preview-ready"));
+        }
+      };
+      photo.src = petUrl;
+    }
 
     maskFile = null;
     maskUrl = null;
@@ -923,52 +951,47 @@ export function initBackgroundSelection(): void {
 
     const transform = `translate(${x}%, ${y}%) scale(${factor})`;
 
-    elements.sceneImage.style.transform = transform;
-    blurredImage.style.transform = transform;
+    for (const image of [elements.sceneImage, blurredImage]) {
+      resetCoverLayer(image);
+      image.style.transform = transform;
+    }
   }
 
   /**
    * Applies the composition from Step 3.
    *
    * Original photo and pet foreground use matching
-   * positioning. Blurred backgrounds are enlarged
-   * slightly to avoid visible blur edges.
+   * positioning. Apply the full source-image cover rectangle to each layer.
    */
+  function resetCoverLayer(image: HTMLImageElement): void {
+    for (const property of ["left", "right", "top", "bottom", "width", "height", "object-fit", "aspect-ratio", "transform"]) {
+      image.style.removeProperty(property);
+    }
+  }
+
   function updateComposition(): void {
     const { zoom, offsetX, offsetY } = atelierState.composition;
-
-    const safeZoom = Math.min(3, Math.max(1, Number(zoom) || 1));
-
-    const aspectRatio = Number(elements.preview.style.aspectRatio) || 0.8;
-
-    const x = ((Number(offsetX) || 0) / 300) * 100;
-    const y = ((Number(offsetY) || 0) / 300) * aspectRatio * 100;
-
-    const compositionTransform = `translate(${x}%, ${y}%) scale(${safeZoom})`;
-
-    // The separated pet retains the original composition.
-    elements.subjectImage.style.transform = compositionTransform;
-
-    switch (backgroundSelection.preference) {
-      case "original":
-      case "neutral":
-        elements.sceneImage.style.transform = compositionTransform;
-        blurredImage.style.transform = compositionTransform;
-        break;
-
-      case "softened":
-        // Keep the original scene and both photographic layers pixel-aligned
-        // with the pet cutout. Enlarging the background independently creates
-        // a visible blurred duplicate around the animal's silhouette.
-        elements.sceneImage.style.transform = compositionTransform;
-        blurredImage.style.transform = compositionTransform;
-        break;
-
-      case "personal":
-        // Uploaded scenery fills the canvas independently and can be moved.
-        applySceneTransform();
-        break;
+    const ratio = Number(elements.preview.style.getPropertyValue("--background-aspect")) || 0.8;
+    const crop = petDimensions && getCoverComposition(ratio, petDimensions.width, petDimensions.height, zoom, offsetX, offsetY);
+    const personalScene = backgroundSelection.preference === "personal" && elements.preview.dataset.display === "composite";
+    const layers = personalScene ? [elements.subjectImage] : [elements.sceneImage, blurredImage, elements.subjectImage];
+    for (const image of layers) {
+      resetCoverLayer(image);
+      if (!crop) continue; // CSS cover keeps the preview filled while decoding.
+      // Calculate the actual upper-left corner; no translated percentage
+      // heights or intrinsic-image centring are needed by WebKit.
+      image.style.left = `${(COMPOSITION_REFERENCE_WIDTH - crop.width + 2 * crop.offsetX) / (2 * COMPOSITION_REFERENCE_WIDTH) * 100}%`;
+      image.style.top = `${(crop.canvasHeight - crop.height + 2 * crop.offsetY) / (2 * crop.canvasHeight) * 100}%`;
+      image.style.right = "auto";
+      image.style.bottom = "auto";
+      image.style.width = `${crop.width / COMPOSITION_REFERENCE_WIDTH * 100}%`;
+      // Resolve height from width and the actual source ratio, rather than a
+      // percentage height inside an aspect-ratio-sized containing block.
+      image.style.height = "auto";
+      image.style.aspectRatio = String(crop.width / crop.height);
+      image.style.objectFit = "fill";
     }
+    if (personalScene) applySceneTransform();
   }
 
   /**
@@ -1233,11 +1256,14 @@ export function initBackgroundSelection(): void {
 
     switch (mode) {
       case "softened": {
-        // Never blur the dog itself into the scenery. Reconstruct a pet-free
-        // background first, then layer the sharp cutout over its graduated blur.
+        // Reconstruct pet-free scenery before preparing the protected blur.
         const reconstructed = file ? getReconstructedScene(file) : null;
+        // Preserve the actual photograph as the sharp base. Only the pet-free,
+        // foreground-masked blur is blended over it, so reconstruction artifacts
+        // cannot replace the original animal or the sharp lower scenery.
+        elements.subjectImage.hidden = true;
         if (reconstructed) {
-          setScenePhoto(reconstructed.file, reconstructed.url);
+          setScenePhoto(reconstructed, petUrl, maskUrl);
         } else {
           // Show the original photo while the lightweight local fill runs.
           // Do not render a blurred duplicate of the dog during preparation.
@@ -1322,16 +1348,30 @@ export function initBackgroundSelection(): void {
    */
   document.getElementById("background-choose-photo")?.addEventListener("click", () => elements.photoInput.click());
   document.getElementById("background-replace-photo")?.addEventListener("click", () => elements.photoInput.click());
-  elements.photoInput.addEventListener("change", () => {
+  let sceneryUploadVersion = 0;
+  elements.photoInput.addEventListener("change", async () => {
     if (isUsingExamplePhotos()) {
       elements.photoInput.value = "";
       return;
     }
-    const file = elements.photoInput.files?.[0];
-
-    if (!file) {
+    const selected = elements.photoInput.files?.[0];
+    if (!selected) return;
+    const version = ++sceneryUploadVersion;
+    const previous = backgroundSelection.photo;
+    elements.uploadFeedback.textContent = t("photoFilePreparing");
+    let file: File;
+    try {
+      file = await preparePhoto(selected);
+    } catch (error) {
+      if (version === sceneryUploadVersion) elements.uploadFeedback.textContent = t(
+        error instanceof PhotoPreparationError && error.reason === "size" ? "bgSizeError" : "photoDecodeError",
+      );
       return;
+    } finally {
+      if (version === sceneryUploadVersion) elements.photoInput.value = "";
     }
+    if (version !== sceneryUploadVersion || atelierState.currentStep !== 4 ||
+        backgroundSelection.photo !== previous || backgroundSelection.preference !== "personal") return;
 
     if (!ACCEPTED_IMAGE_TYPES.has(file.type)) {
       elements.uploadFeedback.textContent =
@@ -1361,6 +1401,7 @@ export function initBackgroundSelection(): void {
    * Remove the uploaded background reference.
    */
   elements.removeButton.addEventListener("click", () => {
+    ++sceneryUploadVersion;
     backgroundSelection.photo = null;
     persistBackground();
 
@@ -1422,7 +1463,8 @@ export function initBackgroundSelection(): void {
   elements.preview.addEventListener("pointerdown", (event: PointerEvent) => {
     if (
       backgroundSelection.preference !== "personal" ||
-      !backgroundSelection.photo
+      !backgroundSelection.photo ||
+      ((mobileFineTune.matches || event.pointerType === "touch") && !elements.fineTune.open)
     ) return;
     drag = {
       pointerId: event.pointerId,

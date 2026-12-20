@@ -3,8 +3,24 @@ const STORE_NAME = "photographs";
 const PREVIEW_KEY = "enquiry-composition-preview";
 
 interface StoredCompositionPreview {
-    blob: Blob;
+    blob?: Blob;
+    bytes?: ArrayBuffer;
     signature: string | null;
+}
+
+/** Read both the original Blob record and a Safari-safe byte-backed record. */
+function restorePreview(value: unknown): Blob | null {
+    if (value instanceof Blob) return value;
+    if (!value || typeof value !== "object") return null;
+    const record = value as Partial<StoredCompositionPreview>;
+    if (record.blob instanceof Blob) return record.blob;
+    if (record.bytes instanceof ArrayBuffer && record.bytes.byteLength > 8) {
+        const header = new Uint8Array(record.bytes, 0, 8);
+        if ([137, 80, 78, 71, 13, 10, 26, 10].every((byte, index) => header[index] === byte)) {
+            return new Blob([record.bytes], { type: "image/png" });
+        }
+    }
+    return null;
 }
 
 /**
@@ -44,38 +60,24 @@ export async function saveCompositionPreview(
         throw new Error("Invalid composition preview image.");
     }
 
-    const database = await openDatabase();
+    try {
+        await writePreviewRecord({ blob, signature });
+    } catch {
+        // WebKit can reject canvas-backed Blob objects. The bytes are identical.
+        const bytes = await blob.arrayBuffer();
+        await writePreviewRecord({ bytes, signature });
+    }
+}
 
+async function writePreviewRecord(record: StoredCompositionPreview): Promise<void> {
+    const database = await openDatabase();
     try {
         await new Promise<void>((resolve, reject) => {
-            const transaction = database.transaction(
-                STORE_NAME,
-                "readwrite",
-            );
-
-            const record: StoredCompositionPreview = {
-                blob,
-                signature,
-            };
-
-            transaction.objectStore(STORE_NAME).put(
-                record,
-                PREVIEW_KEY,
-            );
-
+            const transaction = database.transaction(STORE_NAME, "readwrite");
+            transaction.objectStore(STORE_NAME).put(record, PREVIEW_KEY);
             transaction.oncomplete = () => resolve();
-
-            transaction.onerror = () =>
-                reject(
-                    transaction.error ??
-                        new Error("Could not save composition preview."),
-                );
-
-            transaction.onabort = () =>
-                reject(
-                    transaction.error ??
-                        new Error("Composition preview save was cancelled."),
-                );
+            transaction.onerror = () => reject(transaction.error ?? new Error("Could not save composition preview."));
+            transaction.onabort = () => reject(transaction.error ?? new Error("Composition preview save was cancelled."));
         });
     } finally {
         database.close();
@@ -102,23 +104,7 @@ export async function loadCompositionPreview(): Promise<Blob | null> {
             request.onsuccess = () => {
                 const value: unknown = request.result;
 
-                // Support older previews saved directly as Blob objects.
-                if (value instanceof Blob) {
-                    resolve(value);
-                    return;
-                }
-
-                if (
-                    typeof value === "object" &&
-                    value !== null &&
-                    "blob" in value &&
-                    value.blob instanceof Blob
-                ) {
-                    resolve(value.blob);
-                    return;
-                }
-
-                resolve(null);
+                resolve(restorePreview(value));
             };
 
             request.onerror = () =>
@@ -194,8 +180,7 @@ export async function loadCompositionPreviewSignature(): Promise<
                 if (
                     typeof value === "object" &&
                     value !== null &&
-                    "blob" in value &&
-                    value.blob instanceof Blob &&
+                    restorePreview(value) !== null &&
                     "signature" in value &&
                     typeof value.signature === "string"
                 ) {
@@ -243,17 +228,13 @@ export async function loadMatchingCompositionPreview(
             request.onsuccess = () => {
                 const value: unknown = request.result;
 
+                const blob = restorePreview(value);
                 if (
-                    typeof value === "object" &&
-                    value !== null &&
-                    "blob" in value &&
-                    value.blob instanceof Blob &&
-                    value.blob.size > 0 &&
-                    value.blob.type === "image/png" &&
-                    "signature" in value &&
-                    value.signature === expectedSignature
+                    typeof value === "object" && value !== null &&
+                    blob && blob.size > 0 && blob.type === "image/png" &&
+                    "signature" in value && value.signature === expectedSignature
                 ) {
-                    resolve(value.blob);
+                    resolve(blob);
                     return;
                 }
 

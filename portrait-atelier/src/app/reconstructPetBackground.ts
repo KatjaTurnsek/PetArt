@@ -125,19 +125,21 @@ export async function reconstructPetBackground(photo: File, cutout: Blob): Promi
     createImageBitmap(photo),
     createImageBitmap(cutout),
   ]);
+  let canvas: HTMLCanvasElement | null = null;
+  let maskCanvas: HTMLCanvasElement | null = null;
   try {
     // Keep this lower-resolution: this fill is only intended as a blurred preview.
     const limit = 900;
     const factor = Math.min(1, limit / Math.max(sourceBitmap.width, sourceBitmap.height));
     const width = Math.max(1, Math.round(sourceBitmap.width * factor));
     const height = Math.max(1, Math.round(sourceBitmap.height * factor));
-    const canvas = makeCanvas(width, height);
+    canvas = makeCanvas(width, height);
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) throw new Error("Canvas is unavailable for background reconstruction.");
     ctx.drawImage(sourceBitmap, 0, 0, width, height);
     const original = ctx.getImageData(0, 0, width, height);
 
-    const maskCanvas = makeCanvas(width, height);
+    maskCanvas = makeCanvas(width, height);
     const maskCtx = maskCanvas.getContext("2d", { willReadFrequently: true });
     if (!maskCtx) throw new Error("Canvas is unavailable for cutout masking.");
     maskCtx.clearRect(0, 0, width, height);
@@ -168,15 +170,20 @@ export async function reconstructPetBackground(photo: File, cutout: Blob): Promi
       original.data[i * 4 + 3] = 255;
     }
     ctx.putImageData(original, 0, 0);
+    const output = canvas;
     const blob = await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob(
+      output.toBlob(
         (result) => result ? resolve(result) : reject(new Error("Background reconstruction failed.")),
         "image/webp", 0.91,
       );
     });
-    return new File([blob], "reconstructed-scene.webp", { type: "image/webp" });
+    // Some browsers fall back to PNG when WebP encoding is unavailable.
+    const type = blob.type === "image/webp" ? "image/webp" : "image/png";
+    return new File([await blob.arrayBuffer()], type === "image/webp" ? "reconstructed-scene.webp" : "reconstructed-scene.png", { type });
   } finally {
     sourceBitmap.close();
     subjectBitmap.close();
+    if (canvas) canvas.width = canvas.height = 0;
+    if (maskCanvas) maskCanvas.width = maskCanvas.height = 0;
   }
 }

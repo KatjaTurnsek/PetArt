@@ -794,7 +794,7 @@
   row-gap: 20px;
 }
 .canvas-screen .is-shadow-adjusting > .canvas-size-preview,
-.canvas-screen .is-shadow-adjusting .canvas-arrangement > :not(.multi-pet-tools),
+.canvas-screen .is-shadow-adjusting .canvas-arrangement > :not(.multi-pet-tools):not(.mobile-composition-finetune),
 .canvas-screen .is-shadow-adjusting .multi-pet-tools > :not(.multi-pet-shadow-details),
 .canvas-screen:has(.is-shadow-adjusting) > .step-navigation { display: none !important; }
 .canvas-screen .is-shadow-adjusting .multi-pet-shadow-details { margin: 0; }
@@ -809,4 +809,62 @@
 @media (max-width: 899px) {
   .canvas-screen .canvas-editor-layout.is-shadow-adjusting { grid-template-areas: "arrange"; grid-template-rows: auto; row-gap: 0; }
   .canvas-screen .is-shadow-adjusting > :not(.canvas-arrangement) { display: none !important; }
+}
+
+/* Mobile focused zoom editor: reuse the existing artwork and slider. */
+.mobile-composition-finetune[hidden] { display: none !important; }
+@media (min-width: 900px) {
+  .mobile-composition-finetune { display: none !important; }
+}
+@media (max-width: 899px) {
+  .canvas-screen .mobile-composition-finetune {
+    border: 1px solid var(--line); border-radius: 3px; background: var(--field-paper);
+  }
+  .canvas-screen .mobile-composition-finetune > summary {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    list-style: none; padding: 12px 14px; min-height: 44px; cursor: pointer; color: var(--ink);
+    font: 400 15px/1.4 var(--sans);
+  }
+  .canvas-screen .mobile-composition-finetune > summary::-webkit-details-marker { display: none; }
+  .canvas-screen .mobile-composition-finetune > summary svg { width: 18px; height: 18px; }
+  .canvas-screen .mobile-composition-finetune[open] > summary { font-weight: 600; }
+  .canvas-screen .mobile-composition-finetune[open] > summary svg { transform: rotate(180deg); }
+  .canvas-screen .mobile-composition-finetune > summary:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
+  .canvas-screen .canvas-editor-layout.is-zoom-adjusting {
+    grid-template-areas: "arrange"; grid-template-rows: auto; gap: 0;
+  }
+  .canvas-screen .is-zoom-adjusting > :not(.canvas-arrangement),
+  .canvas-screen:has(.is-zoom-adjusting) > .step-navigation { display: none !important; }
+  .canvas-screen .mobile-composition-finetune[open] > .size-preview-canvases { padding: 8px; margin: 0; }
+  .canvas-screen .mobile-composition-finetune[open] .size-preview-item:has(#size-preview-first) { display: none; }
+  .canvas-screen .mobile-composition-finetune[open] .size-preview-item:has(#size-preview-second) { width: 100%; flex: 1 1 100%; align-items: center; }
+  .canvas-screen .mobile-composition-finetune[open] #size-preview-second {
+    width: min(100%, calc(30svh * var(--canvas-width, 4) / var(--canvas-height, 5))) !important;
+    height: auto !important; aspect-ratio: var(--canvas-width, 4) / var(--canvas-height, 5) !important;
+    min-height: 0 !important; max-height: none !important; max-width: 100% !important;
+    margin-inline: auto;
+  }
+  .canvas-screen .mobile-composition-finetune[open] .canvas-composition-controls { padding: 8px 12px; }
+  .canvas-screen .mobile-composition-finetune .composition-zoom input { min-height: 44px; }
+  .canvas-screen .mobile-composition-done { width: calc(100% - 24px); margin: 4px 12px 12px; min-height: 44px; background: var(--olive); border-color: var(--olive); color: var(--white); }
+}
+
+/* Keep read-only mobile previews scrollable. Only the explicit editor captures drags. */
+.size-preview-artwork.is-composition-comparison { position: relative; overflow: hidden; }
+.size-preview-artwork.is-composition-comparison .size-preview-image {
+  position: absolute; top: 50%; left: 50%; right: auto; bottom: auto;
+  max-width: none; max-height: none; margin: 0; padding: 0; object-fit: fill;
+  transform-origin: center; pointer-events: none; user-select: none;
+}
+@media (max-width: 899px) {
+  .canvas-screen .canvas-editor-layout:not(.is-zoom-adjusting) .size-preview-artwork:is(.is-composition-active, .is-multi-pet-active) {
+    cursor: default; touch-action: pan-y;
+  }
+  .canvas-screen .canvas-editor-layout:not(.is-zoom-adjusting) .multi-pet-stage {
+    pointer-events: none; touch-action: pan-y;
+  }
+  .canvas-screen .size-preview-canvases .canvas-preview-instruction { display: none; }
+  .canvas-screen .mobile-composition-instruction { display: flex; justify-content: center; text-align: center; margin: 4px 12px; }
+  .canvas-screen .mobile-composition-finetune .multi-pet-tools { padding: 8px 12px; }
+  .canvas-screen .is-shadow-adjusting .mobile-composition-finetune > :not(.multi-pet-tools) { display: none !important; }
 }

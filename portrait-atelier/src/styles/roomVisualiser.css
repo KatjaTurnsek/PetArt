@@ -88,3 +88,19 @@
 .room-action-row .btn:disabled, .room-placement-controls input:disabled { opacity: .6; cursor: not-allowed; }
 .room-feedback-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .room-preview { scroll-margin-top: 16px; }
+
+@media (max-width: 899px) {
+  .room-screen .room-preview-card { padding: 4px; }
+  .room-screen:not(.is-perspective-editing) .room-preview { width: 100%; }
+}
+
+@media (max-width: 599px) {
+  .room-screen:not(.is-perspective-editing) .room-preview-card {
+    width: calc(100% + 2 * var(--mobile-padding));
+    margin-inline: calc(-1 * var(--mobile-padding));
+    padding: 0;
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .room-screen:not(.is-perspective-editing) .room-caption { padding: 10px var(--mobile-padding); }
+}

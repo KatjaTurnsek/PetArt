@@ -1,3 +1,4 @@
+import { preparePhoto, PhotoPreparationError } from "../app/preparePhoto";
 import { EMPTY_PREVIEW_IMAGE } from "../app/emptyPreviewImage";
 import { atelierState } from "../app/atelierState";
 import { createGuidedAdvice } from "../components/guidedAdvice";
@@ -556,9 +557,22 @@ export function initRoomVisualiser(): void {
   ui.uploadButton.addEventListener("click", () => ui.photoInput.click());
   ui.replacePhoto.addEventListener("click", () => ui.photoInput.click());
   ui.photoInput.addEventListener("change", async () => {
-    const file = ui.photoInput.files?.[0];
-    if (!file) return;
-    ui.photoInput.value = "";
+    const selected = ui.photoInput.files?.[0];
+    if (!selected) return;
+    const version = ++uploadVersion;
+    setUploadFeedback("photoFilePreparing");
+    let file: File;
+    try {
+      file = await preparePhoto(selected);
+    } catch (error) {
+      if (version === uploadVersion) setUploadFeedback(
+        error instanceof PhotoPreparationError && error.reason === "size" ? "bgSizeError" : "photoDecodeError",
+      );
+      return;
+    } finally {
+      if (version === uploadVersion) ui.photoInput.value = "";
+    }
+    if (version !== uploadVersion || atelierState.currentStep !== 6) return;
     if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
       setUploadFeedback("bgTypeError");
       return;
@@ -567,7 +581,6 @@ export function initRoomVisualiser(): void {
       setUploadFeedback("bgSizeError");
       return;
     }
-    const version = ++uploadVersion;
     const nextUrl = URL.createObjectURL(file);
     const image = new Image();
     image.src = nextUrl;

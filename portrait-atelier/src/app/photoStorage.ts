@@ -21,7 +21,7 @@ function openDatabase(): Promise<IDBDatabase> {
   });
 }
 
-async function writeRecord(key: string, value: File | PortraitSubject[] | null): Promise<void> {
+async function writeRecord(key: string, value: unknown): Promise<void> {
   const database = await openDatabase();
   try {
     await new Promise<void>((resolve, reject) => {
@@ -56,14 +56,60 @@ async function readRecord(key: string): Promise<unknown> {
   }
 }
 
+/** Byte-backed fallback for browsers that reject File/Blob structured cloning. */
+interface StoredPhotoBytes {
+  format: "atelier-photo-bytes-v1";
+  bytes: ArrayBuffer;
+  name: string;
+  type: string;
+  lastModified: number;
+}
+
+async function encodePhoto(file: File): Promise<StoredPhotoBytes> {
+  const bytes = await file.arrayBuffer();
+  if (!bytes.byteLength) throw new Error("Cannot store an empty photograph.");
+  return {
+    format: "atelier-photo-bytes-v1",
+    bytes,
+    name: file.name,
+    type: file.type,
+    lastModified: file.lastModified,
+  };
+}
+
+function restorePhoto(value: unknown): File | null {
+  if (value instanceof File) return value;
+  if (!value || typeof value !== "object") return null;
+  const record = value as Partial<StoredPhotoBytes>;
+  if (
+    record.format !== "atelier-photo-bytes-v1" ||
+    !(record.bytes instanceof ArrayBuffer) || !record.bytes.byteLength ||
+    typeof record.name !== "string" || typeof record.type !== "string" ||
+    typeof record.lastModified !== "number" || !Number.isFinite(record.lastModified)
+  ) return null;
+  return new File([record.bytes], record.name, {
+    type: record.type,
+    lastModified: record.lastModified,
+  });
+}
+
+async function saveFileRecord(key: string, file: File | null): Promise<void> {
+  try {
+    await writeRecord(key, file);
+  } catch (error) {
+    if (!file) throw error;
+    await writeRecord(key, await encodePhoto(file));
+  }
+}
+
 /** Compatibility API for the existing single-photo screens. */
 export async function savePhoto(file: File): Promise<void> {
-  await writeRecord(PHOTO_KEY, file);
+  await saveFileRecord(PHOTO_KEY, file);
 }
 
 export async function loadPhoto(): Promise<File | null> {
   const value = await readRecord(PHOTO_KEY);
-  return value instanceof File ? value : null;
+  return restorePhoto(value);
 }
 
 /** Remove the legacy photo when a customer removes the last pet. */
@@ -73,12 +119,33 @@ export async function deletePhoto(): Promise<void> {
 
 /** Save the photos and layout of all selected pets together. */
 export async function savePortraitSubjects(subjects: PortraitSubject[]): Promise<void> {
-  await writeRecord(SUBJECTS_KEY, subjects);
+  try {
+    await writeRecord(SUBJECTS_KEY, subjects);
+  } catch {
+    // Materialise the exact same bytes and metadata; do not silently discard photos.
+    const records = [];
+    for (const subject of subjects) {
+      const references: StoredPhotoBytes[] = [];
+      for (const photo of subject.referencePhotos) references.push(await encodePhoto(photo));
+      records.push({ ...subject, photo: await encodePhoto(subject.photo), referencePhotos: references });
+    }
+    await writeRecord(SUBJECTS_KEY, records);
+  }
 }
 
 export async function loadPortraitSubjects(): Promise<PortraitSubject[]> {
-  const value = await readRecord(SUBJECTS_KEY);
-  if (value === undefined) return [];
+  const stored = await readRecord(SUBJECTS_KEY);
+  if (stored === undefined) return [];
+  const value: unknown = Array.isArray(stored) ? stored.map((entry: unknown) => {
+    if (!entry || typeof entry !== "object") return entry;
+    const subject = entry as Partial<PortraitSubject>;
+    return {
+      ...subject,
+      photo: restorePhoto(subject.photo),
+      referencePhotos: Array.isArray(subject.referencePhotos)
+        ? subject.referencePhotos.map(restorePhoto) : subject.referencePhotos,
+    };
+  }) : stored;
   if (
     !Array.isArray(value) ||
     !value.every((entry: unknown) => {
@@ -110,7 +177,7 @@ export async function loadPortraitSubjects(): Promise<PortraitSubject[]> {
 export async function saveEnquiryBackground(
   file: File | null,
 ): Promise<void> {
-  await writeRecord(ENQUIRY_BACKGROUND_KEY, file);
+  await saveFileRecord(ENQUIRY_BACKGROUND_KEY, file);
 }
 
 /**
@@ -120,5 +187,5 @@ export async function saveEnquiryBackground(
 export async function loadEnquiryBackground(): Promise<File | null> {
   const value = await readRecord(ENQUIRY_BACKGROUND_KEY);
 
-  return value instanceof File ? value : null;
+  return restorePhoto(value);
 }

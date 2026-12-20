@@ -396,7 +396,7 @@
                     >Choose photo</span
                   >
                   <span id="photo-format-note" class="photo-formats" data-i18n="photoFormats"
-                    >JPG, PNG or WebP · Max. 15 MB</span
+                    >JPG, PNG, WebP or compatible HEIC · Max. 15 MB</span
                   >
                   <span class="photo-slots" id="photo-slots"></span>
                 </label>
@@ -404,7 +404,7 @@
                   type="file"
                   id="pet-photo"
                   name="pet-photo"
-                  accept="image/jpeg,image/png,image/webp"
+                  accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
                   class="visually-hidden"
                   aria-labelledby="photo-upload-title"
                   aria-describedby="photo-format-note upload-feedback"
@@ -415,7 +415,7 @@
                   hidden
                   data-i18n="photoFormatsEach"
                 >
-                  JPG, PNG or WebP · Max. 15 MB per photo
+                  JPG, PNG, WebP or compatible HEIC · Max. 15 MB per photo
                 </p>
                 <p
                   class="upload-feedback"
@@ -967,7 +967,7 @@
                       Upload your scenery photo
                     </label>
                     <input
-                      accept="image/jpeg,image/png,image/webp"
+                      accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
                       aria-describedby="background-upload-feedback"
                       aria-hidden="true"
                       class="visually-hidden"
@@ -1035,6 +1035,10 @@
                     <i data-lucide="chevron-down"> </i>
                   </summary>
                   <div class="background-finetune-controls">
+                    <p class="background-mobile-drag-hint">
+                      <i data-lucide="move" aria-hidden="true"></i>
+                      <span data-i18n="bgDrag">Drag to reposition the background.</span>
+                    </p>
                     <div class="background-control-group">
                       <span class="background-control-heading" data-i18n="bgSoftness">
                         Background softness
@@ -1481,7 +1485,7 @@
                 <input
                   id="room-photo"
                   type="file"
-                  accept="image/jpeg,image/png,image/webp"
+                  accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
                   hidden
                 />
                 <button
@@ -1788,7 +1792,7 @@
                     id="enquiry-background-file"
                     name="additional-background"
                     type="file"
-                    accept="image/jpeg,image/png,image/webp"
+                    accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
                     aria-describedby="enquiry-background-feedback"
                   />
                   <div class="enquiry-file-row" id="enquiry-file-row" hidden>
