@@ -13,8 +13,12 @@
 .atelier-progress-step.is-current { border-color:var(--olive); color:var(--ink); font-weight:600; }
 .atelier-progress-step.is-current svg { color:var(--olive); stroke-width:1.5; }
 .atelier-progress-step.is-completed { border-color:var(--olive); }
+.atelier-progress-step:not(:disabled),.atelier-menu-step:not(:disabled) { cursor:pointer; }
+.atelier-progress-step.is-next:not(:disabled),.atelier-menu-step.is-next:not(:disabled) { color:var(--ink); }
 .atelier-progress-step:disabled,.atelier-menu-step:disabled { cursor:default; opacity:1; }
-.atelier-progress-step:not(:disabled):hover,.atelier-menu-step:not(:disabled):hover { background:var(--wash); }
+@media (hover: hover) and (pointer: fine) {
+  .atelier-progress-step:not(:disabled):hover,.atelier-menu-step:not(:disabled):hover { background:var(--wash); }
+}
 .progress-label { display:none; }
 .atelier-stage-menu { list-style:none; margin:24px 0 0; padding:0; display:grid; gap:2px; }
 .atelier-menu-step { display:flex; justify-content:space-between; align-items:center; width:100%; min-height:44px; padding:8px 12px; border:0; border-radius:3px; background:transparent; text-align:left; color:var(--muted); font-size:14px; }

@@ -18,6 +18,8 @@ import {
 import { makeBlurredBackground } from "../app/graduatedBackground";
 import { reconstructPetBackground } from "../app/reconstructPetBackground";
 import { maskSubjectFromBlur } from "../app/maskedBlurBackground";
+import { getGroundShadowSettings, hasGroundShadow, singlePetShadowId } from "../app/groundShadow";
+import { initSinglePetShadow } from "../components/singlePetShadow";
 import { COMPOSITION_REFERENCE_WIDTH, getCoverComposition } from "../app/compositionGeometry";
 
 /**
@@ -81,6 +83,19 @@ const BACKGROUND_PREFERENCES: BackgroundPreference[] = [
   "neutral",
   "personal",
 ];
+
+let checkPreviewReady = (): boolean => false;
+
+/** Wait for the current artwork before capturing it from the framing stage. */
+export async function waitForBackgroundPreview(): Promise<void> {
+  const started = Date.now();
+  while (!checkPreviewReady()) {
+    if (Date.now() - started >= 60000) {
+      throw new Error("The portrait preview is not ready.");
+    }
+    await new Promise<void>(resolve => window.setTimeout(resolve, 100));
+  }
+}
 
 const BACKGROUND_TONES: BackgroundTone[] = [
   "ivory",
@@ -208,39 +223,50 @@ export function initBackgroundSelection(): void {
   const adjustmentsArea = document.querySelector<HTMLElement>(".background-adjustments-area");
   const fineTuneDone = document.querySelector<HTMLButtonElement>("#background-finetune-done");
   const mobileFineTune = window.matchMedia("(max-width: 899px), (pointer: coarse)");
+  const singleShadow = initSinglePetShadow(subjectImage, () => {
+    updateComposition();
+    if (atelierState.currentStep >= 5) document.dispatchEvent(new Event("atelier:background-preview-ready"));
+  });
+  const shadowDetails = singleShadow.details;
   const previewAnchor = document.createComment("Background preview position");
   studioPreview?.before(previewAnchor);
 
   /** Reuse the live preview, keeping it visible during fine-tuning at every viewport. */
   function syncAdjustmentLayout(scrollToControls = false): void {
     if (!studioPreview || !adjustmentsArea || !fineTune) return;
-    const compact = fineTune.open && !fineTune.hidden;
-    const wasCompact = adjustmentsArea.classList.contains("is-adjusting");
-    if (compact === wasCompact) return;
-    adjustmentsArea.classList.toggle("is-adjusting", compact);
-    if (compact) {
-      const controls = fineTune.querySelector(".background-finetune-controls");
-      if (controls) controls.before(studioPreview);
-      if (scrollToControls) fineTune.scrollIntoView({ block: "start" });
-    } else {
+    const active = shadowDetails.open && !shadowDetails.hidden ? shadowDetails :
+      fineTune.open && !fineTune.hidden ? fineTune : null;
+    adjustmentsArea.classList.toggle("is-adjusting", Boolean(active));
+    adjustmentsArea.classList.toggle("is-shadow-adjusting", active === shadowDetails);
+    if (active) {
+      if (studioPreview.parentElement === active) return;
+      active.querySelector(".background-finetune-controls")?.before(studioPreview);
+      if (scrollToControls) active.scrollIntoView({ block: "start" });
+    } else if (studioPreview.parentElement !== previewAnchor.parentElement) {
       previewAnchor.after(studioPreview);
-      if (scrollToControls) {
-        fineTune.scrollIntoView({ block: "nearest" });
-      }
     }
   }
 
   fineTune.addEventListener("toggle", () => {
+    if (fineTune.open) shadowDetails.open = false;
+    syncAdjustmentLayout(true);
+    syncFineTune();
+  });
+  shadowDetails.addEventListener("toggle", () => {
+    if (shadowDetails.open) fineTune.open = false;
     syncAdjustmentLayout(true);
     syncFineTune();
   });
   mobileFineTune.addEventListener("change", () => syncFineTune());
-  fineTuneDone?.addEventListener("click", () => {
-    fineTune.open = false;
+  function finishAdjustment(details: HTMLDetailsElement): void {
+    details.open = false;
     syncAdjustmentLayout();
     syncFineTune();
-    fineTune.querySelector("summary")?.focus({ preventScroll: true });
-  });
+    details.querySelector("summary")?.focus({ preventScroll: true });
+    studioPreview?.scrollIntoView({ block: "start" });
+  }
+  fineTuneDone?.addEventListener("click", () => finishAdjustment(fineTune));
+  document.getElementById("background-shadow-done")?.addEventListener("click", () => finishAdjustment(shadowDetails));
 
   // The existing personal-background card doubles as an example-meadow card.
   // Reuse all its existing fine-tuning controls instead of introducing a second editor.
@@ -647,6 +673,8 @@ export function initBackgroundSelection(): void {
   }
 
   function renderMultiPets(): void {
+    singleShadow.hide();
+    syncAdjustmentLayout();
     multiModeWasActive = true;
     const optionsForMultiple = options;
     optionsForMultiple.forEach((button) => {
@@ -705,6 +733,8 @@ export function initBackgroundSelection(): void {
         scale: subject.scale,
         rotation: subject.rotation,
         layer: subject.layer,
+        groundShadow: hasGroundShadow(subject.id),
+        shadowSettings: getGroundShadowSettings(subject.id),
       })),
     });
     const needsDrawing = lastMultiPreviewKey !== previewKey ||
@@ -715,6 +745,8 @@ export function initBackgroundSelection(): void {
     if (needsDrawing && composite) {
       setMultiPreviewImage(composite);
       lastMultiPreviewKey = previewKey;
+    } else if (needsDrawing) {
+      setMultiPreviewImage(null);
     }
     if (composite || !multiImage.hidden) {
       elements.previewFeedback.textContent =
@@ -992,6 +1024,10 @@ export function initBackgroundSelection(): void {
       image.style.objectFit = "fill";
     }
     if (personalScene) applySceneTransform();
+    singleShadow.render(crop || null,
+      !elements.subjectImage.hidden && elements.preview.dataset.display === "composite" &&
+      (backgroundSelection.preference === "neutral" || backgroundSelection.preference === "personal"));
+    syncAdjustmentLayout();
   }
 
   /**
@@ -1197,6 +1233,10 @@ export function initBackgroundSelection(): void {
     elements.sceneImage.style.filter = "none";
     applyBackgroundEffects();
 
+    if (mode === "original" || mode === "softened" || maskFile !== file || !maskUrl) {
+      singleShadow.hide();
+      syncAdjustmentLayout();
+    }
     const hasPhoto = Boolean(file && petUrl);
 
     elements.emptyMessage.hidden = hasPhoto;
@@ -1251,7 +1291,7 @@ export function initBackgroundSelection(): void {
     // Foreground is ready.
     elements.preview.dataset.display = "composite";
 
-    elements.subjectImage.src = maskUrl;
+    if (elements.subjectImage.src !== maskUrl) elements.subjectImage.src = maskUrl;
     elements.subjectImage.hidden = false;
 
     switch (mode) {
@@ -1574,6 +1614,31 @@ export function initBackgroundSelection(): void {
   document.addEventListener("atelier:language-changed", () => {
     if (!document.getElementById("background-screen")?.hidden) render();
   });
+
+  checkPreviewReady = () => {
+    const activeImages = Array.from(elements.preview.querySelectorAll<HTMLImageElement>("img"))
+      .filter(image => !image.hidden);
+    const decoded = (image: HTMLImageElement): boolean =>
+      image.complete && image.naturalWidth > 0 && image.currentSrc === image.src &&
+      image.src !== EMPTY_PREVIEW_IMAGE;
+    if (atelierState.portrait.subjects.length > 1) {
+      if (multiImage.hidden || !lastMultiPreviewKey || multiProcessing) return false;
+    } else {
+      const file = atelierState.portrait.photo;
+      if (!file || currentPetFile !== file || !petDimensions) return false;
+      if (backgroundSelection.preference !== "original" &&
+          (maskFile !== file || !maskUrl || processingFile === file)) return false;
+      if (backgroundSelection.preference === "softened" && reconstructionPending.has(file)) return false;
+      const subject = atelierState.portrait.subjects[0];
+      if (subject && (backgroundSelection.preference === "neutral" || backgroundSelection.preference === "personal")
+          && hasGroundShadow(singlePetShadowId(subject.id), false)) {
+        const shadow = elements.preview.querySelector<HTMLImageElement>(".background-single-shadow");
+        if (!shadow || shadow.hidden || !decoded(shadow)) return false;
+      }
+    }
+    if (currentBlurFile && blurredPending.get(currentBlurFile)?.has(currentBlurStrength)) return false;
+    return activeImages.length > 0 && activeImages.every(decoded);
+  };
 
   // Initialise with the current photograph.
   render();

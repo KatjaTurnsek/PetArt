@@ -1460,3 +1460,23 @@
   .background-screen .is-adjusting .background-finetune-reset,
   .background-screen .is-adjusting .background-finetune-done { min-height: 36px; padding-block: 4px; }
 }
+
+/* Single-pet shadow: a transparent reference raster, cloned with the artwork. */
+.background-preview-canvas .background-single-shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: fill;
+  pointer-events: none;
+}
+.background-preview-canvas .background-single-shadow[hidden] { display: none; }
+.background-shadow-toggle { display: flex; gap: 10px; align-items: center; }
+.background-shadow-toggle input { accent-color: var(--olive); flex: none; }
+
+.background-screen .is-shadow-adjusting .background-preview-adjustments > :not(#background-shadow) {
+  display: none !important;
+}

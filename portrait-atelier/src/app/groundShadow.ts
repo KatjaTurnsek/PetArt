@@ -7,10 +7,16 @@ const visibility = new Map<string, boolean>();
 const settingsCache = new Map<string, GroundShadowSettings>();
 const sprites = new WeakMap<HTMLCanvasElement, { canvas: HTMLCanvasElement; anchor: number }>();
 
-export function hasGroundShadow(id: string): boolean {
+/** Single-pet shadows are opt-in, preserving pre-existing portrait choices. */
+export function singlePetShadowId(id: string): string { return `single:${id}`; }
+
+export function hasGroundShadow(id: string, defaultEnabled = true): boolean {
   const cached = visibility.get(id);
   if (cached !== undefined) return cached;
-  try { return localStorage.getItem(STORAGE_PREFIX + id) !== "0"; } catch { return true; }
+  try {
+    const saved = localStorage.getItem(STORAGE_PREFIX + id);
+    return saved === null ? defaultEnabled : saved !== "0";
+  } catch { return defaultEnabled; }
 }
 export function setGroundShadow(id: string, enabled: boolean): void {
   visibility.set(id, enabled);

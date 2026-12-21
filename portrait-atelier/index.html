@@ -1142,6 +1142,44 @@
                     </button>
                   </div>
                 </details>
+                <details class="background-finetune" hidden id="background-shadow">
+                  <summary>
+                    <span data-i18n="canvasShadowAdjust">Adjust shadow</span>
+                    <i data-lucide="chevron-down" aria-hidden="true"></i>
+                  </summary>
+                  <div class="background-finetune-controls">
+                    <label class="background-shadow-toggle">
+                      <input type="checkbox" id="background-shadow-enabled" />
+                      <span data-i18n="canvasShadow">Soft ground shadow (full-body pets)</span>
+                    </label>
+                    <div class="background-control-group">
+                      <div class="background-control-heading">
+                        <label for="background-shadow-offset" data-i18n="canvasShadowPosition">Shadow position</label>
+                        <output for="background-shadow-offset" id="background-shadow-offset-value">0%</output>
+                      </div>
+                      <input type="range" id="background-shadow-offset" min="-15" max="15" step="1" value="0" />
+                    </div>
+                    <div class="background-control-group">
+                      <div class="background-control-heading">
+                        <label for="background-shadow-intensity" data-i18n="canvasShadowIntensity">Shadow intensity</label>
+                        <output for="background-shadow-intensity" id="background-shadow-intensity-value">70%</output>
+                      </div>
+                      <input type="range" id="background-shadow-intensity" min="0" max="100" step="1" value="70" />
+                    </div>
+                    <div class="background-control-group">
+                      <div class="background-control-heading">
+                        <label for="background-shadow-depth" data-i18n="canvasShadowDepth">Shadow depth</label>
+                        <output for="background-shadow-depth" id="background-shadow-depth-value">100%</output>
+                      </div>
+                      <input type="range" id="background-shadow-depth" min="50" max="180" step="1" value="100" />
+                    </div>
+                    <button class="btn btn-text background-finetune-reset" id="background-shadow-reset" type="button">
+                      <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                      <span data-i18n="canvasShadowReset">Reset shadow</span>
+                    </button>
+                    <button class="btn btn-primary background-finetune-done" id="background-shadow-done" data-i18n="bgDone" type="button">Done</button>
+                  </div>
+                </details>
               </div>
               <p class="background-preview-disclaimer" data-i18n="bgDisclaimer">
                 A visual idea to explore. Your finished portrait will be individually composed and

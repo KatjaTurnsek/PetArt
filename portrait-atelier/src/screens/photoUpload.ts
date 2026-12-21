@@ -96,7 +96,7 @@ export function initPhotoUpload(): void {
 
   let mode: UploadMode = "one";
   let hasLocalEdits = false;
-  let previewUrls: string[] = [];
+  const previewUrls = new Map<File, string>();
   let saveQueue: Promise<void> = Promise.resolve();
   let exampleLoadVersion = 0;
   let exampleFilesPromise: Promise<{ dog: File; cat: File }> | null = null;
@@ -186,14 +186,25 @@ export function initPhotoUpload(): void {
   // Keep the add control available while existing pets are being prepared.
   document.addEventListener("atelier:cutout-status", updatePreparationBadges);
 
-  function clearPreviewUrls(): void {
-    for (const url of previewUrls) URL.revokeObjectURL(url);
-    previewUrls = [];
+  /** Release thumbnails only when their photographs are no longer in use. */
+  function releaseUnusedPreviewUrls(subjects: PortraitSubject[]): void {
+    const activeFiles = new Set(subjects.map((subject) => subject.photo));
+
+    for (const [file, url] of previewUrls) {
+      if (!activeFiles.has(file)) {
+        URL.revokeObjectURL(url);
+        previewUrls.delete(file);
+      }
+    }
   }
 
+  /** Reuse the same URL while a photograph remains in the consultation. */
   function getPreviewUrl(file: File): string {
+    const existing = previewUrls.get(file);
+    if (existing) return existing;
+
     const url = URL.createObjectURL(file);
-    previewUrls.push(url);
+    previewUrls.set(file, url);
     return url;
   }
 
@@ -260,6 +271,7 @@ export function initPhotoUpload(): void {
   /** Render cards with DOM elements, not HTML strings. */
   function renderSubjects(subjects: PortraitSubject[]): void {
     elements.list.replaceChildren();
+    releaseUnusedPreviewUrls(subjects);
 
     for (let index = 0; index < subjects.length; index++) {
       const subject = subjects[index];
@@ -362,9 +374,6 @@ export function initPhotoUpload(): void {
 
     elements.photoInput.multiple = mode === "several";
     elements.assistance.hidden = mode !== "several" || subjects.length > 0;
-
-    clearPreviewUrls();
-    elements.list.replaceChildren();
 
     const hasSinglePhoto = mode === "one" && subjects.length === 1;
     elements.list.hidden = subjects.length === 0;

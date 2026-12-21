@@ -1,7 +1,7 @@
 import "./style.css";
 import { initAnalytics } from "./app/analytics";
 import { initCookieConsent } from "./components/cookieConsent";
-import { initLanguage, translateProgress } from "./i18n";
+import { initLanguage, translateProgress, t } from "./i18n";
 import { initAtelierIcons } from "./components/atelierIcons";
 import { initStageMenu, updateStageMenu } from "./components/atelierStageMenu";
 import "./styles/frameSelection.css";
@@ -20,7 +20,7 @@ import { updateCanvasPreviews } from "./screens/canvasShape";
 import { initCanvasSizePreview } from "./screens/canvasSizePreview";
 import { initCanvasComposition } from "./screens/canvasComposition";
 import { initCanvasDimensions } from "./components/canvasDimensions";
-import { initBackgroundSelection } from "./screens/backgroundSelection";
+import { initBackgroundSelection, waitForBackgroundPreview } from "./screens/backgroundSelection";
 import { initFrameSelection } from "./screens/frameSelection";
 import { initRoomVisualiser } from "./screens/roomVisualiser";
 import { initPortraitSummary } from "./screens/portraitSummary";
@@ -53,6 +53,45 @@ function isValidStep(step: number): boolean {
   return Number.isInteger(step) && step >= 1 && step <= TOTAL_STEPS;
 }
 
+const CONTINUE_BUTTONS: Record<number, string> = {
+  2: "#photo-continue",
+  3: "#canvas-continue",
+  4: "#background-continue",
+  5: "#frame-continue",
+  6: "#room-continue",
+};
+
+/** Read the actual Continue control; never bypass a screen's validation. */
+function getContinueButton(step: number): HTMLButtonElement | null {
+  const selector = CONTINUE_BUTTONS[step];
+  return selector ? document.querySelector<HTMLButtonElement>(selector) : null;
+}
+
+/** Previously visited steps and the immediate next available step are navigable. */
+function canNavigateTo(target: number): boolean {
+  const current = atelierState.currentStep;
+  if (!isValidStep(target) || isCapturingPreview || hasCompletedEnquiry()) return false;
+  if (target === current) return true;
+  if (current === 7 && document.querySelector<HTMLInputElement>("#enquiry-name")?.readOnly) return false;
+  if (target > current) {
+    const next = getContinueButton(current);
+    if (next?.disabled) return false;
+  }
+  return target <= furthestVisitedStep || target === current + 1;
+}
+
+/** Sync both navigation surfaces without closing an open mobile menu. */
+function syncProgressAvailability(closeMenu = false): void {
+  const step = atelierState.currentStep;
+  document.querySelectorAll<HTMLButtonElement>(".atelier-progress-step").forEach(button => {
+    const target = Number(button.dataset.step);
+    const available = canNavigateTo(target);
+    button.disabled = !available;
+    button.classList.toggle("is-next", available && target === step + 1);
+  });
+  updateStageMenu(step, canNavigateTo, closeMenu);
+}
+
 /**
  * Updates the Atelier progress indicator.
  */
@@ -74,7 +113,6 @@ function updateProgress(step: number): void {
     const isCurrent = buttonStep === step;
     const isCompleted = buttonStep < step;
 
-    button.disabled = buttonStep > furthestVisitedStep;
     button.classList.toggle("is-current", isCurrent);
     button.classList.toggle("is-completed", isCompleted);
 
@@ -87,7 +125,7 @@ function updateProgress(step: number): void {
 
   translateProgress(step);
 
-  updateStageMenu(step, furthestVisitedStep);
+  syncProgressAvailability(true);
 }
 
 /**
@@ -197,6 +235,7 @@ function goToStep(step: number): void {
   }
 
   if (step === 5) {
+    document.dispatchEvent(new Event("atelier:background-screen-opened"));
     document.dispatchEvent(
       new Event("atelier:frame-screen-opened"),
     );
@@ -258,6 +297,7 @@ async function capturePreviewAndNavigate(
   if (frameBack) {
     frameBack.disabled = true;
   }
+  syncProgressAvailability();
 
   try {
     const signatureBefore = getCompositionPreviewSignature();
@@ -281,6 +321,15 @@ async function capturePreviewAndNavigate(
 
       return;
     }
+
+    // If a customer jumped over the background stage, wait for the current
+    // cutouts and visual layers before cloning and exporting the artwork.
+    if (feedback) feedback.textContent = t("bgPreparing");
+    await waitForBackgroundPreview();
+    if (signatureBefore !== getCompositionPreviewSignature()) {
+      throw new Error("Your portrait changed during preparation. Please try again.");
+    }
+    document.dispatchEvent(new Event("atelier:frame-screen-opened"));
 
     // Generate a new preview only when necessary.
     const preview = await captureCompositionPreview();
@@ -330,12 +379,13 @@ async function capturePreviewAndNavigate(
     if (frameBack) {
       frameBack.disabled = false;
     }
+    syncProgressAvailability();
   }
 }
 
 /**
- * Allows navigation between previously visited stages
- * without bypassing required composition capture.
+ * Adjacent forward navigation delegates to the same Continue control.
+ * Visited-stage shortcuts retain their existing preview-capture safeguard.
  */
 function initProgressNavigation(): void {
   const buttons = document.querySelectorAll<HTMLButtonElement>(
@@ -347,12 +397,15 @@ function initProgressNavigation(): void {
       const step = Number(button.dataset.step);
       const currentStep = atelierState.currentStep;
 
-      if (
-        isCapturingPreview ||
-        !isValidStep(step) ||
-        step === currentStep ||
-        step > furthestVisitedStep
-      ) {
+      if (step === currentStep || !canNavigateTo(step)) return;
+
+      if (step === currentStep + 1) {
+        if (currentStep === 1) {
+          // A direct Photographs shortcut keeps the current mode (Explore by default).
+          goToStep(2);
+        } else {
+          getContinueButton(currentStep)?.click();
+        }
         return;
       }
 
@@ -360,7 +413,6 @@ function initProgressNavigation(): void {
       if (currentStep <= 5 && step > 5) {
         if (currentStep < 5) {
           goToStep(5);
-          return;
         }
 
         void capturePreviewAndNavigate(step);
@@ -371,6 +423,16 @@ function initProgressNavigation(): void {
       goToStep(step);
     });
   });
+
+  // Screens can disable Continue as choices change. Keep the shortcuts
+  // synchronised, including changes made while the mobile menu is open.
+  const observer = new MutationObserver(() => syncProgressAvailability());
+  for (const selector of Object.values(CONTINUE_BUTTONS)) {
+    const button = document.querySelector<HTMLButtonElement>(selector);
+    if (button) observer.observe(button, { attributes: true, attributeFilter: ["disabled"] });
+  }
+  const enquiryName = document.querySelector<HTMLInputElement>("#enquiry-name");
+  if (enquiryName) observer.observe(enquiryName, { attributes: true, attributeFilter: ["readonly"] });
 }
 
 /**

@@ -46,20 +46,29 @@ const ROOM_ESTIMATED_VIEW_WIDTH_CM: Record<Exclude<RoomId, "upload">, number> = 
 const MIN_ROOM_PREVIEW_FRACTION = 0.05;
 const MAX_ROOM_PREVIEW_FRACTION = 0.7;
 
-function currentCanvasSignature(room: RoomId): string | null {
+/** An unselected canvas has an illustrative longest side of 50 cm, not an actual size. */
+function hasCanvasDimensions(): boolean {
   const { width, height } = atelierState.canvas;
-  if (!width || !height || !Number.isFinite(width) || !Number.isFinite(height)) return null;
-  return `${room}:${width}:${height}`;
+  return typeof width === "number" && Number.isFinite(width) && width > 0 &&
+    typeof height === "number" && Number.isFinite(height) && height > 0;
+}
+
+function previewCanvasWidth(): number {
+  const ratio = getAspectRatio();
+  return hasCanvasDimensions() ? atelierState.canvas.width! : 50 * Math.min(1, ratio);
+}
+
+function currentCanvasSignature(room: RoomId): string {
+  const { width, height, shape } = atelierState.canvas;
+  return hasCanvasDimensions()
+    ? `${room}:${width}:${height}`
+    : `${room}:illustrative-v1:${shape}`;
 }
 
 /** Estimate painting width relative to the visible room photograph. */
-function estimatedPreviewWidth(room: Exclude<RoomId, "upload">): number | null {
-  const canvasWidthCm = atelierState.canvas.width;
-  if (!canvasWidthCm || !Number.isFinite(canvasWidthCm) || canvasWidthCm <= 0) return null;
-  return Math.max(
-    MIN_ROOM_PREVIEW_FRACTION,
-    Math.min(MAX_ROOM_PREVIEW_FRACTION, canvasWidthCm / ROOM_ESTIMATED_VIEW_WIDTH_CM[room])
-  );
+function estimatedPreviewWidth(room: RoomId): number {
+  const viewWidth = room === "upload" ? UPLOAD_ESTIMATED_VIEW_WIDTH_CM : ROOM_ESTIMATED_VIEW_WIDTH_CM[room];
+  return Math.max(MIN_ROOM_PREVIEW_FRACTION, Math.min(MAX_ROOM_PREVIEW_FRACTION, previewCanvasWidth() / viewWidth));
 }
 const ROOM_DATABASE = "portrait-atelier-room-v1";
 const ROOM_KEY = "room-photo";
@@ -73,7 +82,7 @@ const DEFAULT_ROOM: RoomSaved = {
   room: "warm",
   x: 0.5,
   y: 0.37,
-  width: 0.32,
+  width: 40 / ROOM_ESTIMATED_VIEW_WIDTH_CM.warm,
   perspective: false,
   offsets: DEFAULT_OFFSETS(),
 };
@@ -308,47 +317,30 @@ export function initRoomVisualiser(): void {
     atelierState.room.positionY = settings.y;
     atelierState.room.scale = settings.width;
   }
+  let lastScaleSignature: string | null = null;
+  try { lastScaleSignature = localStorage.getItem(SCALE_SIGNATURE_KEY); } catch { /* Optional storage. */ }
+
   function recordScaleSignature(): void {
     const signature = currentCanvasSignature(settings.room);
-    if (!signature) return;
+    lastScaleSignature = signature;
     try {
       localStorage.setItem(SCALE_SIGNATURE_KEY, signature);
+      if (settings.room === "upload") localStorage.setItem(UPLOAD_SCALE_MIGRATION_KEY, "done");
     } catch {
       /* Optional storage. */
     }
   }
   function applyEstimatedScale(force = false): void {
-    if (settings.room === "upload") return; // An unmeasured user photo stays manually adjustable.
     const signature = currentCanvasSignature(settings.room);
-    if (!signature) return;
-    if (!force) {
-      try {
-        if (localStorage.getItem(SCALE_SIGNATURE_KEY) === signature) return;
-      } catch {
-        /* The estimate still works if storage is unavailable. */
-      }
-    }
+    if (!force && lastScaleSignature === signature) return;
     const estimated = estimatedPreviewWidth(settings.room);
-    if (estimated === null) return;
     settings.width = estimated;
-    // Changing actual canvas size should not preserve a previous size's perspective warp.
-    // However, we leave the customer's corner adjustments and position untouched.
+    // Keep the customer's corner adjustments and placement untouched.
     recordScaleSignature();
     save();
   }
   function previewBaseWidth(): number {
-    // Uploaded rooms have no measured physical reference. Use a consistent
-    // visual estimate, based on the selected painting's actual canvas width.
-    if (settings.room === "upload") {
-      const canvasWidth = atelierState.canvas.width;
-      return canvasWidth && Number.isFinite(canvasWidth) && canvasWidth > 0
-        ? Math.max(
-            MIN_ROOM_PREVIEW_FRACTION,
-            Math.min(MAX_ROOM_PREVIEW_FRACTION, canvasWidth / UPLOAD_ESTIMATED_VIEW_WIDTH_CM)
-          )
-        : 0.32;
-    }
-    return estimatedPreviewWidth(settings.room) ?? 0.32;
+    return estimatedPreviewWidth(settings.room);
   }
   function updatePreviewScaleLabel(): void {
     const base = previewBaseWidth();
@@ -393,6 +385,12 @@ export function initRoomVisualiser(): void {
     const frame = (atelierState.framing.selectedFrame ?? "none") as FrameStyle;
     const frameLabel = t(FRAME_LABELS[frame] ?? "frameNone");
     ui.dimensions.textContent = width && height ? `${width} × ${height} cm · ${frameLabel}` : frameLabel;
+    const scaleHint = document.getElementById("room-scale-hint");
+    if (scaleHint) {
+      const key = hasCanvasDimensions() ? "roomScaleHint" : "roomIllustrativeSize";
+      scaleHint.dataset.i18n = key;
+      scaleHint.textContent = t(key);
+    }
     updatePreviewScaleLabel();
     const editing = settings.perspective && hasPortrait;
     ui.screen.classList.toggle("is-perspective-editing", editing);
@@ -795,27 +793,14 @@ export function initRoomVisualiser(): void {
   // CURRENT canvas dimensions. Do not update that signature while Step 3 is open.
   function syncCanvasDimensions(): void {
     if (atelierState.currentStep !== 6) return;
-    const signature = currentCanvasSignature(settings.room);
-    if (!signature) return;
-    let previousSignature: string | null = null;
-    try {
-      previousSignature = localStorage.getItem(SCALE_SIGNATURE_KEY);
-    } catch {
-      /* If storage is blocked, use a new visual baseline. */
-    }
-    if (signature === previousSignature) return;
-
-    // A different canvas selection starts at 100% of its new preview baseline.
-    // Uploaded rooms cannot be physically calibrated, so 100% is visual only.
+    let migrateUpload = false;
     if (settings.room === "upload") {
-      settings.width = previewBaseWidth();
-    } else {
-      const estimate = estimatedPreviewWidth(settings.room);
-      if (estimate === null) return;
-      settings.width = estimate;
+      try {
+        migrateUpload = localStorage.getItem(UPLOAD_SCALE_MIGRATION_KEY) !== "done";
+        if (migrateUpload) localStorage.setItem(UPLOAD_SCALE_MIGRATION_KEY, "done");
+      } catch { /* Optional storage. */ }
     }
-    recordScaleSignature();
-    save();
+    applyEstimatedScale(migrateUpload);
     updateRoom();
     updatePlacement();
   }
@@ -839,6 +824,9 @@ export function initRoomVisualiser(): void {
     if (atelierState.currentStep === 6) void refreshPortrait();
   });
   document.addEventListener("atelier:room-portrait-changed", () => {
+    if (atelierState.currentStep === 6) void refreshPortrait();
+  });
+  document.addEventListener("atelier:background-preview-ready", () => {
     if (atelierState.currentStep === 6) void refreshPortrait();
   });
   document.addEventListener("atelier:cutout-ready", () => {
@@ -874,20 +862,5 @@ export function initRoomVisualiser(): void {
         updateRoom();
       }
     });
-  // One-time migration of old uploaded-room previews that used an oversized
-  // fixed 32% room width as their 100% baseline.
-  if (settings.room === "upload") {
-    try {
-      if (localStorage.getItem(UPLOAD_SCALE_MIGRATION_KEY) !== "done") {
-        settings.width = previewBaseWidth();
-        recordScaleSignature();
-        save();
-        localStorage.setItem(UPLOAD_SCALE_MIGRATION_KEY, "done");
-      }
-    } catch {
-      /* Storage is optional. */
-    }
-  }
-  applyEstimatedScale();
   updateRoom();
 }

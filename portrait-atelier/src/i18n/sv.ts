@@ -239,6 +239,7 @@ export const sv = {
   "roomReset": "Återställ placering",
   "roomPerspective": "Perspektiv",
   "roomPerspectiveHelp": "Dra hörnen eller välj ett hörn och tryck där du vill placera det. Piltangenterna fungerar också. Välj Klar när du är färdig.",
+  "roomIllustrativeSize": "Illustrativ storlek – ingen dukstorlek vald.",
   "roomScaleHint": "Porträttets skala är ungefärlig.",
   "roomChoose": "Välj ett rum",
   "roomWarm": "Varmt vardagsrum",

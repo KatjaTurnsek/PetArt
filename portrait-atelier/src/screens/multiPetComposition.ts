@@ -349,7 +349,7 @@ export function initMultiPetComposition(): void {
     zoomDetails.open = false;
     syncZoomLayout();
     zoomSummary.focus({ preventScroll: true });
-    zoomSummary.scrollIntoView({ block: "nearest" });
+    previewSurface?.scrollIntoView({ block: "start" });
   });
   new MutationObserver(() => syncZoomLayout()).observe(existingControls, { attributes: true, attributeFilter: ["hidden"] });
   mobileComposition.addEventListener("change", () => syncZoomLayout());
@@ -386,7 +386,7 @@ export function initMultiPetComposition(): void {
     shadowDetails.open = false;
     syncAdjustmentLayout();
     shadowSummary.focus({ preventScroll: true });
-    shadowSummary.scrollIntoView({ block: "nearest" });
+    previewSurface?.scrollIntoView({ block: "start" });
   });
 
   let stage: Konva.Stage | null = null;

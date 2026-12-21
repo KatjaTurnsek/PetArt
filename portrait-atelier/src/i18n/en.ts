@@ -239,6 +239,7 @@ export const en = {
   "roomReset": "Reset placement",
   "roomPerspective": "Perspective",
   "roomPerspectiveHelp": "Drag the corners, or select a corner and tap its new position. Arrow keys also work. Choose Done when finished.",
+  "roomIllustrativeSize": "Illustrative size — no canvas size selected.",
   "roomScaleHint": "Portrait scale is approximate.",
   "roomChoose": "Choose a room",
   "roomWarm": "Warm living room",

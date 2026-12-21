@@ -185,6 +185,12 @@ export function initFrameSelection(): void {
     void drawFrame();
   });
 
+  document.addEventListener("atelier:background-preview-ready", () => {
+    if (atelierState.currentStep === 5) {
+      cloneBackgroundPreview();
+      renderSelection();
+    }
+  });
   document.addEventListener("atelier:language-changed", renderSelection);
   const observer = new ResizeObserver(() => {
     void drawFrame();

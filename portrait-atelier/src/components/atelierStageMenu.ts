@@ -12,15 +12,17 @@ function setMenuOpen(open: boolean): void {
 }
 
 /** Keep the mobile menu aligned with the existing navigation guards. */
-export function updateStageMenu(step: number, furthest: number): void {
+export function updateStageMenu(step: number, canNavigate: (target: number) => boolean, closeMenu = true): void {
   translateProgress(step);
   document.querySelectorAll<HTMLButtonElement>("[data-menu-step]").forEach((button) => {
     const target = Number(button.dataset.menuStep);
-    button.disabled = target > furthest;
+    const available = canNavigate(target);
+    button.disabled = !available;
+    button.classList.toggle("is-next", available && target === step + 1);
     if (target === step) button.setAttribute("aria-current", "step");
     else button.removeAttribute("aria-current");
   });
-  setMenuOpen(false);
+  if (closeMenu) setMenuOpen(false);
 }
 
 /** Expand/collapse the mobile stage list; reuse the original step handlers. */

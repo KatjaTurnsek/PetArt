@@ -1,6 +1,6 @@
 import { atelierState } from "./atelierState";
 import { backgroundSelection } from "../screens/backgroundSelection";
-import { hasGroundShadow, getGroundShadowSettings } from "./groundShadow";
+import { hasGroundShadow, getGroundShadowSettings, singlePetShadowId } from "./groundShadow";
 
 const COMPOSITION_PREVIEW_VERSION = 3;
 
@@ -16,6 +16,9 @@ const COMPOSITION_PREVIEW_VERSION = 3;
 export function getCompositionPreviewSignature(): string {
     const state = atelierState;
     const background = backgroundSelection;
+
+    const singleShadowId = state.portrait.subjects.length === 1
+        ? singlePetShadowId(state.portrait.subjects[0].id) : null;
 
     return JSON.stringify({
         version: COMPOSITION_PREVIEW_VERSION,
@@ -55,6 +58,10 @@ export function getCompositionPreviewSignature(): string {
             groundShadow: hasGroundShadow(subject.id),
             shadowSettings: getGroundShadowSettings(subject.id),
         })),
+
+        ...(singleShadowId && (background.preference === "neutral" || background.preference === "personal")
+            && hasGroundShadow(singleShadowId, false)
+            ? { singlePetShadow: getGroundShadowSettings(singleShadowId) } : {}),
 
         background: {
             preference: background.preference,

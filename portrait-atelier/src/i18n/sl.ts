@@ -239,6 +239,7 @@ export const sl = {
   "roomReset": "Ponastavi postavitev",
   "roomPerspective": "Perspektiva",
   "roomPerspectiveHelp": "Povlecite vogale ali izberite vogal in se dotaknite novega položaja. Uporabite lahko tudi puščične tipke. Ko končate, izberite Končano.",
+  "roomIllustrativeSize": "Ponazoritvena velikost – velikost platna ni izbrana.",
   "roomScaleHint": "Merilo portreta je približno.",
   "roomChoose": "Izberite prostor",
   "roomWarm": "Topla dnevna soba",
