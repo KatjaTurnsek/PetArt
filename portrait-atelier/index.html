@@ -10,6 +10,7 @@
     />
 
     <title>Portrait Atelier | Pet Art with Heart</title>
+    <link rel="canonical" href="https://pet-art.net/portrait-atelier/" />
     <style>
       [data-atelier-initialising] {
         visibility: hidden;
@@ -245,7 +246,9 @@
         <section class="atelier-welcome atelier-container" aria-labelledby="welcome-heading">
           <div class="welcome-content">
             <p class="welcome-eyebrow" data-i18n="eyebrow">A personal portrait experience</p>
-            <h1 id="welcome-heading" tabindex="-1" data-i18n="heading">Every portrait begins with a story.</h1>
+            <h1 id="welcome-heading" tabindex="-1" data-i18n="heading">
+              Every portrait begins with a story.
+            </h1>
             <p class="welcome-description">
               <span data-i18n="intro">Imagine your companion in a hand-painted portrait.</span>
               <span class="welcome-description-mobile" data-i18n="introMobile"
@@ -1154,30 +1157,76 @@
                     </label>
                     <div class="background-control-group">
                       <div class="background-control-heading">
-                        <label for="background-shadow-offset" data-i18n="canvasShadowPosition">Shadow position</label>
-                        <output for="background-shadow-offset" id="background-shadow-offset-value">0%</output>
+                        <label for="background-shadow-offset" data-i18n="canvasShadowPosition"
+                          >Shadow position</label
+                        >
+                        <output for="background-shadow-offset" id="background-shadow-offset-value"
+                          >0%</output
+                        >
                       </div>
-                      <input type="range" id="background-shadow-offset" min="-15" max="15" step="1" value="0" />
+                      <input
+                        type="range"
+                        id="background-shadow-offset"
+                        min="-15"
+                        max="15"
+                        step="1"
+                        value="0"
+                      />
                     </div>
                     <div class="background-control-group">
                       <div class="background-control-heading">
-                        <label for="background-shadow-intensity" data-i18n="canvasShadowIntensity">Shadow intensity</label>
-                        <output for="background-shadow-intensity" id="background-shadow-intensity-value">70%</output>
+                        <label for="background-shadow-intensity" data-i18n="canvasShadowIntensity"
+                          >Shadow intensity</label
+                        >
+                        <output
+                          for="background-shadow-intensity"
+                          id="background-shadow-intensity-value"
+                          >70%</output
+                        >
                       </div>
-                      <input type="range" id="background-shadow-intensity" min="0" max="100" step="1" value="70" />
+                      <input
+                        type="range"
+                        id="background-shadow-intensity"
+                        min="0"
+                        max="100"
+                        step="1"
+                        value="70"
+                      />
                     </div>
                     <div class="background-control-group">
                       <div class="background-control-heading">
-                        <label for="background-shadow-depth" data-i18n="canvasShadowDepth">Shadow depth</label>
-                        <output for="background-shadow-depth" id="background-shadow-depth-value">100%</output>
+                        <label for="background-shadow-depth" data-i18n="canvasShadowDepth"
+                          >Shadow depth</label
+                        >
+                        <output for="background-shadow-depth" id="background-shadow-depth-value"
+                          >100%</output
+                        >
                       </div>
-                      <input type="range" id="background-shadow-depth" min="50" max="180" step="1" value="100" />
+                      <input
+                        type="range"
+                        id="background-shadow-depth"
+                        min="50"
+                        max="180"
+                        step="1"
+                        value="100"
+                      />
                     </div>
-                    <button class="btn btn-text background-finetune-reset" id="background-shadow-reset" type="button">
+                    <button
+                      class="btn btn-text background-finetune-reset"
+                      id="background-shadow-reset"
+                      type="button"
+                    >
                       <i data-lucide="rotate-ccw" aria-hidden="true"></i>
                       <span data-i18n="canvasShadowReset">Reset shadow</span>
                     </button>
-                    <button class="btn btn-primary background-finetune-done" id="background-shadow-done" data-i18n="bgDone" type="button">Done</button>
+                    <button
+                      class="btn btn-primary background-finetune-done"
+                      id="background-shadow-done"
+                      data-i18n="bgDone"
+                      type="button"
+                    >
+                      Done
+                    </button>
                   </div>
                 </details>
               </div>
@@ -1266,9 +1315,10 @@
                   aria-pressed="false"
                 >
                   <span class="frame-thumb"
-                    ><img src="%BASE_URL%frames/antique-gold-corner.png" alt="" loading="lazy" /><span
-                      class="frame-check"
-                      aria-hidden="true"
+                    ><img
+                      src="%BASE_URL%frames/antique-gold-corner.png"
+                      alt=""
+                      loading="lazy" /><span class="frame-check" aria-hidden="true"
                       ><i data-lucide="check"></i></span
                   ></span>
                   <span class="frame-label" data-i18n="frameGold">Antique gold</span>
@@ -1280,9 +1330,10 @@
                   aria-pressed="false"
                 >
                   <span class="frame-thumb"
-                    ><img src="%BASE_URL%frames/natural-wood-corner.png" alt="" loading="lazy" /><span
-                      class="frame-check"
-                      aria-hidden="true"
+                    ><img
+                      src="%BASE_URL%frames/natural-wood-corner.png"
+                      alt=""
+                      loading="lazy" /><span class="frame-check" aria-hidden="true"
                       ><i data-lucide="check"></i></span
                   ></span>
                   <span class="frame-label" data-i18n="frameNatural">Natural wood</span>
@@ -1308,9 +1359,10 @@
                   aria-pressed="false"
                 >
                   <span class="frame-thumb"
-                    ><img src="%BASE_URL%frames/dark-walnut-corner.png" alt="" loading="lazy" /><span
-                      class="frame-check"
-                      aria-hidden="true"
+                    ><img
+                      src="%BASE_URL%frames/dark-walnut-corner.png"
+                      alt=""
+                      loading="lazy" /><span class="frame-check" aria-hidden="true"
                       ><i data-lucide="check"></i></span
                   ></span>
                   <span class="frame-label" data-i18n="frameWalnut">Dark walnut</span>
@@ -1322,9 +1374,10 @@
                   aria-pressed="false"
                 >
                   <span class="frame-thumb"
-                    ><img src="%BASE_URL%frames/classic-black-corner.png" alt="" loading="lazy" /><span
-                      class="frame-check"
-                      aria-hidden="true"
+                    ><img
+                      src="%BASE_URL%frames/classic-black-corner.png"
+                      alt=""
+                      loading="lazy" /><span class="frame-check" aria-hidden="true"
                       ><i data-lucide="check"></i></span
                   ></span>
                   <span class="frame-label" data-i18n="frameBlack">Classic black</span>
@@ -1979,15 +2032,27 @@
         <p data-i18n="footer">A personal consultation with the artist</p>
         <div class="atelier-consent" id="atelier-consent" hidden>
           <div class="atelier-consent-links">
-            <button type="button" id="cookie-settings" aria-controls="cookie-consent" aria-expanded="false">Cookie settings</button>
-            <a id="cookie-consent-privacy" href="https://pet-art.net/html/terms-privacy.html">Privacy &amp; cookie policy</a>
+            <button
+              type="button"
+              id="cookie-settings"
+              aria-controls="cookie-consent"
+              aria-expanded="false"
+            >
+              Cookie settings
+            </button>
+            <a id="cookie-consent-privacy" href="https://pet-art.net/html/terms-privacy.html"
+              >Privacy &amp; cookie policy</a
+            >
             <span id="atelier-draft-actions" hidden>
               <button type="button" id="atelier-discard-draft">Discard consultation</button>
             </span>
           </div>
           <section id="cookie-consent" aria-labelledby="cookie-consent-title" hidden>
             <h2 id="cookie-consent-title">Cookie preferences</h2>
-            <p id="cookie-consent-description">I use optional analytics cookies to understand how visitors use my website and improve their experience.</p>
+            <p id="cookie-consent-description">
+              I use optional analytics cookies to understand how visitors use my website and improve
+              their experience.
+            </p>
             <div class="atelier-consent-actions">
               <button type="button" id="cookie-consent-decline">Decline</button>
               <button type="button" id="cookie-consent-accept">Accept</button>
@@ -1997,12 +2062,23 @@
       </footer>
     </div>
 
-    <dialog id="atelier-discard-dialog" aria-labelledby="atelier-discard-title" aria-describedby="atelier-discard-description">
+    <dialog
+      id="atelier-discard-dialog"
+      aria-labelledby="atelier-discard-title"
+      aria-describedby="atelier-discard-description"
+    >
       <h2 id="atelier-discard-title">Discard consultation?</h2>
-      <p id="atelier-discard-description">Your saved photographs and portrait choices will be removed from this browser. This cannot be undone.</p>
+      <p id="atelier-discard-description">
+        Your saved photographs and portrait choices will be removed from this browser. This cannot
+        be undone.
+      </p>
       <form method="dialog" class="atelier-discard-dialog-actions">
-        <button type="submit" value="cancel" class="btn btn-primary" autofocus>Keep consultation</button>
-        <button type="submit" value="discard" class="btn btn-secondary">Discard consultation</button>
+        <button type="submit" value="cancel" class="btn btn-primary" autofocus>
+          Keep consultation
+        </button>
+        <button type="submit" value="discard" class="btn btn-secondary">
+          Discard consultation
+        </button>
       </form>
     </dialog>
 
