@@ -18,12 +18,43 @@
   const translate = (en, se, sl) => (language === "sl" ? sl : sv ? se : en);
 
   const track = (name, parameters = {}) => {
-    if (typeof window.gtag === "function") {
+    if (window.PetArtConsent?.hasAnalyticsConsent() && typeof window.gtag === "function") {
       window.gtag("event", name, parameters);
     }
   };
 
-  // Mobile navigation
+  // Desktop portrait disclosure. Keep native details keyboard behaviour.
+  const portraitNav = document.querySelector(".desktop-nav .portrait-nav");
+
+  if (portraitNav) {
+    const summary = portraitNav.querySelector("summary");
+
+    document.addEventListener("pointerdown", (event) => {
+      if (portraitNav.open && !portraitNav.contains(event.target)) {
+        portraitNav.open = false;
+      }
+    });
+
+    portraitNav.addEventListener("focusout", (event) => {
+      if (portraitNav.open && !portraitNav.contains(event.relatedTarget)) {
+        portraitNav.open = false;
+      }
+    });
+
+    portraitNav.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && portraitNav.open) {
+        event.preventDefault();
+        event.stopPropagation();
+        portraitNav.open = false;
+        summary?.focus();
+      }
+    });
+
+    window.matchMedia("(min-width: 1280px)").addEventListener("change", (event) => {
+      if (!event.matches) portraitNav.open = false;
+    });
+  }
+
   // Mobile navigation
   const menu = document.getElementById("mobile-menu");
   const menuToggle = document.querySelector(".menu-toggle");
@@ -40,6 +71,8 @@
 
     menuToggle.addEventListener("click", () => {
       menu.showModal();
+      const menuBody = menu.querySelector(".mobile-menu-body");
+      if (menuBody) menuBody.scrollTop = 0;
       menuToggle.setAttribute("aria-expanded", "true");
     });
 
@@ -101,4 +134,41 @@
         track("enquiry_click", { page_language: language });
       });
     });
+
+  // Measure commercial navigation without collecting reference photos or contact details.
+  const categoryByPath = new Map([
+    ["/html/custom-dog-portraits.html", "dog"],
+    ["/se/hundportratt-i-olja.html", "dog"],
+    ["/si/oljni-portreti-psov.html", "dog"],
+    ["/html/custom-cat-portraits.html", "cat"],
+    ["/se/kattportratt-i-olja.html", "cat"],
+    ["/si/oljni-portreti-mack.html", "cat"],
+    ["/html/custom-horse-portraits.html", "horse"],
+    ["/se/hastportratt-i-olja.html", "horse"],
+    ["/si/oljni-portreti-konj.html", "horse"],
+    ["/html/multiple-pet-portraits.html", "multiple_pet"],
+    ["/se/flera-djur-i-samma-portratt.html", "multiple_pet"],
+    ["/si/portreti-vec-zivali.html", "multiple_pet"],
+  ]);
+
+  document.querySelectorAll("a[href]").forEach((anchor) => {
+    const category = anchor.origin === window.location.origin
+      ? categoryByPath.get(anchor.pathname)
+      : undefined;
+
+    if (category) {
+      anchor.addEventListener("click", () => {
+        track("portrait_category_click", {
+          portrait_category: category,
+          page_language: language,
+        });
+      });
+    }
+
+    if (anchor.hostname === "pet-art.net" && anchor.pathname === "/portrait-atelier/") {
+      anchor.addEventListener("click", () => {
+        track("portrait_atelier_click", { page_language: language });
+      });
+    }
+  });
 })();

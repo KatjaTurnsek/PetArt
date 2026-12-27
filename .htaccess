@@ -30,6 +30,10 @@ Redirect 301 /se/kontakta-katja-turnsek.htm           https://pet-art.net/se/kon
 # Fix Swedish typo variant reported by GSC
 Redirect 301 /se/djurportratt-olja.galleri.html       https://pet-art.net/se/djurportratt-olja-galleri.html
 
+# Legacy homepages must go to the corresponding homepage, not the gallery.
+RedirectMatch 301 ^/index\.htm$ https://pet-art.net/
+RedirectMatch 301 ^/se/index\.htm$ https://pet-art.net/se/
+
 # Catch-alls for old artwork/detail pages now replaced by gallery
 RedirectMatch 301 ^/([A-Za-z0-9-]+)\.htm$             https://pet-art.net/html/pet-portraits-oils-gallery.html
 RedirectMatch 301 ^/se/([A-Za-z0-9-]+)\.htm$          https://pet-art.net/se/djurportratt-olja-galleri.html

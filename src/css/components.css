@@ -532,8 +532,10 @@
   border-top: 1px solid var(--line);
   padding-top: 30px;
   margin-top: 40px;
-  font-size: 14px;
   text-align: center;
+}
+.included-line > p {
+  font-size: 14px;
 }
 .pricing-table {
   width: 100%;
@@ -1239,12 +1241,6 @@ main img:not(.signature) {
   --section-bottom: 48px;
 }
 
-/* Subtle emphasis without changing the existing main navigation layout. */
-.site-header .desktop-nav a[href^="https://pet-art.net/portrait-atelier/"],
-.mobile-menu nav a[href^="https://pet-art.net/portrait-atelier/"] {
-  color: var(--olive);
-}
-
 @media (max-width: 800px) {
   .atelier-feature,
   .atelier-feature-home,
@@ -1271,4 +1267,20 @@ main img:not(.signature) {
   .atelier-feature-copy .button {
     width: 100%;
   }
+}
+
+/* Gentle display-only exposure correction for the Robin & Tuffe artwork. */
+main .art-card > a img[src$="/person-and-dog-oil-portrait-robin-tuffe.webp"],
+main .art-card > a:hover img[src$="/person-and-dog-oil-portrait-robin-tuffe.webp"],
+.lightbox img[src$="/person-and-dog-oil-portrait-robin-tuffe.webp"],
+.art-zoom img[src$="/person-and-dog-oil-portrait-robin-tuffe.webp"] {
+  filter: brightness(1.07);
+}
+
+/* Discreet commissioning information on the homepage. */
+.hero-copy p.hero-commission-note {
+  font-size: 15px;
+  color: var(--ink);
+  margin-top: -6px;
+  margin-bottom: 0;
 }

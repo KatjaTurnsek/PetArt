@@ -1,5 +1,55 @@
 [
   {
+    "id": "horse-and-rider-oil-painting-agnes-spice-boy",
+    "image": "/assets/images/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy.webp",
+    "name": "Agnes and Spice Boy",
+    "description": {
+      "en": "Oil painting of Agnes and Spice Boy jumping an obstacle",
+      "sv": "Oljemålning av Agnes och Spice Boy över ett hinder",
+      "sl": "Oljna slika Agnes in Spice Boya med preskakovanjem ovire"
+    },
+    "dimensions": "24 × 33 cm",
+    "medium": {
+      "en": "Oil painting",
+      "sv": "Oljemålning",
+      "sl": "Oljna slika"
+    },
+    "story": {},
+    "progressImages": [],
+    "framedImages": [],
+    "testimonial": {},
+    "caption": {
+      "en": "Agnes and Spice Boy",
+      "sv": "Agnes and Spice Boy",
+      "sl": "Agnes and Spice Boy"
+    }
+  },
+  {
+    "id": "person-and-dog-oil-portrait-robin-tuffe",
+    "image": "/assets/images/pet-portraits/person-and-dog-oil-portrait-robin-tuffe.webp",
+    "name": "Robin & Tuffe",
+    "description": {
+      "en": "Oil portrait of Robin with Tuffe, a Nova Scotia Duck Tolling Retriever",
+      "sv": "Oljeporträtt av Robin och Tuffe, en nova scotia duck tolling retriever",
+      "sl": "Oljni portret Robina in Tuffeja, novoškotskega prinašalca"
+    },
+    "dimensions": "80 × 65 cm",
+    "medium": {
+      "en": "Oil painting",
+      "sv": "Oljemålning",
+      "sl": "Oljna slika"
+    },
+    "story": {},
+    "progressImages": [],
+    "framedImages": [],
+    "testimonial": {},
+    "caption": {
+      "en": "Robin & Tuffe · Nova Scotia Duck Tolling Retriever",
+      "sv": "Robin & Tuffe · Nova scotia duck tolling retriever",
+      "sl": "Robin & Tuffe · Novoškotski prinašalec"
+    }
+  },
+  {
     "id": "cat-portrait-masquerade",
     "image": "/assets/images/pet-portraits/cat-portrait-masquerade.webp",
     "name": "Masquerade",

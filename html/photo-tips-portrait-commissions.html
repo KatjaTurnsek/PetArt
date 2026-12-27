@@ -32,7 +32,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/dist/styles.min.css?v=atelier-4" />
+    <link rel="stylesheet" href="/dist/styles.min.css?v=seo-portraits-11" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Pet Art with Heart" />
@@ -116,14 +116,21 @@
         </a>
 
         <nav class="desktop-nav" aria-label="Main navigation">
-          <a href="/html/pet-portraits-oils-gallery.html">Gallery</a>
+          <details class="portrait-nav">
+            <summary>Pet portraits</summary>
+            <ul class="portrait-nav-links">
+              <li><a href="/html/custom-dog-portraits.html">Dog portraits</a></li>
+              <li><a href="/html/custom-cat-portraits.html">Cat portraits</a></li>
+              <li><a href="/html/custom-horse-portraits.html">Horse portraits</a></li>
+              <li><a href="/html/multiple-pet-portraits.html">Multiple-pet portraits</a></li>
+              <li><a href="/html/pet-portraits-oils-gallery.html">Full gallery</a></li>
+            </ul>
+          </details>
           <a href="/html/pet-portrait-commission-prices.html">Prices &amp; Process</a>
           <a href="https://pet-art.net/portrait-atelier/?lang=en">Portrait Atelier</a>
           <a href="/html/about-pet-portrait-artist.html">About</a>
           <a href="/html/wildlife-art-oils-gallery.html">Wildlife Art</a>
         </nav>
-
-        <a class="button header-enquire" href="/html/contact-pet-portrait-artist.html"> Enquire </a>
 
         <div class="language" role="group" aria-label="Language">
           <a
@@ -148,6 +155,8 @@
           >
         </div>
 
+        <a class="button header-enquire" href="/html/contact-pet-portrait-artist.html">Enquire <svg class="nav-enquire-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg></a>
+
         <button
           class="menu-toggle"
           type="button"
@@ -162,7 +171,11 @@
       <noscript>
         <nav class="nojs-nav wrap" aria-label="Navigation">
           <a href="/">Home</a>
-          <a href="/html/pet-portraits-oils-gallery.html">Gallery</a>
+          <a href="/html/custom-dog-portraits.html">Dog portraits</a>
+          <a href="/html/custom-cat-portraits.html">Cat portraits</a>
+          <a href="/html/custom-horse-portraits.html">Horse portraits</a>
+          <a href="/html/multiple-pet-portraits.html">Multiple-pet portraits</a>
+          <a href="/html/pet-portraits-oils-gallery.html">Full gallery</a>
           <a href="/html/pet-portrait-commission-prices.html">Prices &amp; Process</a>
           <a href="https://pet-art.net/portrait-atelier/?lang=en">Portrait Atelier</a>
           <a href="/html/about-pet-portrait-artist.html">About</a>
@@ -213,27 +226,36 @@
 
       <div class="mobile-menu-body">
         <nav aria-label="Mobile navigation">
-          <a href="/">Home</a>
-          <a href="/html/pet-portraits-oils-gallery.html">Gallery</a>
-          <a href="/html/pet-portrait-commission-prices.html">Prices &amp; Process</a>
-          <a href="https://pet-art.net/portrait-atelier/?lang=en">Portrait Atelier</a>
-          <a href="/html/about-pet-portrait-artist.html">About</a>
-          <a href="/html/wildlife-art-oils-gallery.html">Wildlife Art</a>
+          <a href="/"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-house"></use></svg><span class="nav-label">Home</span></a>
+          <details class="portrait-nav">
+            <summary><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-paw-print"></use></svg><span class="nav-label">Pet portraits</span></summary>
+            <ul class="portrait-nav-links">
+              <li><a href="/html/custom-dog-portraits.html">Dog portraits</a></li>
+              <li><a href="/html/custom-cat-portraits.html">Cat portraits</a></li>
+              <li><a href="/html/custom-horse-portraits.html">Horse portraits</a></li>
+              <li><a href="/html/multiple-pet-portraits.html">Multiple-pet portraits</a></li>
+              <li><a href="/html/pet-portraits-oils-gallery.html">Full gallery</a></li>
+            </ul>
+          </details>
+          <a href="/html/pet-portrait-commission-prices.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-tag"></use></svg><span class="nav-label">Prices &amp; Process</span></a>
+          <a href="https://pet-art.net/portrait-atelier/?lang=en"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-palette"></use></svg><span class="nav-label">Portrait Atelier</span></a>
+          <a href="/html/about-pet-portrait-artist.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-user-round"></use></svg><span class="nav-label">About</span></a>
+          <a href="/html/wildlife-art-oils-gallery.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-bird"></use></svg><span class="nav-label">Wildlife Art</span></a>
         </nav>
 
         <a class="button" href="/html/contact-pet-portrait-artist.html">
           Enquire About a Portrait
-          <span class="arrow" aria-hidden="true">⟶</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg>
         </a>
 
         <div class="mobile-secondary">
           <a class="text-link" href="/html/pet-portrait-testimonials.html">
             <span class="link-label">Client stories</span>
-            <span class="arrow" aria-hidden="true">⟶</span>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg>
           </a>
           <a class="text-link" href="/html/photo-tips-portrait-commissions.html">
             <span class="link-label">Photo Tips</span>
-            <span class="arrow" aria-hidden="true">⟶</span>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg>
           </a>
         </div>
 
@@ -351,6 +373,7 @@
               natural perspective. For smaller animals, crouch down; a secure raised surface may
               also help if your pet is comfortable there.
             </p>
+            <p>For close-up <a href="/html/custom-dog-portraits.html">dog portraits</a> and <a href="/html/custom-cat-portraits.html">cat portraits</a>, this viewpoint helps capture a natural expression and the shape of the face.</p>
             <p>
               A slight turn of the head can give a lovely sense of depth. Where possible, keep both
               eyes visible. Check the composition before taking the photo and include the whole
@@ -418,6 +441,7 @@
               Move close enough for useful detail, while keeping the ears, paws and tail inside the
               frame if you want them painted.
             </p>
+            <p>For <a href="/html/custom-horse-portraits.html">horse portraits</a>, especially horse-and-rider compositions, send a clear full-body photograph and close-ups that show the horse’s markings and expression.</p>
             <p>
               For a head-and-chest portrait, photograph the whole head and neck at close range.
               Cropping a distant full-body photograph or using digital zoom cannot recover detail
@@ -525,9 +549,10 @@
               Email the original files or include a link to your photo folder in your enquiry. I am
               happy to help you choose.
             </p>
+            <p>If you are planning a <a href="/html/multiple-pet-portraits.html">multiple-pet portrait</a>, you can send separate reference photographs for each companion. They do not have to pose together.</p>
             <a class="text-link" href="/html/contact-pet-portrait-artist.html">
               <span class="link-label">Ask about your photos</span>
-              <span class="arrow" aria-hidden="true">⟶</span>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg>
             </a>
           </div>
         </div>
@@ -541,7 +566,7 @@
           </div>
           <a class="button" href="/html/contact-pet-portrait-artist.html">
             Enquire About a Portrait
-            <span class="arrow" aria-hidden="true">⟶</span>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg>
           </a>
         </div>
       </section>
@@ -664,7 +689,7 @@
       </a>
     </aside>
 
-    <script defer src="/src/js/site.js?v=atelier-1"></script>
+    <script defer src="/src/js/site.js?v=seo-portraits-7"></script>
     <script defer src="/src/js/animations.js?v=languages-2"></script>
 
     <script defer src="/src/js/cookie-consent.js?v=cookie-consent-1"></script>

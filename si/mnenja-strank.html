@@ -31,7 +31,7 @@
     <meta content="#FAF7F2" name="theme-color" />
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link href="/dist/styles.min.css?v=atelier-4" rel="stylesheet" />
+    <link href="/dist/styles.min.css?v=seo-portraits-11" rel="stylesheet" />
     <meta content="website" property="og:type" />
     <meta content="Pet Art with Heart" property="og:site_name" />
     <meta content="https://pet-art.net/si/mnenja-strank.html" property="og:url" />
@@ -105,13 +105,21 @@
           />
         </a>
         <nav aria-label="Glavna navigacija" class="desktop-nav">
-          <a href="/si/oljni-portreti-zivali.html">Galerija</a>
+          <details class="portrait-nav">
+            <summary>Portreti živali</summary>
+            <ul class="portrait-nav-links">
+              <li><a href="/si/oljni-portreti-psov.html">Portreti psov</a></li>
+              <li><a href="/si/oljni-portreti-mack.html">Portreti mačk</a></li>
+              <li><a href="/si/oljni-portreti-konj.html">Portreti konj</a></li>
+              <li><a href="/si/portreti-vec-zivali.html">Portreti več živali</a></li>
+              <li><a href="/si/oljni-portreti-zivali.html">Celotna galerija</a></li>
+            </ul>
+          </details>
           <a href="/si/cene-in-narocila.html">Cene in naročila</a>
           <a href="https://pet-art.net/portrait-atelier/?lang=sl">Portrait Atelier</a>
           <a href="/si/o-umetnici.html">O umetnici</a>
           <a href="/si/slike-divjih-zivali.html">Divje živali</a>
         </nav>
-        <a class="button header-enquire" href="/si/kontakt.html"> Povpraševanje </a>
         <div aria-label="Jezik" class="language" role="group">
           <a
             aria-label="English"
@@ -136,6 +144,7 @@
             >SL</a
           >
         </div>
+        <a class="button header-enquire" href="/si/kontakt.html">Povpraševanje <svg class="nav-enquire-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg></a>
         <button
           aria-controls="mobile-menu"
           aria-expanded="false"
@@ -149,7 +158,11 @@
       <noscript>
         <nav aria-label="Navigacija" class="nojs-nav wrap">
           <a href="/si/">Domov</a>
-          <a href="/si/oljni-portreti-zivali.html">Galerija</a>
+          <a href="/si/oljni-portreti-psov.html">Portreti psov</a>
+          <a href="/si/oljni-portreti-mack.html">Portreti mačk</a>
+          <a href="/si/oljni-portreti-konj.html">Portreti konj</a>
+          <a href="/si/portreti-vec-zivali.html">Portreti več živali</a>
+          <a href="/si/oljni-portreti-zivali.html">Celotna galerija</a>
           <a href="/si/cene-in-narocila.html">Cene in naročila</a>
           <a href="https://pet-art.net/portrait-atelier/?lang=sl">Portrait Atelier</a>
           <a href="/si/o-umetnici.html">O umetnici</a>
@@ -198,25 +211,34 @@
       </div>
       <div class="mobile-menu-body">
         <nav aria-label="Mobilna navigacija">
-          <a href="/si/">Domov</a>
-          <a href="/si/oljni-portreti-zivali.html">Galerija</a>
-          <a href="/si/cene-in-narocila.html">Cene in naročila</a>
-          <a href="https://pet-art.net/portrait-atelier/?lang=sl">Portrait Atelier</a>
-          <a href="/si/o-umetnici.html">O umetnici</a>
-          <a href="/si/slike-divjih-zivali.html">Divje živali</a>
+          <a href="/si/"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-house"></use></svg><span class="nav-label">Domov</span></a>
+          <details class="portrait-nav">
+            <summary><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-paw-print"></use></svg><span class="nav-label">Portreti živali</span></summary>
+            <ul class="portrait-nav-links">
+              <li><a href="/si/oljni-portreti-psov.html">Portreti psov</a></li>
+              <li><a href="/si/oljni-portreti-mack.html">Portreti mačk</a></li>
+              <li><a href="/si/oljni-portreti-konj.html">Portreti konj</a></li>
+              <li><a href="/si/portreti-vec-zivali.html">Portreti več živali</a></li>
+              <li><a href="/si/oljni-portreti-zivali.html">Celotna galerija</a></li>
+            </ul>
+          </details>
+          <a href="/si/cene-in-narocila.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-tag"></use></svg><span class="nav-label">Cene in naročila</span></a>
+          <a href="https://pet-art.net/portrait-atelier/?lang=sl"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-palette"></use></svg><span class="nav-label">Portrait Atelier</span></a>
+          <a href="/si/o-umetnici.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-user-round"></use></svg><span class="nav-label">O umetnici</span></a>
+          <a href="/si/slike-divjih-zivali.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-bird"></use></svg><span class="nav-label">Divje živali</span></a>
         </nav>
         <a class="button" href="/si/kontakt.html">
           Povprašajte o portretu
-          <span aria-hidden="true" class="arrow">⟶</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg>
         </a>
         <div class="mobile-secondary">
           <a class="text-link" href="/si/mnenja-strank.html">
             <span class="link-label">Zgodbe strank</span>
-            <span aria-hidden="true" class="arrow">⟶</span>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg>
           </a>
           <a class="text-link" href="/si/nasveti-za-fotografije.html">
             <span class="link-label">Nasveti za fotografije</span>
-            <span aria-hidden="true" class="arrow">⟶</span>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg>
           </a>
         </div>
         <p class="menu-signoff">Ročno naslikano. Povsem osebno.</p>
@@ -316,7 +338,7 @@
             </blockquote>
           </div>
         </article>
-        <article class="client-story">
+        <article class="client-story" id="story-dixie-charlie">
           <figure>
             <img
               alt="Mnenje stranke – Dixie &amp; Charlie"
@@ -350,6 +372,7 @@
               <p>Lep pozdrav,</p>
               <cite>Gunilla Rud-Olson</cite>
             </blockquote>
+            <a class="text-link" href="/si/portreti-vec-zivali.html"><span class="link-label">Oglejte si portrete več živali</span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg></a>
           </div>
         </article>
         <article class="client-story">
@@ -464,7 +487,7 @@
             </blockquote>
           </div>
         </article>
-        <article class="client-story">
+        <article class="client-story" id="story-horses">
           <figure>
             <img
               alt="Mnenje stranke – Horses"
@@ -499,6 +522,7 @@
               <p>Lep pozdrav,</p>
               <cite>Mikael</cite>
             </blockquote>
+            <a class="text-link" href="/si/oljni-portreti-konj.html"><span class="link-label">Oglejte si oljne portrete konj</span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg></a>
           </div>
         </article>
         <article class="client-story">
@@ -1173,7 +1197,7 @@
             </blockquote>
           </div>
         </article>
-        <article class="client-story">
+        <article class="client-story" id="story-winston">
           <figure>
             <img
               alt="Mnenje stranke – Winston"
@@ -1207,6 +1231,7 @@
               </p>
               <cite>Andy Feldman</cite>
             </blockquote>
+            <a class="text-link" href="/si/oljni-portreti-psov.html"><span class="link-label">Oglejte si oljne portrete psov</span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg></a>
           </div>
         </article>
         <article class="client-story">
@@ -1341,8 +1366,10 @@
             </blockquote>
           </div>
         </article>
-        <article class="client-story">
-          <figure></figure>
+        <article class="client-story" id="story-agnes-spice-boy">
+          <figure>
+            <img src="/assets/images/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy.webp" alt="Oljna slika Agnes in Spice Boya med preskakovanjem ovire" width="1485" height="2048" loading="lazy" decoding="async" srcset="/assets/images/responsive/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy-320.webp 320w, /assets/images/responsive/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy-480.webp 480w, /assets/images/responsive/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy-800.webp 800w, /assets/images/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy.webp 1485w" sizes="(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px" />
+          </figure>
           <div>
             <h2>Oljna slika – Agnes in Spice boy</h2>
             <blockquote>
@@ -1366,6 +1393,7 @@
               <p>Lep pozdrav,</p>
               <cite>Ulrika Blomgren</cite>
             </blockquote>
+            <a class="text-link" href="/si/oljni-portreti-konj.html"><span class="link-label">Oglejte si oljne portrete konj</span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg></a>
           </div>
         </article>
         <article class="client-story">
@@ -1470,7 +1498,7 @@
             </blockquote>
           </div>
         </article>
-        <article class="client-story">
+        <article class="client-story" id="story-aiko-zuki">
           <figure></figure>
           <div>
             <h2>Oljna slika – Aiko in Zuki</h2>
@@ -1483,6 +1511,7 @@
               <p>Spremljala me bo vse življenje.</p>
               <cite>Helle Söderberg</cite>
             </blockquote>
+            <a class="text-link" href="/si/portreti-vec-zivali.html"><span class="link-label">Oglejte si portrete več živali</span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg></a>
           </div>
         </article>
         <article class="client-story">
@@ -1695,7 +1724,7 @@
           </div>
           <a class="button" href="/si/kontakt.html">
             Povprašajte o portretu
-            <span aria-hidden="true" class="arrow">⟶</span>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg>
           </a>
         </div>
       </section>
@@ -1810,7 +1839,7 @@
         <span class="fab-label">Sporočilo</span>
       </a>
     </aside>
-    <script defer="" src="/src/js/site.js?v=atelier-1"></script>
+    <script defer="" src="/src/js/site.js?v=seo-portraits-7"></script>
     <script defer="" src="/src/js/animations.js?v=languages-2"></script>
 
     <script defer src="/src/js/cookie-consent.js?v=cookie-consent-1"></script>

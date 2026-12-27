@@ -53,7 +53,12 @@ for (const [page, images] of Object.entries(layouts)) {
     const data = result[src];
     tag = tag.replace(/\s+(?:width|height|srcset|sizes)="[^"]*"/gi, "");
     const dynamic = /\bid="art-image"/.test(tag);
-    const sizes = images[src];
+    const sizeConfig = images[src];
+    const sizes = typeof sizeConfig === "string"
+      ? sizeConfig
+      : /\bloading="eager"/.test(tag)
+        ? sizeConfig?.eager || sizeConfig?.default
+        : sizeConfig?.default;
     const attrs =
       ` width="${data.width}" height="${data.height}"` +
       (!dynamic && sizes

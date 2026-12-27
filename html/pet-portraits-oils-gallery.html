@@ -23,24 +23,24 @@
     />
 
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-    <title>Pet Portrait Gallery | Dogs, Cats &amp; Horses in Oils</title>
+    <title>Pet Portrait Gallery | Dogs, Cats &amp; Horses in Oil</title>
     <meta
       name="description"
-      content="Explore original oil portraits of dogs, cats and horses. View each painting, its dimensions and the character captured by artist Katja Turnsek."
+      content="Explore hand-painted oil portraits by Katja Turnsek, from individual dog, cat and horse paintings to multiple-pet compositions."
     />
     <meta name="theme-color" content="#FAF7F2" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/dist/styles.min.css?v=atelier-4" />
+    <link rel="stylesheet" href="/dist/styles.min.css?v=seo-portraits-11" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Pet Art with Heart" />
     <meta property="og:url" content="https://pet-art.net/html/pet-portraits-oils-gallery.html" />
-    <meta property="og:title" content="Pet Portrait Gallery | Dogs, Cats &amp; Horses in Oils" />
+    <meta property="og:title" content="Pet Portrait Gallery | Dogs, Cats &amp; Horses in Oil" />
     <meta
       property="og:description"
-      content="Explore original oil portraits of dogs, cats and horses. View each painting, its dimensions and the character captured by artist Katja Turnsek."
+      content="Explore hand-painted oil portraits by Katja Turnsek, from individual dog, cat and horse paintings to multiple-pet compositions."
     />
     <meta
       property="og:image"
@@ -49,10 +49,10 @@
     <meta property="og:locale" content="en_GB" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Pet Portrait Gallery | Dogs, Cats &amp; Horses in Oils" />
+    <meta name="twitter:title" content="Pet Portrait Gallery | Dogs, Cats &amp; Horses in Oil" />
     <meta
       name="twitter:description"
-      content="Explore original oil portraits of dogs, cats and horses. View each painting, its dimensions and the character captured by artist Katja Turnsek."
+      content="Explore hand-painted oil portraits by Katja Turnsek, from individual dog, cat and horse paintings to multiple-pet compositions."
     />
     <meta
       name="twitter:image"
@@ -78,8 +78,8 @@
             "@type": "CollectionPage",
             "@id": "https://pet-art.net/html/pet-portraits-oils-gallery.html#page",
             "url": "https://pet-art.net/html/pet-portraits-oils-gallery.html",
-            "name": "Pet Portrait Gallery | Dogs, Cats & Horses in Oils",
-            "description": "Explore original oil portraits of dogs, cats and horses. View each painting, its dimensions and the character captured by artist Katja Turnsek.",
+            "name": "Pet Portrait Gallery | Dogs, Cats & Horses in Oil",
+            "description": "Explore hand-painted oil portraits by Katja Turnsek, from individual dog, cat and horse paintings to multiple-pet compositions.",
             "inLanguage": "en",
             "publisher": {
               "@id": "https://pet-art.net/#org"
@@ -113,14 +113,21 @@
         </a>
 
         <nav class="desktop-nav" aria-label="Main navigation">
-          <a href="/html/pet-portraits-oils-gallery.html" aria-current="page">Gallery</a>
+          <details class="portrait-nav" data-current>
+            <summary>Pet portraits</summary>
+            <ul class="portrait-nav-links">
+              <li><a href="/html/custom-dog-portraits.html">Dog portraits</a></li>
+              <li><a href="/html/custom-cat-portraits.html">Cat portraits</a></li>
+              <li><a href="/html/custom-horse-portraits.html">Horse portraits</a></li>
+              <li><a href="/html/multiple-pet-portraits.html">Multiple-pet portraits</a></li>
+              <li><a href="/html/pet-portraits-oils-gallery.html" aria-current="page">Full gallery</a></li>
+            </ul>
+          </details>
           <a href="/html/pet-portrait-commission-prices.html">Prices &amp; Process</a>
           <a href="https://pet-art.net/portrait-atelier/?lang=en">Portrait Atelier</a>
           <a href="/html/about-pet-portrait-artist.html">About</a>
           <a href="/html/wildlife-art-oils-gallery.html">Wildlife Art</a>
         </nav>
-
-        <a class="button header-enquire" href="/html/contact-pet-portrait-artist.html"> Enquire </a>
 
         <div class="language" role="group" aria-label="Language">
           <a
@@ -141,6 +148,8 @@
           >
         </div>
 
+        <a class="button header-enquire" href="/html/contact-pet-portrait-artist.html">Enquire <svg class="nav-enquire-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg></a>
+
         <button
           class="menu-toggle"
           type="button"
@@ -155,7 +164,11 @@
       <noscript>
         <nav class="nojs-nav wrap" aria-label="Navigation">
           <a href="/">Home</a>
-          <a href="/html/pet-portraits-oils-gallery.html" aria-current="page">Gallery</a>
+          <a href="/html/custom-dog-portraits.html">Dog portraits</a>
+          <a href="/html/custom-cat-portraits.html">Cat portraits</a>
+          <a href="/html/custom-horse-portraits.html">Horse portraits</a>
+          <a href="/html/multiple-pet-portraits.html">Multiple-pet portraits</a>
+          <a href="/html/pet-portraits-oils-gallery.html" aria-current="page">Full gallery</a>
           <a href="/html/pet-portrait-commission-prices.html">Prices &amp; Process</a>
           <a href="https://pet-art.net/portrait-atelier/?lang=en">Portrait Atelier</a>
           <a href="/html/about-pet-portrait-artist.html">About</a>
@@ -202,27 +215,36 @@
 
       <div class="mobile-menu-body">
         <nav aria-label="Mobile navigation">
-          <a href="/">Home</a>
-          <a href="/html/pet-portraits-oils-gallery.html" aria-current="page">Gallery</a>
-          <a href="/html/pet-portrait-commission-prices.html">Prices &amp; Process</a>
-          <a href="https://pet-art.net/portrait-atelier/?lang=en">Portrait Atelier</a>
-          <a href="/html/about-pet-portrait-artist.html">About</a>
-          <a href="/html/wildlife-art-oils-gallery.html">Wildlife Art</a>
+          <a href="/"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-house"></use></svg><span class="nav-label">Home</span></a>
+          <details class="portrait-nav" data-current open>
+            <summary><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-paw-print"></use></svg><span class="nav-label">Pet portraits</span></summary>
+            <ul class="portrait-nav-links">
+              <li><a href="/html/custom-dog-portraits.html">Dog portraits</a></li>
+              <li><a href="/html/custom-cat-portraits.html">Cat portraits</a></li>
+              <li><a href="/html/custom-horse-portraits.html">Horse portraits</a></li>
+              <li><a href="/html/multiple-pet-portraits.html">Multiple-pet portraits</a></li>
+              <li><a href="/html/pet-portraits-oils-gallery.html" aria-current="page">Full gallery</a></li>
+            </ul>
+          </details>
+          <a href="/html/pet-portrait-commission-prices.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-tag"></use></svg><span class="nav-label">Prices &amp; Process</span></a>
+          <a href="https://pet-art.net/portrait-atelier/?lang=en"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-palette"></use></svg><span class="nav-label">Portrait Atelier</span></a>
+          <a href="/html/about-pet-portrait-artist.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-user-round"></use></svg><span class="nav-label">About</span></a>
+          <a href="/html/wildlife-art-oils-gallery.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-bird"></use></svg><span class="nav-label">Wildlife Art</span></a>
         </nav>
 
         <a class="button" href="/html/contact-pet-portrait-artist.html">
           Enquire About a Portrait
-          <span class="arrow" aria-hidden="true">⟶</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg>
         </a>
 
         <div class="mobile-secondary">
           <a class="text-link" href="/html/pet-portrait-testimonials.html">
             <span class="link-label">Client stories</span>
-            <span class="arrow" aria-hidden="true">⟶</span>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg>
           </a>
           <a class="text-link" href="/html/photo-tips-portrait-commissions.html">
             <span class="link-label">Photo Tips</span>
-            <span class="arrow" aria-hidden="true">⟶</span>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg>
           </a>
         </div>
 
@@ -259,6 +281,13 @@
           <a href="/html/photo-tips-portrait-commissions.html">choosing reference photographs</a>.
         </p>
         <p class="gallery-intro">Select a portrait to view the painting and its details.</p>
+
+        <nav class="jump-links gallery-intro" aria-label="Explore portrait commissions">
+          <a class="text-link" href="/html/custom-dog-portraits.html"><span class="link-label">Dog portraits</span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg></a>
+          <a class="text-link" href="/html/custom-cat-portraits.html"><span class="link-label">Cat portraits</span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg></a>
+          <a class="text-link" href="/html/custom-horse-portraits.html"><span class="link-label">Horse portraits</span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg></a>
+          <a class="text-link" href="/html/multiple-pet-portraits.html"><span class="link-label">Multiple-pet portraits</span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg></a>
+        </nav>
 
         <div class="masonry">
           <figure class="art-card">
@@ -371,7 +400,7 @@
                 height="1200"
                 srcset="
                   /assets/images/responsive/pet-portraits/arab-horse-painting-oil-wangelisa-320.webp 320w,
-                  /assets/images/responsive/pet-portraits/arab-horse-painting-oil-wangelisa-480.webp 480w,
+
                   /assets/images/responsive/pet-portraits/arab-horse-painting-oil-wangelisa-800.webp 800w,
                   /assets/images/pet-portraits/arab-horse-painting-oil-wangelisa.webp                918w
                 "
@@ -379,6 +408,26 @@
             /></a>
             <figcaption class="art-caption">
               <strong>Wangelisa · Arabian Horse</strong><span>Oil on linen</span>
+            </figcaption>
+          </figure>
+          <figure class="art-card">
+            <a href="/assets/images/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy.webp" data-portrait="horse-and-rider-oil-painting-agnes-spice-boy" aria-label="View Oil painting of Agnes and Spice Boy jumping an obstacle">
+              <img src="/assets/images/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy.webp" alt="Oil painting of Agnes and Spice Boy jumping an obstacle" width="1485" height="2048" loading="lazy" decoding="async"
+                  srcset="/assets/images/responsive/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy-320.webp 320w, /assets/images/responsive/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy-480.webp 480w, /assets/images/responsive/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy-800.webp 800w, /assets/images/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy.webp 1485w"
+                  sizes="(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px" />
+            </a>
+            <figcaption class="art-caption">
+              <strong>Agnes and Spice Boy</strong><span>Oil painting</span>
+            </figcaption>
+          </figure>
+          <figure class="art-card">
+            <a href="/assets/images/pet-portraits/person-and-dog-oil-portrait-robin-tuffe.webp" data-portrait="person-and-dog-oil-portrait-robin-tuffe" aria-label="View Oil portrait of Robin with Tuffe, a Nova Scotia Duck Tolling Retriever">
+              <img src="/assets/images/pet-portraits/person-and-dog-oil-portrait-robin-tuffe.webp" alt="Oil portrait of Robin with Tuffe, a Nova Scotia Duck Tolling Retriever" width="2048" height="1587" loading="lazy" decoding="async"
+                  srcset="/assets/images/responsive/pet-portraits/person-and-dog-oil-portrait-robin-tuffe-320.webp 320w, /assets/images/responsive/pet-portraits/person-and-dog-oil-portrait-robin-tuffe-480.webp 480w, /assets/images/responsive/pet-portraits/person-and-dog-oil-portrait-robin-tuffe-800.webp 800w, /assets/images/pet-portraits/person-and-dog-oil-portrait-robin-tuffe.webp 2048w"
+                  sizes="(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px" />
+            </a>
+            <figcaption class="art-caption">
+              <strong>Robin &amp; Tuffe · Nova Scotia Duck Tolling Retriever</strong><span>Oil painting</span>
             </figcaption>
           </figure>
           <figure class="art-card">
@@ -1231,7 +1280,7 @@
             <p>Read the stories behind the paintings and what they mean to their owners.</p>
             <a class="text-link" href="/html/pet-portrait-testimonials.html">
               <span class="link-label">Read client stories</span>
-              <span class="arrow" aria-hidden="true">⟶</span>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg>
             </a>
           </div>
           <div>
@@ -1239,7 +1288,7 @@
             <p>Explore sizes, prices and how your commission comes together.</p>
             <a class="text-link" href="/html/pet-portrait-commission-prices.html">
               <span class="link-label">Prices &amp; Process</span>
-              <span class="arrow" aria-hidden="true">⟶</span>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg>
             </a>
           </div>
         </div>
@@ -1253,7 +1302,7 @@
           </div>
           <a class="button" href="/html/contact-pet-portrait-artist.html">
             Enquire About a Portrait
-            <span class="arrow" aria-hidden="true">⟶</span>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg>
           </a>
         </div>
       </section>
@@ -1268,23 +1317,14 @@
 
         <div class="lightbox-layout">
           <div class="lightbox-art">
-            <img
-              id="art-image"
-              src="/assets/images/pet-portraits/pet-portrait-yellow-labrador-retriever-mazie.webp"
-              alt="Portrait of Labrador Retriever Mazie"
-              loading="lazy"
-              decoding="async"
-              width="1032"
-              height="1200"
-            />
+            <img id="art-image" src="/assets/images/pet-portraits/pet-portrait-yellow-labrador-retriever-mazie.webp" alt="Portrait of Labrador Retriever Mazie" loading="lazy" decoding="async" width="1032" height="1200">
           </div>
 
           <div class="lightbox-copy">
             <span class="eyebrow">An original portrait</span>
             <h2 id="art-title">Mazie</h2>
             <p id="art-description">Portrait of Labrador Retriever Mazie</p>
-            <p class="small">
-              Oil on linen<br />
+            <p class="small"><span id="art-medium">Oil on linen</span><br>
               <span id="art-size">35 × 30 cm</span>
             </p>
 
@@ -1292,16 +1332,11 @@
 
             <a class="button" id="art-enquire" href="/html/contact-pet-portrait-artist.html">
               Enquire About a Portrait
-              <span aria-hidden="true">⟶</span>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/navigation-icons.svg#nav-arrow-right"></use></svg>
             </a>
 
             <div class="lightbox-controls">
-              <button
-                type="button"
-                class="icon-button"
-                data-art-prev
-                aria-label="Previous portrait"
-              >
+              <button type="button" class="icon-button" data-art-prev aria-label="Previous portrait">
                 ←
               </button>
               <button type="button" class="icon-button" data-art-next aria-label="Next portrait">
@@ -1430,9 +1465,9 @@
       </a>
     </aside>
 
-    <script defer src="/src/js/site.js?v=atelier-1"></script>
+    <script defer src="/src/js/site.js?v=seo-portraits-7"></script>
     <script defer src="/src/js/animations.js?v=languages-2"></script>
-    <script defer src="/src/js/lightbox.js?v=languages-2"></script>
+    <script defer src="/src/js/lightbox.js?v=seo-portraits-2"></script>
 
     <script defer src="/src/js/cookie-consent.js?v=cookie-consent-1"></script>
     <script defer src="/src/js/cookie-translations.js?v=cookie-consent-2"></script>

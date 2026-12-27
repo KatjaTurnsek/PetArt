@@ -129,3 +129,11 @@ a:where(
 @media (min-width: 801px) {
   .sitemap-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 }
+
+/* All decorative action arrows share the enquiry button's Lucide proportions. */
+svg.arrow {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  stroke-width: 1.333;
+}

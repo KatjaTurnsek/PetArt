@@ -62,30 +62,28 @@ function formatPrice(value, language) {
       }).format(value)
     : `€${value.toLocaleString("en-GB")}`;
 }
-function card(art, language, home = false) {
+function card(art, language) {
   const caption = art.caption?.[language] || art.description?.[language] || art.caption?.en || art.name;
   const alt = art.description?.[language] || art.description?.en || caption;
   const dims = dimensions(art.image);
-  return `<figure class="art-card"><a href="${escape(art.image)}" data-portrait="${escape(art.id)}" aria-label="${escape((language === "sl" ? "Oglejte si: " : language === "sv" ? "Visa " : "View ") + alt)}"${home ? ' class="art-image"' : ""}><img src="${escape(art.image)}" alt="${escape(alt)}"${dims ? ` width="${dims[0]}" height="${dims[1]}"` : ""} loading="lazy" decoding="async"></a><figcaption class="art-caption"><strong>${escape(caption)}</strong><span>${language === "sl" ? "Olje na lanenem platnu" : language === "sv" ? "Olja på linneduk" : "Oil on linen"}</span></figcaption></figure>`;
+  const medium = art.medium?.[language] || (language === "sl" ? "Olje na lanenem platnu" : language === "sv" ? "Olja på linneduk" : "Oil on linen");
+  return `<figure class="art-card"><a href="${escape(art.image)}" data-portrait="${escape(art.id)}" aria-label="${escape((language === "sl" ? "Oglejte si: " : language === "sv" ? "Visa " : "View ") + alt)}"><img src="${escape(art.image)}" alt="${escape(alt)}"${dims ? ` width="${dims[0]}" height="${dims[1]}"` : ""} loading="lazy" decoding="async"></a><figcaption class="art-caption"><strong>${escape(caption)}</strong><span>${escape(medium)}</span></figcaption></figure>`;
 }
 const configurations = [
   {
     language: "sl",
-    home: "si/index.html",
     gallery: "si/oljni-portreti-zivali.html",
     prices: "si/cene-in-narocila.html",
     wildlife: "si/slike-divjih-zivali.html",
   },
   {
     language: "en",
-    home: "index.html",
     gallery: "html/pet-portraits-oils-gallery.html",
     prices: "html/pet-portrait-commission-prices.html",
     wildlife: "html/wildlife-art-oils-gallery.html",
   },
   {
     language: "sv",
-    home: "se/index.html",
     gallery: "se/djurportratt-olja-galleri.html",
     prices: "se/priser-for-djurportratt.html",
     wildlife: "se/djurmotiv-olja-galleri.html",
@@ -93,29 +91,19 @@ const configurations = [
 ];
 for (const config of configurations) {
   const language = config.language;
-  for (const key of ["home", "gallery"]) {
-    const filename = config[key];
-    let page = read(filename);
-    const cards =
-      key === "home"
-        ? ["mazie", "juanita", "wangelisa"]
-            .map((part) => portraits.find((a) => a.id.includes(part)))
-            .filter(Boolean)
-        : ordered;
-    const className = key === "home" ? "featured-grid" : "masonry";
-    const regex = new RegExp(`<div class="${className}">[\\s\\S]*?<\\/div>`);
-    if (!regex.test(page)) throw new Error(`Cannot locate ${className} in ${filename}`);
-    page = page.replace(
-      regex,
-      `<div class="${className}">${cards.map((a) => card(a, language, key === "home")).join("")}</div>`
-    );
-    const data = JSON.stringify(portraits).replace(/<\//g, "<\\/");
-    page = page.replace(
-      /(<script type="application\/json" id="portrait-data">)[\s\S]*?(<\/script>)/,
-      () => `<script type="application/json" id="portrait-data">${data}</script>`
-    );
-    pages.set(filename, page);
-  }
+  // The homepage commission tiles are curated static links, not gallery lightbox cards.
+  // Leave them untouched during content updates.
+  let page = read(config.gallery);
+  const galleryCards = ordered.map((art) => card(art, language)).join("");
+  const galleryPattern = /<div class="masonry">[\s\S]*?<\/div>/;
+  if (!galleryPattern.test(page)) throw new Error(`Cannot locate masonry in ${config.gallery}`);
+  page = page.replace(galleryPattern, () => `<div class="masonry">${galleryCards}</div>`);
+  const data = JSON.stringify(portraits).replace(/<\//g, "<\\/");
+  page = page.replace(
+    /(<script type="application\/json" id="portrait-data">)[\s\S]*?(<\/script>)/,
+    () => `<script type="application/json" id="portrait-data">${data}</script>`
+  );
+  pages.set(config.gallery, page);
   let pricePage = read(config.prices);
   const rows = prices.sizes
     .map(

@@ -45,7 +45,8 @@
     "/assets/images/client-picture-farley.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 80px), (max-width: 1400px) calc(100vw - 120px), 1280px",
     "/assets/images/client-picture-jack.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 80px), (max-width: 1400px) calc(100vw - 120px), 1280px",
     "/assets/images/client-picture-george.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 80px), (max-width: 1400px) calc(100vw - 120px), 1280px",
-    "/assets/images/client-picture-winston.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 80px), (max-width: 1400px) calc(100vw - 120px), 1280px"
+    "/assets/images/client-picture-winston.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 80px), (max-width: 1400px) calc(100vw - 120px), 1280px",
+    "/assets/images/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px"
   },
   "html/pet-portraits-oils-gallery.html": {
     "/assets/images/pet-portraits/pet-portrait-yellow-labrador-retriever-mazie.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
@@ -87,7 +88,9 @@
     "/assets/images/pet-portraits/dog-oil-portrait-jack-russell-doris.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
     "/assets/images/pet-portraits/cat-oil-portrait-scottish-straight.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
     "/assets/images/pet-portraits/dog-oil-portrait-cavalier-coco.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
-    "/assets/images/pet-portraits/dog-oil-portrait-mixed-breed-oliver.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+    "/assets/images/pet-portraits/dog-oil-portrait-mixed-breed-oliver.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/person-and-dog-oil-portrait-robin-tuffe.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
   },
   "html/petart-with-heart-sitemap.html": {},
   "html/photo-tips-portrait-commissions.html": {
@@ -108,12 +111,13 @@
   },
   "index.html": {
     "/assets/images/pet-portraits/oil-portrait-clumber-spaniel-duncan.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
-    "/assets/images/pet-portraits/pet-portrait-yellow-labrador-retriever-mazie.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 104px) / 3), 420px",
-    "/assets/images/pet-portraits/norwegian-forest-cat-portrait-juanita.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 104px) / 3), 420px",
-    "/assets/images/pet-portraits/arab-horse-painting-oil-wangelisa.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 104px) / 3), 420px",
+    "/assets/images/pet-portraits/pet-portrait-yellow-labrador-retriever-mazie.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 80px) / 3), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/norwegian-forest-cat-portrait-juanita.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 80px) / 3), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/arab-horse-painting-oil-wangelisa.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 80px) / 3), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
     "/assets/images/pet-portraits-in-progress.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
     "/assets/images/pet-portrait-artist-katja.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
-    "/assets/images/client-picture-winston.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px"
+    "/assets/images/client-picture-winston.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
+    "/assets/images/pet-portraits/pet-portraits-schnauzer-dogs-dixie-charlie.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 608px) calc(100vw - 48px), (max-width: 800px) 560px, (max-width: 1100px) calc((100vw - 80px) * 0.44), (max-width: 1301px) calc((100vw - 120px) * 0.44), 520px"
   },
   "se/djurmotiv-olja-galleri.html": {
     "/assets/images/wildlife-art/scottish-wildcat-cub-oil-painting-wonderment.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
@@ -145,7 +149,8 @@
     "/assets/images/client-picture-farley.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 80px), (max-width: 1400px) calc(100vw - 120px), 1280px",
     "/assets/images/client-picture-jack.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 80px), (max-width: 1400px) calc(100vw - 120px), 1280px",
     "/assets/images/client-picture-george.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 80px), (max-width: 1400px) calc(100vw - 120px), 1280px",
-    "/assets/images/client-picture-winston.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 80px), (max-width: 1400px) calc(100vw - 120px), 1280px"
+    "/assets/images/client-picture-winston.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 80px), (max-width: 1400px) calc(100vw - 120px), 1280px",
+    "/assets/images/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px"
   },
   "se/djurportratt-olja-galleri.html": {
     "/assets/images/pet-portraits/pet-portrait-yellow-labrador-retriever-mazie.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
@@ -187,7 +192,9 @@
     "/assets/images/pet-portraits/dog-oil-portrait-jack-russell-doris.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
     "/assets/images/pet-portraits/cat-oil-portrait-scottish-straight.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
     "/assets/images/pet-portraits/dog-oil-portrait-cavalier-coco.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
-    "/assets/images/pet-portraits/dog-oil-portrait-mixed-breed-oliver.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+    "/assets/images/pet-portraits/dog-oil-portrait-mixed-breed-oliver.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/person-and-dog-oil-portrait-robin-tuffe.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
   },
   "se/foto-tips-portrattbestallning.html": {
     "/assets/images/pet-portraits-ideal-photos.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
@@ -200,12 +207,13 @@
   },
   "se/index.html": {
     "/assets/images/pet-portraits/oil-portrait-clumber-spaniel-duncan.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
-    "/assets/images/pet-portraits/pet-portrait-yellow-labrador-retriever-mazie.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 104px) / 3), 420px",
-    "/assets/images/pet-portraits/norwegian-forest-cat-portrait-juanita.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 104px) / 3), 420px",
-    "/assets/images/pet-portraits/arab-horse-painting-oil-wangelisa.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 104px) / 3), 420px",
+    "/assets/images/pet-portraits/pet-portrait-yellow-labrador-retriever-mazie.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 80px) / 3), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/norwegian-forest-cat-portrait-juanita.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 80px) / 3), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/arab-horse-painting-oil-wangelisa.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 80px) / 3), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
     "/assets/images/pet-portraits-in-progress.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
     "/assets/images/pet-portrait-artist-katja.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
-    "/assets/images/client-picture-winston.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px"
+    "/assets/images/client-picture-winston.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
+    "/assets/images/pet-portraits/pet-portraits-schnauzer-dogs-dixie-charlie.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 608px) calc(100vw - 48px), (max-width: 800px) 560px, (max-width: 1100px) calc((100vw - 80px) * 0.44), (max-width: 1301px) calc((100vw - 120px) * 0.44), 520px"
   },
   "se/kontakta-djurportratt-konstnar.html": {
     "/assets/images/contact-pet-portrait-artist.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px"
@@ -230,12 +238,13 @@
   "se/villkor.html": {},
   "si/index.html": {
     "/assets/images/pet-portraits/oil-portrait-clumber-spaniel-duncan.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
-    "/assets/images/pet-portraits/pet-portrait-yellow-labrador-retriever-mazie.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 104px) / 3), 420px",
-    "/assets/images/pet-portraits/norwegian-forest-cat-portrait-juanita.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 104px) / 3), 420px",
-    "/assets/images/pet-portraits/arab-horse-painting-oil-wangelisa.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 104px) / 3), 420px",
+    "/assets/images/pet-portraits/pet-portrait-yellow-labrador-retriever-mazie.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 80px) / 3), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/norwegian-forest-cat-portrait-juanita.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 80px) / 3), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/arab-horse-painting-oil-wangelisa.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 80px) / 3), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
     "/assets/images/pet-portraits-in-progress.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
     "/assets/images/pet-portrait-artist-katja.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
-    "/assets/images/client-picture-winston.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px"
+    "/assets/images/client-picture-winston.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
+    "/assets/images/pet-portraits/pet-portraits-schnauzer-dogs-dixie-charlie.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 608px) calc(100vw - 48px), (max-width: 800px) 560px, (max-width: 1100px) calc((100vw - 80px) * 0.44), (max-width: 1301px) calc((100vw - 120px) * 0.44), 520px"
   },
   "si/oljni-portreti-zivali.html": {
     "/assets/images/pet-portraits/pet-portrait-yellow-labrador-retriever-mazie.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
@@ -277,7 +286,9 @@
     "/assets/images/pet-portraits/dog-oil-portrait-jack-russell-doris.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
     "/assets/images/pet-portraits/cat-oil-portrait-scottish-straight.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
     "/assets/images/pet-portraits/dog-oil-portrait-cavalier-coco.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
-    "/assets/images/pet-portraits/dog-oil-portrait-mixed-breed-oliver.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+    "/assets/images/pet-portraits/dog-oil-portrait-mixed-breed-oliver.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/person-and-dog-oil-portrait-robin-tuffe.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
   },
   "si/cene-in-narocila.html": {
     "/assets/images/oil-painting-brushes.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 80px), (max-width: 1400px) calc(100vw - 120px), 1280px"
@@ -326,7 +337,8 @@
     "/assets/images/client-picture-farley.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 80px), (max-width: 1400px) calc(100vw - 120px), 1280px",
     "/assets/images/client-picture-jack.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 80px), (max-width: 1400px) calc(100vw - 120px), 1280px",
     "/assets/images/client-picture-george.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 80px), (max-width: 1400px) calc(100vw - 120px), 1280px",
-    "/assets/images/client-picture-winston.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 80px), (max-width: 1400px) calc(100vw - 120px), 1280px"
+    "/assets/images/client-picture-winston.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 80px), (max-width: 1400px) calc(100vw - 120px), 1280px",
+    "/assets/images/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px"
   },
   "si/nasveti-za-fotografije.html": {
     "/assets/images/pet-portraits-ideal-photos.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
@@ -340,5 +352,128 @@
   "si/pogoji-poslovanja.html": {},
   "si/politika-vracil.html": {},
   "si/zemljevid-strani.html": {},
-  "si/hvala.html": {}
+  "si/hvala.html": {},
+  "html/custom-dog-portraits.html": {
+    "/assets/images/pet-portraits/white-terrier-dog-portrait-oil.webp": {
+      "eager": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
+      "default": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+    },
+    "/assets/images/pet-portraits/welsh-terrier-pet-portrait-daisy.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/painting-american-bulldog-tigerbull.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/oil-portrait-newfoundland-dogs-nalle-azlan.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/pet-portrait-yellow-labrador-retriever-mazie.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/pharaoh-oil-portrait-dog-griffyn.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+  },
+  "html/custom-cat-portraits.html": {
+    "/assets/images/pet-portraits/cat-painting-oil-odessa.webp": {
+      "eager": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
+      "default": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+    },
+    "/assets/images/pet-portraits/cat-portrait-masquerade.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/cat-oil-portrait-saga.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/cat-oil-portrait-scottish-straight.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/cat-painting-oil-maggie.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/cat-oil-portrait-hoover.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+  },
+  "html/custom-horse-portraits.html": {
+    "/assets/images/pet-portraits/arab-horse-painting-oil-wangelisa.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/oil-painting-horses-on-meadow.webp": {
+      "eager": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
+      "default": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+    },
+    "/assets/images/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+  },
+  "html/multiple-pet-portraits.html": {
+    "/assets/images/pet-portraits/pet-portraits-schnauzer-dogs-dixie-charlie.webp": {
+      "eager": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
+      "default": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+    },
+    "/assets/images/pet-portraits/oil-painting-three-dogs-dogs.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/shiba-inu-pet-portrait-aiko-zuki.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/oil-painting-horses-on-meadow.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/oil-portrait-newfoundland-dogs-nalle-azlan.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/person-and-dog-oil-portrait-robin-tuffe.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+  },
+  "se/hundportratt-i-olja.html": {
+    "/assets/images/pet-portraits/white-terrier-dog-portrait-oil.webp": {
+      "eager": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
+      "default": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+    },
+    "/assets/images/pet-portraits/welsh-terrier-pet-portrait-daisy.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/painting-american-bulldog-tigerbull.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/oil-portrait-newfoundland-dogs-nalle-azlan.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/pet-portrait-yellow-labrador-retriever-mazie.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/pharaoh-oil-portrait-dog-griffyn.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+  },
+  "se/kattportratt-i-olja.html": {
+    "/assets/images/pet-portraits/cat-painting-oil-odessa.webp": {
+      "eager": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
+      "default": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+    },
+    "/assets/images/pet-portraits/cat-portrait-masquerade.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/cat-oil-portrait-saga.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/cat-oil-portrait-scottish-straight.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/cat-painting-oil-maggie.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/cat-oil-portrait-hoover.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+  },
+  "se/hastportratt-i-olja.html": {
+    "/assets/images/pet-portraits/arab-horse-painting-oil-wangelisa.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/oil-painting-horses-on-meadow.webp": {
+      "eager": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
+      "default": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+    },
+    "/assets/images/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+  },
+  "se/flera-djur-i-samma-portratt.html": {
+    "/assets/images/pet-portraits/pet-portraits-schnauzer-dogs-dixie-charlie.webp": {
+      "eager": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
+      "default": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+    },
+    "/assets/images/pet-portraits/oil-painting-three-dogs-dogs.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/shiba-inu-pet-portrait-aiko-zuki.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/oil-painting-horses-on-meadow.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/oil-portrait-newfoundland-dogs-nalle-azlan.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/person-and-dog-oil-portrait-robin-tuffe.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+  },
+  "si/oljni-portreti-psov.html": {
+    "/assets/images/pet-portraits/white-terrier-dog-portrait-oil.webp": {
+      "eager": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
+      "default": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+    },
+    "/assets/images/pet-portraits/welsh-terrier-pet-portrait-daisy.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/painting-american-bulldog-tigerbull.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/oil-portrait-newfoundland-dogs-nalle-azlan.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/pet-portrait-yellow-labrador-retriever-mazie.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/pharaoh-oil-portrait-dog-griffyn.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+  },
+  "si/oljni-portreti-mack.html": {
+    "/assets/images/pet-portraits/cat-painting-oil-odessa.webp": {
+      "eager": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
+      "default": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+    },
+    "/assets/images/pet-portraits/cat-portrait-masquerade.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/cat-oil-portrait-saga.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/cat-oil-portrait-scottish-straight.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/cat-painting-oil-maggie.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/cat-oil-portrait-hoover.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+  },
+  "si/oljni-portreti-konj.html": {
+    "/assets/images/pet-portraits/arab-horse-painting-oil-wangelisa.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/oil-painting-horses-on-meadow.webp": {
+      "eager": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
+      "default": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+    },
+    "/assets/images/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+  },
+  "si/portreti-vec-zivali.html": {
+    "/assets/images/pet-portraits/pet-portraits-schnauzer-dogs-dixie-charlie.webp": {
+      "eager": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 125px) / 2), (max-width: 1400px) calc((100vw - 200px) / 2), 600px",
+      "default": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+    },
+    "/assets/images/pet-portraits/oil-painting-three-dogs-dogs.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/shiba-inu-pet-portrait-aiko-zuki.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/oil-painting-horses-on-meadow.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/oil-portrait-newfoundland-dogs-nalle-azlan.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
+    "/assets/images/pet-portraits/person-and-dog-oil-portrait-robin-tuffe.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+  }
 }

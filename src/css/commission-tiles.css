@@ -1,0 +1,85 @@
+/* Editorial homepage navigation. Full artwork proportions are preserved. */
+.commission-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+  container-type: inline-size;
+}
+.commission-tile {
+  min-width: 0;
+  text-align: center;
+}
+.commission-tile-art {
+  min-width: 0;
+}
+.commission-tiles .commission-tile-art img,
+.commission-feature .commission-tile-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+}
+/* Equal desktop image heights, without cropping or framing the paintings. */
+.commission-tiles .commission-tile-art img {
+  width: auto;
+  height: min(480px, calc((100cqi - 56px) * 0.38));
+  max-width: 100%;
+  margin-inline: auto;
+}
+.commission-tile-art figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.commission-tile-copy {
+  margin-top: 12px;
+}
+.commission-feature {
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.commission-feature-copy h3 {
+  font-size: clamp(32px, 3.3vw, 44px);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.commission-gallery-action {
+  margin-top: 32px;
+}
+@media (min-width: 601px) and (max-width: 800px) {
+  .commission-tiles {
+    gap: 16px;
+  }
+  .commission-tiles .commission-tile-art img {
+    height: min(240px, calc((100cqi - 32px) * 0.38));
+  }
+}
+@media (max-width: 800px) {
+  .commission-feature .atelier-feature-visual,
+  .commission-feature .atelier-feature-copy {
+    margin-inline: 0;
+  }
+  .commission-feature-copy h3 {
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 600px) {
+  .commission-tiles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .commission-tile {
+    text-align: left;
+  }
+  .commission-tiles .commission-tile-art img {
+    width: 100%;
+    height: auto;
+    margin-inline: 0;
+  }
+  .commission-gallery-action .button {
+    width: 100%;
+  }
+}

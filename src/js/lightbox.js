@@ -32,7 +32,7 @@
     let portraits;
 
     try {
-      const response = await fetch("/assets/data/portraits.json?v=languages-2", { cache: "no-cache" });
+      const response = await fetch("/assets/data/portraits.json?v=seo-portraits-2", { cache: "no-cache" });
 
       if (!response.ok) {
         throw new Error("Portrait data could not be loaded");
@@ -331,6 +331,11 @@
       byId("art-image").alt = art.description?.[language] || art.description?.en || art.name;
       byId("art-title").textContent = art.name;
       byId("art-description").textContent = art.description?.[language] || art.description?.en || "";
+      const medium = byId("art-medium");
+      if (medium) {
+        medium.textContent = art.medium?.[language] ||
+          translate("Oil on linen", "Olja på linneduk", "Olje na lanenem platnu");
+      }
       byId("art-size").textContent = art.dimensions || "";
       byId("art-count").textContent = `${selected + 1} / ${ordered.length}`;
 

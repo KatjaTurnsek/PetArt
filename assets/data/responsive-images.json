@@ -794,10 +794,6 @@
         "width": 320
       },
       {
-        "src": "/assets/images/responsive/pet-portraits/arab-horse-painting-oil-wangelisa-480.webp",
-        "width": 480
-      },
-      {
         "src": "/assets/images/responsive/pet-portraits/arab-horse-painting-oil-wangelisa-800.webp",
         "width": 800
       },
@@ -1203,6 +1199,28 @@
       }
     ]
   },
+  "/assets/images/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy.webp": {
+    "width": 1485,
+    "height": 2048,
+    "sources": [
+      {
+        "src": "/assets/images/responsive/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/images/responsive/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/images/responsive/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/assets/images/pet-portraits/horse-and-rider-oil-painting-agnes-spice-boy.webp",
+        "width": 1485
+      }
+    ]
+  },
   "/assets/images/pet-portraits/norwegian-forest-cat-portrait-juanita.webp": {
     "width": 963,
     "height": 1200,
@@ -1420,6 +1438,28 @@
       {
         "src": "/assets/images/pet-portraits/painting-flat-coated-retriever-in-snow-laddie.webp",
         "width": 1200
+      }
+    ]
+  },
+  "/assets/images/pet-portraits/person-and-dog-oil-portrait-robin-tuffe.webp": {
+    "width": 2048,
+    "height": 1587,
+    "sources": [
+      {
+        "src": "/assets/images/responsive/pet-portraits/person-and-dog-oil-portrait-robin-tuffe-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/images/responsive/pet-portraits/person-and-dog-oil-portrait-robin-tuffe-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/images/responsive/pet-portraits/person-and-dog-oil-portrait-robin-tuffe-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/assets/images/pet-portraits/person-and-dog-oil-portrait-robin-tuffe.webp",
+        "width": 2048
       }
     ]
   },
