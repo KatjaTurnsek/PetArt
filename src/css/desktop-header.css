@@ -1,0 +1,110 @@
+/* Desktop masthead: brand and utilities first, then a dedicated editorial navigation row.
+   The mobile dialog and its existing styling remain unchanged. */
+@media (min-width: 1024px) {
+  .site-header { border-bottom: 0; }
+  .site-header > div.header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "brand language enquire" "nav nav nav";
+    align-items: center;
+    column-gap: 30px;
+    row-gap: 0;
+    min-height: 0;
+    padding: 14px 0 8px;
+    width: min(var(--content), calc(100% - 120px));
+  }
+  .site-header > .header-inner > .brand {
+    grid-area: brand;
+    justify-self: start;
+    margin: 0;
+  }
+  .site-header > .header-inner .brand img { width: 190px; }
+  .site-header > .header-inner > .language {
+    grid-area: language;
+    justify-self: end;
+    gap: 8px;
+  }
+  .site-header > .header-inner > .header-enquire {
+    display: inline-flex;
+    grid-area: enquire;
+    justify-self: end;
+    padding: 10px 20px;
+  }
+  .site-header > .header-inner > .menu-toggle { display: none; }
+  .site-header > .header-inner > .desktop-nav {
+    grid-area: nav;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 12px;
+    align-items: stretch;
+    margin: 14px 0 0;
+    width: 100%;
+    border-top: 1px solid var(--line);
+  }
+  .site-header > .header-inner > .desktop-nav > a,
+  .site-header > .header-inner > .desktop-nav .portrait-nav > summary {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 10px 6px 12px;
+    text-align: center;
+    font: 400 14px/1.35 var(--sans);
+    white-space: normal;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 3px solid var(--line);
+  }
+  .site-header > .header-inner > .desktop-nav .portrait-nav > summary { height: 100%; }
+  .site-header > .header-inner > .desktop-nav > a:hover,
+  .site-header > .header-inner > .desktop-nav > a:focus-visible,
+  .site-header > .header-inner > .desktop-nav .portrait-nav > summary:hover,
+  .site-header > .header-inner > .desktop-nav .portrait-nav > summary:focus-visible {
+    text-decoration: none;
+    color: var(--accent);
+  }
+  .site-header > .header-inner > .desktop-nav > a[aria-current="page"],
+  .site-header > .header-inner > .desktop-nav > a[aria-current="location"],
+  .site-header > .header-inner > .desktop-nav .portrait-nav[data-current] > summary {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom-color: var(--olive);
+  }
+  .site-header .desktop-nav .portrait-nav-links a[aria-current="page"] { font-weight: 600; }
+  .site-header .desktop-nav .portrait-nav > summary::after { display: none; }
+  .site-header .desktop-nav .portrait-nav > summary .desktop-nav-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .site-header .desktop-nav .portrait-nav > summary .desktop-nav-label::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .site-header .desktop-nav .portrait-nav[open] > summary .desktop-nav-label::after {
+    transform: translateY(2px) rotate(225deg);
+  }
+  .site-header .desktop-nav .portrait-nav-links {
+    left: 0;
+    top: 100%;
+    min-width: 242px;
+    max-width: min(320px, calc(100vw - 32px));
+  }
+}
+@media (min-width: 1024px) and (max-width: 1100px) {
+  .site-header > div.header-inner { width: calc(100% - 80px); }
+}
+
+.mobile-menu nav a[aria-current="page"],
+.mobile-menu nav a[aria-current="location"],
+.mobile-menu nav .portrait-nav[data-current] > summary { font-weight: 600; }

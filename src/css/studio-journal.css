@@ -1,0 +1,60 @@
+/* Studio Journal — editorial layout using the site's existing design tokens. */
+.journal-main { padding-bottom: 70px; }
+.journal-article { padding-block: 54px 70px; }
+.journal-page-intro h1 { margin-bottom: 0; }
+.journal-feature { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 4vw, 70px); margin-top: 40px; }
+.journal-feature-copy h2 { font-size: clamp(30px, 3.4vw, 49px); margin-bottom: 24px; }
+.journal-feature-copy > p:not(.eyebrow) { max-width: 28em; }
+.journal-feature-copy .text-link { margin-top: 6px; }
+.journal-figure { min-width: 0; }
+.journal-figure img { width: 100%; height: auto; }
+.journal-figure figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.55; }
+.journal-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); margin: 0 0 32px; }
+.journal-article-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 36px; margin-bottom: 34px; }
+.journal-article-top h1 { max-width: 19ch; margin-bottom: 12px; }
+.journal-subtitle { font: 400 clamp(18px, 2vw, 24px)/1.5 var(--serif); color: var(--muted); margin: 0; }
+.journal-byline { font-size: 14px; line-height: 1.65; padding-bottom: 3px; }
+.journal-byline a { color: var(--ink); text-decoration: underline; }
+.journal-byline p { margin: 5px 0 0; }
+.journal-prose { max-width: 710px; margin-inline: auto; font-size: 17px; line-height: 1.8; }
+.journal-prose h2 { margin-bottom: 22px; }
+.journal-prose p { margin-bottom: 18px; }
+.journal-prose p:last-child { margin-bottom: 0; }
+.journal-prose p a:not(.button):not(.text-link) { text-decoration: underline; }
+.journal-intro { margin-block: 46px 62px; }
+.journal-chapter { margin-block: 64px; }
+.journal-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 28px; margin-top: 32px; align-items: start; }
+/* Equal-height pairs, without cropping or stretching the original paintings. */
+@media (min-width: 801px) {
+  .journal-pair--painting-stages { grid-template-columns: minmax(0, 1.369863fr) minmax(0, 1.386139fr); }
+  .journal-pair--finishing { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.373391fr); }
+}
+.journal-split { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; gap: clamp(30px, 4vw, 68px); }
+.journal-split > .journal-prose { margin: 0; }
+.journal-image-stack { display: grid; gap: 22px; }
+.journal-personal { border-block: 1px solid var(--line); padding-block: 42px; }
+.journal-cta { padding: clamp(28px, 4vw, 56px); background: var(--wash); }
+.journal-actions { display: flex; flex-wrap: wrap; gap: 18px 26px; align-items: center; margin-top: 26px; }
+.journal-actions .button { white-space: normal; }
+.journal-return { margin-top: 28px; }
+.site-header .desktop-nav a[aria-current="location"], .mobile-menu nav a[aria-current="location"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--olive); text-underline-offset: 6px; }
+.mobile-menu nav > a[aria-current="location"] > .nav-icon { color: var(--olive); stroke-width: 1.75; }
+@media (max-width:800px) {
+  .journal-main { padding-bottom: 42px; }
+  .journal-article { padding-block: 32px 42px; }
+  .journal-feature, .journal-article-top, .journal-split { grid-template-columns: minmax(0,1fr); gap: 22px; }
+  .journal-feature { margin-top: 26px; }
+  .journal-feature-copy h2 { margin-bottom: 16px; }
+  .journal-desktop-break { display: none; }
+  .journal-breadcrumb { margin-bottom: 24px; }
+  .journal-article-top { margin-bottom: 26px; }
+  .journal-byline { padding-bottom: 0; }
+  .journal-prose { font-size: 16px; line-height: 1.75; }
+  .journal-intro { margin-block: 28px 40px; }
+  .journal-chapter { margin-block: 42px; }
+  .journal-pair { grid-template-columns: minmax(0,1fr); gap: 22px; margin-top: 24px; }
+  .journal-personal { padding-block: 28px; }
+  .journal-cta { padding: 24px; }
+  .journal-actions { align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { .journal-main .arrow, .journal-article .arrow { transition: none; } }

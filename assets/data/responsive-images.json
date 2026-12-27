@@ -1798,5 +1798,225 @@
         "width": 1200
       }
     ]
+  },
+  "/assets/images/studio-journal/three-dogs/midge-finnegan-morgan-finished-oil-painting.webp": {
+    "width": 1600,
+    "height": 1165,
+    "sources": [
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/midge-finnegan-morgan-finished-oil-painting-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/midge-finnegan-morgan-finished-oil-painting-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/midge-finnegan-morgan-finished-oil-painting-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/assets/images/studio-journal/three-dogs/midge-finnegan-morgan-finished-oil-painting.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/assets/images/studio-journal/three-dogs/three-dogs-garden-reference.webp": {
+    "width": 1200,
+    "height": 795,
+    "sources": [
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/three-dogs-garden-reference-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/three-dogs-garden-reference-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/three-dogs-garden-reference-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/assets/images/studio-journal/three-dogs/three-dogs-garden-reference.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "/assets/images/studio-journal/three-dogs/three-dogs-alternative-reference.webp": {
+    "width": 1200,
+    "height": 795,
+    "sources": [
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/three-dogs-alternative-reference-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/three-dogs-alternative-reference-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/three-dogs-alternative-reference-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/assets/images/studio-journal/three-dogs/three-dogs-alternative-reference.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "/assets/images/studio-journal/three-dogs/three-dogs-digital-composition-mockup.webp": {
+    "width": 1000,
+    "height": 750,
+    "sources": [
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/three-dogs-digital-composition-mockup-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/three-dogs-digital-composition-mockup-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/three-dogs-digital-composition-mockup-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/assets/images/studio-journal/three-dogs/three-dogs-digital-composition-mockup.webp",
+        "width": 1000
+      }
+    ]
+  },
+  "/assets/images/studio-journal/three-dogs/three-dogs-monochromatic-sketch.webp": {
+    "width": 1400,
+    "height": 1022,
+    "sources": [
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/three-dogs-monochromatic-sketch-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/three-dogs-monochromatic-sketch-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/three-dogs-monochromatic-sketch-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/assets/images/studio-journal/three-dogs/three-dogs-monochromatic-sketch.webp",
+        "width": 1400
+      }
+    ]
+  },
+  "/assets/images/studio-journal/three-dogs/three-dogs-landscape-painting-stage.webp": {
+    "width": 1400,
+    "height": 1010,
+    "sources": [
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/three-dogs-landscape-painting-stage-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/three-dogs-landscape-painting-stage-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/three-dogs-landscape-painting-stage-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/assets/images/studio-journal/three-dogs/three-dogs-landscape-painting-stage.webp",
+        "width": 1400
+      }
+    ]
+  },
+  "/assets/images/studio-journal/three-dogs/painting-finnegan-coat-detail.webp": {
+    "width": 1200,
+    "height": 800,
+    "sources": [
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/painting-finnegan-coat-detail-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/painting-finnegan-coat-detail-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/painting-finnegan-coat-detail-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/assets/images/studio-journal/three-dogs/painting-finnegan-coat-detail.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "/assets/images/studio-journal/three-dogs/three-dogs-oil-painting-progress.webp": {
+    "width": 1400,
+    "height": 1012,
+    "sources": [
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/three-dogs-oil-painting-progress-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/three-dogs-oil-painting-progress-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/three-dogs-oil-painting-progress-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/assets/images/studio-journal/three-dogs/three-dogs-oil-painting-progress.webp",
+        "width": 1400
+      }
+    ]
+  },
+  "/assets/images/studio-journal/three-dogs/border-collie-chatt-studio-paintbrush.webp": {
+    "width": 1200,
+    "height": 800,
+    "sources": [
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/border-collie-chatt-studio-paintbrush-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/border-collie-chatt-studio-paintbrush-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/border-collie-chatt-studio-paintbrush-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/assets/images/studio-journal/three-dogs/border-collie-chatt-studio-paintbrush.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "/assets/images/studio-journal/three-dogs/finnegan-final-oil-painting-details.webp": {
+    "width": 1200,
+    "height": 800,
+    "sources": [
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/finnegan-final-oil-painting-details-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/finnegan-final-oil-painting-details-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/images/responsive/studio-journal/three-dogs/finnegan-final-oil-painting-details-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/assets/images/studio-journal/three-dogs/finnegan-final-oil-painting-details.webp",
+        "width": 1200
+      }
+    ]
   }
 }

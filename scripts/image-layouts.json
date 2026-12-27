@@ -475,5 +475,23 @@
     "/assets/images/pet-portraits/oil-painting-horses-on-meadow.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
     "/assets/images/pet-portraits/oil-portrait-newfoundland-dogs-nalle-azlan.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px",
     "/assets/images/pet-portraits/person-and-dog-oil-portrait-robin-tuffe.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
+  },
+  "studio-journal/index.html": {
+    "/assets/images/studio-journal/three-dogs/midge-finnegan-morgan-finished-oil-painting.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(60vw - 65px), 750px"
+  },
+  "studio-journal/three-dogs-one-oil-painting.html": {
+    "/assets/images/studio-journal/three-dogs/midge-finnegan-morgan-finished-oil-painting.webp": {
+      "eager": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 80px), (max-width: 1400px) calc(100vw - 120px), 1280px",
+      "default": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(47.8vw - 51.6px), (max-width: 1400px) calc(47.8vw - 70.7px), 598px"
+    },
+    "/assets/images/studio-journal/three-dogs/three-dogs-garden-reference.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 110px) / 2), 620px",
+    "/assets/images/studio-journal/three-dogs/three-dogs-alternative-reference.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 110px) / 2), 620px",
+    "/assets/images/studio-journal/three-dogs/three-dogs-digital-composition-mockup.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 110px) / 2), 620px",
+    "/assets/images/studio-journal/three-dogs/three-dogs-monochromatic-sketch.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 110px) / 2), 620px",
+    "/assets/images/studio-journal/three-dogs/three-dogs-landscape-painting-stage.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 110px) / 2), 620px",
+    "/assets/images/studio-journal/three-dogs/painting-finnegan-coat-detail.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 110px) / 2), 620px",
+    "/assets/images/studio-journal/three-dogs/three-dogs-oil-painting-progress.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 110px) / 2), 620px",
+    "/assets/images/studio-journal/three-dogs/border-collie-chatt-studio-paintbrush.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 110px) / 2), 620px",
+    "/assets/images/studio-journal/three-dogs/finnegan-final-oil-painting-details.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(52.2vw - 56.4px), (max-width: 1400px) calc(52.2vw - 77.3px), 654px"
   }
 }
