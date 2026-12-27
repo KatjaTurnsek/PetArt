@@ -27,6 +27,7 @@ import {
 } from "../app/photoStorage";
 import { isUsingExamplePhotos } from "./photoUpload";
 import { completeEnquiry } from "../app/enquiryCompletionApi";
+import { trackCompletedEnquiry } from "../app/analytics";
 import { cancelEnquiry } from "../app/enquiryCancellationApi";
 
 import {
@@ -538,6 +539,7 @@ export function initEnquiryForm(): void {
       );
 
       if (result.status === "already-completed") {
+        trackCompletedEnquiry(saved.submissionKey);
         finishEnquiry();
         return;
       }
@@ -766,6 +768,7 @@ export function initEnquiryForm(): void {
 
       // Supabase must confirm completion before we show success.
       await completeEnquiry(enquiry);
+      trackCompletedEnquiry(saved.submissionKey);
 
       finishEnquiry();
     } catch (error: unknown) {

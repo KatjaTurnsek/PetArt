@@ -145,3 +145,47 @@ export function initAnalytics(): void {
   });
   synchronizeAnalytics();
 }
+
+const trackedEnquiryKeys = new Set<string>();
+
+/**
+ * Records a server-confirmed enquiry once per submission.
+ * No enquiry identifiers or customer details are sent to GA4.
+ */
+export function trackCompletedEnquiry(submissionKey: string): void {
+  try {
+    const consent = getConsent();
+
+    if (
+      !enabled ||
+      !configured ||
+      doNotTrack() ||
+      consent?.analytics !== true ||
+      consent.expiresAt <= Date.now() ||
+      analyticsWindow[DISABLE_KEY] !== false ||
+      typeof analyticsWindow.gtag !== "function" ||
+      trackedEnquiryKeys.has(submissionKey)
+    ) {
+      return;
+    }
+
+    const marker = `portrait-atelier-lead-${submissionKey}`;
+
+    try {
+      if (sessionStorage.getItem(marker) === "1") return;
+      sessionStorage.setItem(marker, "1");
+    } catch {
+      // Fall back to in-memory protection if storage is unavailable.
+    }
+
+    trackedEnquiryKeys.add(submissionKey);
+
+    analyticsWindow.gtag("event", "generate_lead", {
+      method: "portrait_atelier",
+      page_language: document.documentElement.lang,
+      send_to: MEASUREMENT_ID,
+    });
+  } catch {
+    // Analytics must never interrupt a confirmed enquiry.
+  }
+}
