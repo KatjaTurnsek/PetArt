@@ -477,7 +477,8 @@
     "/assets/images/pet-portraits/person-and-dog-oil-portrait-robin-tuffe.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 600px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 136px) / 3), (max-width: 1400px) calc((100vw - 176px) / 3), 408px"
   },
   "studio-journal/index.html": {
-    "/assets/images/studio-journal/three-dogs/midge-finnegan-morgan-finished-oil-painting.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(60vw - 65px), 750px"
+    "/assets/images/studio-journal/portrait-sizes/tigerbull-dog-water-oil-painting.webp": "(max-width: 800px) calc(100vw - 48px), 520px",
+    "/assets/images/studio-journal/three-dogs/midge-finnegan-morgan-finished-oil-painting.webp": "(max-width: 800px) calc(100vw - 48px), 520px"
   },
   "studio-journal/three-dogs-one-oil-painting.html": {
     "/assets/images/studio-journal/three-dogs/midge-finnegan-morgan-finished-oil-painting.webp": {
@@ -493,5 +494,27 @@
     "/assets/images/studio-journal/three-dogs/three-dogs-oil-painting-progress.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 110px) / 2), 620px",
     "/assets/images/studio-journal/three-dogs/border-collie-chatt-studio-paintbrush.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 110px) / 2), 620px",
     "/assets/images/studio-journal/three-dogs/finnegan-final-oil-painting-details.webp": "(max-width: 480px) calc(100vw - 40px), (max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(52.2vw - 56.4px), (max-width: 1400px) calc(52.2vw - 77.3px), 654px"
+  },
+  "studio-journal/choosing-pet-portrait-size.html": {
+    "/assets/images/studio-journal/portrait-sizes/boston-terrier-bella-oil-portrait.webp": "(max-width: 800px) calc(100vw - 48px), 420px",
+    "/assets/images/studio-journal/portrait-sizes/kitten-saga-oil-portrait.webp": {
+      "default": "(max-width: 800px) calc(100vw - 48px), 420px"
+    },
+    "/assets/images/studio-journal/portrait-sizes/norwegian-forest-cat-juanita-oil-portrait.webp": "(max-width: 800px) calc(100vw - 48px), 420px",
+    "/assets/images/studio-journal/portrait-sizes/flat-coated-retriever-lennon-oil-portrait.webp": {
+      "default": "(max-width: 800px) calc(100vw - 48px), 650px"
+    },
+    "/assets/images/studio-journal/portrait-sizes/arabian-horse-wangelisa-oil-portrait.webp": "(max-width: 800px) calc(100vw - 48px), 650px",
+    "/assets/images/studio-journal/portrait-sizes/pharaoh-hound-griffyn-oil-portrait.webp": "(max-width: 800px) calc(100vw - 48px), 540px",
+    "/assets/images/studio-journal/portrait-sizes/tervuren-jedi-agility-oil-painting.webp": "(max-width: 800px) calc(100vw - 48px), 650px",
+    "/assets/images/studio-journal/portrait-sizes/tigerbull-dog-water-oil-painting.webp": {
+      "default": "(max-width: 800px) calc(100vw - 48px), 650px"
+    },
+    "/assets/images/studio-journal/portrait-sizes/newfoundlands-nalle-azlan-oil-portrait.webp": {
+      "default": "(max-width: 800px) calc(100vw - 48px), 650px"
+    },
+    "/assets/images/studio-journal/three-dogs/midge-finnegan-morgan-finished-oil-painting.webp": {
+      "default": "(max-width: 800px) calc(100vw - 48px), 650px"
+    }
   }
 }
